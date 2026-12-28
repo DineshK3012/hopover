@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Notifications</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/light.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+.nr{display:flex;align-items:flex-start;gap:12px;padding:12px;border-radius:var(--r-m);color:#0b0c0e;text-decoration:none;transition:background var(--t-base)}
+a.nr:hover{background:var(--glass-1)}
+a.nr:focus-visible{outline:2px solid #0b0c0e;outline-offset:2px}
+.nr .tx{flex:1;min-width:0;font:400 15px/1.35 var(--font);color:var(--text-2)}
+.nr .tx b{font-weight:600;color:#0b0c0e}
+.nr time{font:400 13px/1.35 var(--mono);color:var(--text-3)}
+.ud{width:8px;height:8px;border-radius:50%;background:#0b0c0e;box-shadow:0 0 10px rgba(255,255,255,0.6);margin-top:6px;flex:none}
+.ud.off{background:transparent;box-shadow:none}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--glass-2);border:1px solid var(--line-2);flex:none}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;padding:54px 20px 0">
+
+<header style="flex:none;display:flex;align-items:center;justify-content:space-between">
+<a class="icon-btn" href="You.html" aria-label="Back"><svg class="ico i-chev-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" pathLength="1"></path></svg></a>
+<button type="button" class="btn btn-ghost" style="font-size:15px">Mark all read</button>
+</header>
+<h1 class="t-h1 in-up" style="flex:none;margin:14px 0 0">Notifications</h1>
+
+<section class="glass-strong rim in-up d1" aria-label="Turn on notifications" style="flex:none;margin-top:16px;border-radius:var(--r-l);padding:16px;display:flex;gap:14px;align-items:flex-start">
+<span class="burst" style="position:relative;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;background:#0b0c0e;color:#ffffff"><i></i><i></i><svg class="ico i-bell" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M6.2 16.4V11a5.8 5.8 0 0 1 11.6 0v5.4l1.6 2.1H4.6z" pathLength="1"></path><circle class="dot" cx="12" cy="21" r="1.4" fill="currentColor" stroke="none"></circle></svg></span>
+<div style="flex:1;min-width:0">
+<p style="margin:0;font:600 16px/1.35 var(--font)">Turn on notifications</p>
+<p class="t-small" style="margin:4px 0 0">So you don't miss a match before boarding. Only likes, matches, messages and meetups.</p>
+<div style="display:flex;gap:8px;margin-top:12px"><button type="button" class="btn btn-primary btn-sm" style="min-height:44px">Allow</button><button type="button" class="btn btn-ghost btn-sm" style="min-height:44px">Not now</button></div>
+</div>
+</section>
+
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 34px">
+<h2 class="t-label in-up d2" style="margin:22px 4px 6px">Today</h2>
+<div class="in-up d2" style="display:flex;flex-direction:column;margin:0 -12px">
+
+<a class="nr" href="Likes.html"><span class="avatar pt-2"></span><span class="tx"><b>Mila</b> liked your prompt "Best airport snack"<br><time>14:12</time></span><span class="ud" aria-label="Unread"></span></a>
+
+<a class="nr" href="Chat-thread.html"><span class="avatar pt-3 ring"></span><span class="tx"><b>You and Ryan matched.</b> Say hi before he boards.<br><time>14:05</time> · Dating</span><span class="ud" aria-label="Unread"></span></a>
+
+<a class="nr" href="Chat-thread.html"><span class="avatar pt-5"></span><span class="tx"><b>Cole:</b> "Coffee before my 15:10 boarding? I'm near Food Hall B."<br><time>13:58</time> · Networking</span><span class="ud" aria-label="Unread"></span></a>
+
+<a class="nr" href="Meetup-confirmed.html"><span class="ic"><svg class="ico i-clock" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M14.02 5.47A7.8 7.8 0 1 1 9.98 5.47" pathLength="1"></path><path d="M12 9.2v3.8l2.8 1.7" pathLength="1"></path><circle class="dot" cx="12" cy="5.2" r="1.3" fill="currentColor" stroke="none"></circle></svg></span><span class="tx"><b>Meetup in 10 min</b> with Ryan at Runway Café, 4 min walk<br><time>13:50</time></span><span class="ud off" aria-hidden="true"></span></a>
+
+<a class="nr" href="Here.html"><span class="ic"><svg class="ico i-plane" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="body" d="M12 2.6v17.2M12 9.6l-8.4 4.6M12 9.6l8.4 4.6M12 17.6l-3 2.2M12 17.6l3 2.2" pathLength="1"></path></g><circle class="dot trail" cx="5.2" cy="18.8" r="1.25" fill="currentColor" stroke="none"></circle></svg></span><span class="tx"><b>14 more travellers</b> arriving in Zone B by 15:00<br><time>13:41</time></span><span class="ud off" aria-hidden="true"></span></a>
+
+<div class="nr" style="border:1px dashed var(--line-3);margin:6px 12px 0;padding:14px"><span class="ic"><svg class="ico i-shield-check" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M12 3.2l7.2 2.9v5.6c0 4.4-3 7.9-7.2 9.3-4.2-1.4-7.2-4.9-7.2-9.3V6.1z" pathLength="1"></path><path d="M9 12.2l2.1 2.1 4-4" pathLength="1"></path></svg></span><span class="tx"><b>How did your meetup go?</b> Your answer stays private.<br><time>12:30</time> · with Ethan
+<span style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn btn-glass btn-sm" style="min-height:44px">Good</button><a class="btn btn-danger btn-sm" href="Report.html" style="min-height:44px">Report</a></span></span></div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){ return {}; } }
+</script>
+</body>
+</html>

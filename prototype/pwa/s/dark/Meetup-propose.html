@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Meetup propose</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/dark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+.opt{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 14px;border-radius:18px;cursor:pointer;border:1px solid var(--line-1);background:var(--glass-1);transition:border-color var(--t-base),background var(--t-base),box-shadow var(--t-base),transform var(--t-fast) var(--ease-out)}
+.opt:hover{border-color:var(--line-3)}.opt:active{transform:scale(.98)}
+.opt:has(input:checked){border-color:rgba(255,255,255,.85);background:var(--glass-3);box-shadow:0 0 28px rgba(255,255,255,.12)}
+.opt input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border-radius:50%;border:1.5px solid var(--line-3);transition:border var(--t-base) var(--ease-spring)}
+.opt input:checked{border:6px solid #fff;background:#000}
+.opt input:focus-visible,.tc:has(input:focus-visible){outline:2px solid #fff;outline-offset:3px}
+.tile{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--glass-2);border:1px solid var(--line-1);flex:none}
+.opt:has(input:checked) .tile{background:#fff;color:#000}
+.tc{height:44px;flex:1;justify-content:center;cursor:pointer;position:relative;font-family:var(--mono)}
+.tc input{position:absolute;opacity:0;pointer-events:none}
+.tc:has(input:checked){background:#fff;color:#000;border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.25)}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;padding:54px 20px 34px;display:flex;flex-direction:column" aria-hidden="false">
+
+<div aria-hidden="true" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px;height:48px"><span class="icon-btn"><svg class="ico i-chev-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" pathLength="1"></path></svg></span><span class="avatar pt pt-3" style="width:36px;height:36px"></span><span style="font:600 16px var(--font)">Ryan</span></div>
+<div class="bub in" style="margin-top:12px">Runway Café works. See you there.</div>
+<div class="bub out">Grabbing a table by the window.</div>
+</div>
+
+<div class="scrim"></div>
+
+<section class="sheet glass-strong rim" role="dialog" aria-modal="true" aria-labelledby="mp-t" style="display:flex;flex-direction:column">
+<div class="grab"></div>
+<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+<div>
+<h2 id="mp-t" class="t-h2" style="margin:0">Suggest a meetup</h2>
+<p class="t-label" style="margin:6px 0 0">Public places in Zone B, after security</p>
+</div>
+<a class="icon-btn" href="Chat-thread.html" aria-label="Close"><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" pathLength="1"></path></svg></a>
+</div>
+
+<fieldset style="border:0;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:8px">
+<legend class="t-label" style="padding:0;margin-bottom:8px">Where</legend>
+<label class="opt in-up d1"><span class="tile"><svg class="ico i-coffee" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M5 9.2h11v4.6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" pathLength="1"></path><path d="M16 10.6h1.4a2.4 2.4 0 0 1 0 4.8H16" pathLength="1"></path><path class="steam" d="M8.6 3.8c-.9 1 .9 2 0 3M12.4 3.8c-.9 1 .9 2 0 3" pathLength="1"></path></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font:600 16px/1.25 var(--font)">Runway Café</span><span class="t-label" style="display:block;margin-top:3px"><span class="t-mono">4 min</span> walk · Open</span><span class="offer" style="margin-top:6px"><svg class="ico i-tag" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M12.2 3.8H18a2.2 2.2 0 0 1 2.2 2.2v5.8l-8.4 8.4a1.8 1.8 0 0 1-2.5 0l-5.5-5.5a1.8 1.8 0 0 1 0-2.5l6-6" pathLength="1"></path><circle class="dot" cx="15.8" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg>15% off for two</span></span>
+<input type="radio" name="place" checked aria-label="Runway Café"></label>
+<label class="opt in-up d2"><span class="tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"></path></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font:600 16px/1.25 var(--font)">The Book Lounge</span><span class="t-label" style="display:block;margin-top:3px"><span class="t-mono">6 min</span> walk · Quiet seating</span></span>
+<input type="radio" name="place" aria-label="The Book Lounge"></label>
+<label class="opt in-up d3"><span class="tile"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3.5 3.5-3.5 7s1.5 4 3.5 4"></path></svg></span>
+<span style="flex:1;min-width:0"><span style="display:block;font:600 16px/1.25 var(--font)">Food Hall B</span><span class="t-label" style="display:block;margin-top:3px"><span class="t-mono">2 min</span> walk · Busy, lots of seats</span></span>
+<input type="radio" name="place" aria-label="Food Hall B"></label>
+</fieldset>
+
+<fieldset class="in-up d4" style="border:0;padding:0;margin:20px 0 0">
+<legend class="t-label" style="padding:0;margin-bottom:8px">When</legend>
+<div style="display:flex;gap:8px">
+<label class="chip tc"><input type="radio" name="when">Now</label>
+<label class="chip tc"><input type="radio" name="when" checked>In 15 min</label>
+<label class="chip tc"><input type="radio" name="when">In 30 min</label>
+</div>
+</fieldset>
+
+<p class="t-label in-up d4" style="margin:20px 0 0;display:flex;gap:10px;align-items:flex-start;color:var(--text-2)">
+<svg class="ico i-shield" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path class="body" d="M12 3.2l7.2 2.9v5.6c0 4.4-3 7.9-7.2 9.3-4.2-1.4-7.2-4.9-7.2-9.3V6.1z" pathLength="1"></path><circle class="dot" cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle></svg>
+<span>Only public places inside security. Offers never change the order. Share your plans with a friend.</span></p>
+
+<a class="btn btn-primary btn-block in-up d5" href="Meetup-confirmed.html" style="margin-top:20px">Send suggestion
+<svg class="ico i-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5" pathLength="1"></path></svg></a>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

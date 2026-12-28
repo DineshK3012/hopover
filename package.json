@@ -1,0 +1,20 @@
+{
+  "name": "hopover",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "check:agent": "turbo run typecheck test --output-logs=errors-only",
+    "db:test": "bash supabase/tests/run.sh"
+  },
+  "devDependencies": {
+    "turbo": "^2",
+    "typescript": "~6.0.3"
+  }
+}

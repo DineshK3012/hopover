@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Send a like</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/dark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+.ls-mid{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}
+.ls-mid::-webkit-scrollbar,.ls-sug::-webkit-scrollbar{display:none}
+.ls-sug{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}
+#ls-note::placeholder{color:var(--text-3)}
+.ls-sug .chip{height:36px;cursor:pointer;font-family:var(--font)}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column">
+
+<div aria-hidden="true" class="photo pt-2" style="flex:none;height:420px;border-radius:0 0 var(--r-xl) var(--r-xl)">
+<div class="over" style="padding:20px"><div class="t-h1">Mila, 27</div><div style="font:400 16px/1.3 var(--font);color:var(--text-2);margin-top:6px">Product designer · St Petersburg</div></div>
+</div>
+<div class="scrim"></div>
+
+<section class="sheet glass-strong rim" role="dialog" aria-modal="true" aria-labelledby="ls-t" style="max-height:calc(100% - 44px);display:flex;flex-direction:column">
+<div class="grab"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<h2 id="ls-t" class="t-h3" style="margin:0">Like Mila's prompt</h2>
+<a class="icon-btn" href="Profile-detail.html" aria-label="Close"><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" pathLength="1"></path></svg></a>
+</div>
+
+<div class="ls-mid">
+<figure class="glass in-up" style="margin:14px 0 0;border-radius:var(--r-l);padding:14px 16px;display:flex;gap:14px;align-items:flex-start">
+<span class="avatar sm pt-2"></span>
+<div style="flex:1;min-width:0">
+<div class="t-label">Best airport ritual</div>
+<blockquote style="margin:4px 0 0;font:500 15px/1.4 var(--font)">“Window seat + a sketchbook. I draw the gate crowd, never their faces.”</blockquote>
+</div>
+<span class="icon-btn solid float" aria-hidden="true" style="width:32px;height:32px;flex:none"><svg class="ico i-like" viewBox="0 0 24 24" style="width:14px;height:14px;stroke-width:2"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><circle class="dot" cx="12" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg></span>
+</figure>
+
+<div class="field in-up d1" style="margin-top:16px">
+<label for="ls-note">Add a note (optional)</label>
+<textarea id="ls-note" rows="3" maxlength="140" placeholder="Say what caught your eye" style="resize:none;min-height:96px"></textarea>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="hint">A specific line beats “hey”.</span><span class="t-label t-mono">0/140</span></div>
+</div>
+
+<div class="ls-sug in-up d2" role="group" aria-label="Suggestions" style="margin-top:12px">
+<button type="button" class="chip">What are you sketching today?</button>
+<button type="button" class="chip">Window or aisle, honestly?</button>
+<button type="button" class="chip">Coffee at Runway Café?</button>
+</div>
+
+<p class="in-up d3" style="display:flex;gap:10px;align-items:center;margin:14px 0 0;font:400 13px/1.4 var(--font);color:var(--text-3)">
+<svg class="ico i-eye" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path class="body" d="M2.8 12s3.4-6.2 9.2-6.2 9.2 6.2 9.2 6.2-3.4 6.2-9.2 6.2S2.8 12 2.8 12z" pathLength="1"></path><path d="M14.99 11.20A3.1 3.1 0 1 1 12.80 9.01" pathLength="1"></path><circle class="dot" cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"></circle></svg>
+They'll see your note only if they like you back.</p>
+</div>
+
+<div style="flex:none;display:flex;flex-direction:column;gap:4px;margin-top:16px">
+<a class="btn btn-primary btn-block" href="Match.html"><svg class="ico i-like" viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><circle class="dot" cx="12" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg>Send like</a>
+<a class="btn btn-ghost" href="Match.html" style="align-self:center">Like without a note</a>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

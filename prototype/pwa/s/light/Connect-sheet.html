@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Connect with Cole</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/light.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+.scrim{z-index:5}.sheet{z-index:6}
+.sh-mid{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 8px}
+.sh-mid::-webkit-scrollbar{display:none}
+
+#cs-note::placeholder{color:var(--text-3)}
+.cs-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cs-p .chip{height:44px;justify-content:center;cursor:pointer;font-family:var(--font)}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;padding:0">
+<div aria-hidden="true" class="photo pt-5" style="flex:none;height:420px;border-radius:0 0 var(--r-xl) var(--r-xl)">
+<div class="over" style="padding:20px"><div class="t-h1">Cole, 34</div><div style="font:400 16px/1.3 var(--font);color:var(--text-2);margin-top:6px">Founder · climate tech startup, Denver</div></div>
+</div>
+<div class="scrim"></div>
+<section class="sheet glass-strong rim" role="dialog" aria-modal="true" aria-labelledby="cs-t" style="max-height:calc(100% - 44px);display:flex;flex-direction:column">
+<div class="grab"></div>
+<div style="display:flex;align-items:center;gap:12px">
+<span class="avatar pt-5"></span>
+<div style="flex:1;min-width:0"><h2 id="cs-t" class="t-h3" style="margin:0">Connect with Cole</h2><div class="t-label" style="display:flex;align-items:center;gap:6px;margin-top:2px"><svg class="ico i-briefcase" viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px"><path class="body" d="M3.8 10a2.2 2.2 0 0 1 2.2-2.2h12a2.2 2.2 0 0 1 2.2 2.2v8a2.2 2.2 0 0 1-2.2 2.2H6A2.2 2.2 0 0 1 3.8 18z" pathLength="1"></path><path d="M9.2 7.8V6.3a1.5 1.5 0 0 1 1.5-1.5h2.6a1.5 1.5 0 0 1 1.5 1.5v1.5" pathLength="1"></path><path d="M3.8 13.2h6.3M13.9 13.2h6.3" pathLength="1"></path><circle class="dot" cx="12" cy="13.2" r="1.5" fill="currentColor" stroke="none"></circle></svg>Networking</div></div>
+<a class="icon-btn" href="Profile-detail-networking.html" aria-label="Close"><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" pathLength="1"></path></svg></a>
+</div>
+<div class="sh-mid">
+<div class="in-up" style="margin-top:18px">
+<div class="t-label" id="cs-pl" style="margin-bottom:10px">What's it about?</div>
+<div class="cs-p" role="radiogroup" aria-labelledby="cs-pl">
+<button type="button" role="radio" aria-checked="true" class="chip on">Advice</button>
+<button type="button" role="radio" aria-checked="false" class="chip">Hiring</button>
+<button type="button" role="radio" aria-checked="false" class="chip">Partnership</button>
+<button type="button" role="radio" aria-checked="false" class="chip">Just chat</button>
+</div>
+</div>
+<div class="field in-up d1" style="margin-top:18px">
+<label for="cs-note">Intro note</label>
+<textarea id="cs-note" rows="4" maxlength="200" style="resize:none;min-height:120px;font-size:16px">Hi Cole, I'm a product lead in fintech, here for about an hour. Would love 15 min on how you found your first design partners.</textarea>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="hint">Edit the template. Say why him, and why now.</span><span class="t-label t-mono">127/200</span></div>
+</div>
+<p class="in-up d2" style="display:flex;gap:10px;align-items:center;margin:14px 0 0;font:400 13px/1.4 var(--font);color:var(--text-3)"><svg class="ico i-eye" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path class="body" d="M2.8 12s3.4-6.2 9.2-6.2 9.2 6.2 9.2 6.2-3.4 6.2-9.2 6.2S2.8 12 2.8 12z" pathLength="1"></path><path d="M14.99 11.20A3.1 3.1 0 1 1 12.80 9.01" pathLength="1"></path><circle class="dot" cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"></circle></svg>Cole sees your note with the request.</p>
+</div>
+<div style="flex:none;display:flex;flex-direction:column;gap:4px;margin-top:16px">
+<a class="btn btn-primary btn-block" href="Networking-match.html">Send request</a>
+<a class="btn btn-ghost" href="Networking-match.html" style="align-self:center">Send without a note</a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

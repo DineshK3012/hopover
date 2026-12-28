@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Help centre</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/dark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+.tile{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:76px;padding:12px;border-radius:var(--r-m);color:#fff;text-decoration:none;font:500 14px/1.2 var(--font)}
+.tile.w{grid-column:span 3}
+.tile:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tile .ico{width:20px;height:20px;color:var(--text-2)}
+details{border-radius:var(--r-m)}
+details+details{box-shadow:inset 0 1px 0 var(--line-1)}
+summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;cursor:pointer;font:500 15px/1.35 var(--font);border-radius:var(--r-m);transition:background var(--t-base)}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--glass-1)}
+summary .ico{margin-left:auto;width:18px;height:18px;color:var(--text-3);transition:transform var(--t-base) var(--ease-out)}
+details[open] summary .ico{transform:rotate(45deg);color:#fff}
+details p{margin:0;padding:0 14px 14px;animation:fadeUp var(--t-slow) var(--ease-out) both}
+.srch input::placeholder{color:var(--text-3)}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;padding:54px 20px 34px">
+<header style="flex:none;display:flex;align-items:center">
+<a class="icon-btn" href="You.html" aria-label="Back"><svg class="ico i-chev-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" pathLength="1"></path></svg></a>
+</header>
+<h1 class="t-h1 in-up" style="flex:none;margin:14px 0 0">How can we help?</h1>
+<div class="field srch in-up d1" style="flex:none;margin-top:14px">
+<label style="position:relative;display:block"><svg class="ico i-search" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;left:16px;top:18px;color:var(--text-3)"><path class="body" d="M13.80 16.45A6.4 6.4 0 1 1 16.45 13.80" pathLength="1"></path><path d="M15.6 15.6l4.6 4.6" pathLength="1"></path><circle class="dot" cx="10.8" cy="10.8" r="1.4" fill="currentColor" stroke="none"></circle></svg>
+<input id="q" type="search" aria-label="Search help" placeholder="Search, e.g. hide me now" style="padding-left:46px;min-height:56px">
+</label>
+</div>
+
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin:16px -20px 0;padding:0 20px 16px">
+<nav class="in-up d2" aria-label="Topics" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+<a class="tile glass lift" href="Settings.html"><svg class="ico i-user" viewBox="0 0 24 24" aria-hidden="true"><path class="head" d="M15.59 7.10A3.7 3.7 0 1 1 12.90 4.41" pathLength="1"></path><path class="body" d="M5 20.2c.9-3.9 3.6-6 7-6s6.1 2.1 7 6" pathLength="1"></path></svg>Account</a>
+<a class="tile glass lift" href="Safety-sheet.html"><svg class="ico i-shield" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M12 3.2l7.2 2.9v5.6c0 4.4-3 7.9-7.2 9.3-4.2-1.4-7.2-4.9-7.2-9.3V6.1z" pathLength="1"></path><circle class="dot" cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle></svg>Safety</a>
+<a class="tile glass lift" href="Likes.html"><svg class="ico i-like" viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><circle class="dot" cx="12" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg>Matching</a>
+<a class="tile w glass lift" href="Checkin-scan.html"><svg class="ico i-plane" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="body" d="M12 2.6v17.2M12 9.6l-8.4 4.6M12 9.6l8.4 4.6M12 17.6l-3 2.2M12 17.6l3 2.2" pathLength="1"></path></g><circle class="dot trail" cx="5.2" cy="18.8" r="1.25" fill="currentColor" stroke="none"></circle></svg>Check-in</a>
+<a class="tile w glass lift" href="Privacy-centre.html"><svg class="ico i-lock" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M7.2 10.8h9.6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7.2a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z" pathLength="1"></path><path class="shackle" d="M8.6 10.8V8a3.4 3.4 0 0 1 6.8 0v.6" pathLength="1"></path><circle class="dot" cx="12" cy="15.8" r="1.45" fill="currentColor" stroke="none"></circle></svg>Privacy</a>
+</nav>
+
+<h2 class="t-label in-up d3" style="margin:22px 4px 8px">Common questions</h2>
+<div class="glass in-up d3" style="border-radius:var(--r-l);padding:4px">
+<details open><summary>Why can't others see my gate or flight?<svg class="ico i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" pathLength="1"></path></svg></summary><p class="t-small">For your safety. Others only see your zone, like "Zone B · after security", and a time range such as ~45 min free.</p></details>
+<details><summary>How does check-in know I'm airside?<svg class="ico i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" pathLength="1"></path></svg></summary><p class="t-small">We match your location to the terminal once, then forget the exact spot.</p></details>
+<details><summary>Can I use Dating and Networking together?<svg class="ico i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" pathLength="1"></path></svg></summary><p class="t-small">Yes. Each has its own profile, and you choose which are live on every trip.</p></details>
+<details><summary>What happens when my trip ends?<svg class="ico i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" pathLength="1"></path></svg></summary><p class="t-small">You disappear from Here. Matches and chats stay.</p></details>
+</div>
+<a class="row glass in-up d4" href="Grievance.html" style="margin-top:10px"><svg class="ico i-flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21V4.5" pathLength="1"></path><path class="body" d="M5.5 4.8h10.8l-2.4 4.1 2.4 4.1H5.5" pathLength="1"></path><circle class="dot" cx="5.5" cy="21" r="1.2" fill="currentColor" stroke="none"></circle></svg><span style="flex:1;min-width:0"><span style="display:block;font:500 15px/1.3 var(--font)">Make a formal complaint</span><span class="t-label" style="display:block;margin-top:3px">Grievance Officer · resolved within 7 days</span></span><svg class="ico i-chev-right" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;color:var(--text-3)"><path d="M9.5 6l6 6-6 6" pathLength="1"></path></svg></a>
+</div>
+
+<section aria-labelledby="cs" style="flex:none;padding-top:12px">
+<h2 id="cs" class="t-label" style="margin:0 4px 8px;display:flex;justify-content:space-between"><span>Contact support</span><span>Replies in ~10 min</span></h2>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px">
+<button type="button" class="btn btn-primary" style="padding:0 12px"><svg class="ico i-chat" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M15.3 4.6H7.1a3 3 0 0 0-3 3v6.8a3 3 0 0 0 3 3h1v3.3l3.9-3.3h5a3 3 0 0 0 3-3V7.6a3 3 0 0 0-3-3" pathLength="1"></path><circle class="dots" cx="8.4" cy="11" r="1.05" fill="currentColor" stroke="none"></circle><circle class="dot dots" cx="12" cy="11" r="1.25" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15.6" cy="11" r="1.05" fill="currentColor" stroke="none"></circle></svg>Chat</button>
+<a class="btn btn-glass" href="mailto:help@hopover.example" style="padding:0 12px"><svg class="ico i-mail" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M5.8 5.5h12.4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5.8a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z" pathLength="1"></path><path d="M4.3 7.4l7.7 5.4 7.7-5.4" pathLength="1"></path></svg>Email</a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){ return {}; } }
+</script>
+</body>
+</html>

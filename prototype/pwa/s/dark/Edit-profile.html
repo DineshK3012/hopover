@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Edit profile</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/dark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+sc-if{display:contents}
+.tile{position:relative;height:80px;border:0;padding:0;cursor:grab;transition:transform var(--t-base) var(--ease-spring),box-shadow var(--t-base)}
+.tile:hover{transform:scale(1.03);box-shadow:var(--glow-2)}
+.tile:focus-visible,.pick:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.grip{position:absolute;top:6px;right:6px;z-index:3;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);border:1px solid var(--line-2)}
+.pick{width:100%;border:0;font:inherit;color:#fff;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;border-radius:var(--r-m);transition:background var(--t-base),border-color var(--t-base)}
+.pick:hover{border-color:var(--line-3);background:var(--glass-3)}
+.sec{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;padding:54px 20px 34px">
+
+<header style="flex:none;position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px">
+<a class="icon-btn" href="You.html" aria-label="Back"><svg class="ico i-chev-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" pathLength="1"></path></svg></a>
+<div class="seg" role="group" aria-label="View" style="width:170px">
+<button type="button" class="{{ editCls }}" aria-pressed="{{ editOn }}" onClick="{{ showEdit }}">Edit</button>
+<button type="button" class="{{ previewCls }}" aria-pressed="{{ previewOn }}" onClick="{{ showPreview }}">Preview</button>
+</div>
+</header>
+
+<div class="in-up" style="flex:none;display:flex;align-items:center;gap:10px;margin-top:14px">
+<h1 class="t-h2" style="margin:0">Edit profile</h1>
+<span class="chip on"><svg class="ico i-like" viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><circle class="dot" cx="12" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg>Dating</span>
+<div class="toast glass-strong rim" role="status" style="margin-left:auto;padding:8px 12px;gap:6px;border-radius:var(--r-pill);animation-delay:600ms">
+<svg class="ico i-check" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke-width:2"><path d="M5 12.6l4.4 4.4L19 7.2" pathLength="1"></path></svg><span style="font:600 13px/1 var(--font)">Saved</span>
+</div>
+</div>
+
+<sc-if value="{{ isEdit }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin:16px -20px -34px;padding:0 20px 34px">
+<section class="in-up d1" aria-label="Photos">
+<div class="sec"><h2 class="t-label" style="margin:0">Photos · drag to reorder</h2><span class="t-label t-mono">5/6</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<button type="button" class="photo pt pt-1 tile" aria-label="Photo 1, main"><span class="grip" aria-hidden="true"><svg class="ico i-grip" viewBox="0 0 24 24" style="width:12px;height:12px"><circle class="dots" cx="9" cy="6" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="9" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="9" cy="18" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="6" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="18" r="1.3" fill="currentColor" stroke="none"></circle></svg></span><span style="position:absolute;left:8px;bottom:7px;z-index:3;font:600 12px/1 var(--font);text-shadow:0 1px 4px rgba(0,0,0,.8)">Main</span></button>
+<button type="button" class="photo lf-2 tile" aria-label="Photo 2"><span class="grip" aria-hidden="true"><svg class="ico i-grip" viewBox="0 0 24 24" style="width:12px;height:12px"><circle class="dots" cx="9" cy="6" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="9" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="9" cy="18" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="6" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="18" r="1.3" fill="currentColor" stroke="none"></circle></svg></span></button>
+<button type="button" class="photo lf-3 tile" aria-label="Photo 3"><span class="grip" aria-hidden="true"><svg class="ico i-grip" viewBox="0 0 24 24" style="width:12px;height:12px"><circle class="dots" cx="9" cy="6" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="9" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="9" cy="18" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="6" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="18" r="1.3" fill="currentColor" stroke="none"></circle></svg></span></button>
+<button type="button" class="photo lf-4 tile" aria-label="Photo 4"><span class="grip" aria-hidden="true"><svg class="ico i-grip" viewBox="0 0 24 24" style="width:12px;height:12px"><circle class="dots" cx="9" cy="6" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="9" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="9" cy="18" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="6" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="18" r="1.3" fill="currentColor" stroke="none"></circle></svg></span></button>
+<button type="button" class="photo lf-1 tile" aria-label="Photo 5"><span class="grip" aria-hidden="true"><svg class="ico i-grip" viewBox="0 0 24 24" style="width:12px;height:12px"><circle class="dots" cx="9" cy="6" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="9" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="9" cy="18" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="6" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="12" r="1.3" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15" cy="18" r="1.3" fill="currentColor" stroke="none"></circle></svg></span></button>
+<button type="button" class="tile pick" aria-label="Add a photo" style="justify-content:center;border:1px dashed var(--line-3);background:var(--glass-1);border-radius:var(--r-l);cursor:pointer"><svg class="ico i-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" pathLength="1"></path></svg></button>
+</div>
+</section>
+
+<section class="in-up d2" style="margin-top:18px" aria-label="Prompts">
+<div class="sec"><h2 class="t-label" style="margin:0">Prompts</h2><span class="t-label t-mono">2/3</span></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<button type="button" class="pick glass" style="padding:11px 14px"><span style="flex:1"><span class="t-label" style="display:block">Best airport snack</span><span style="display:block;margin-top:4px;font:500 15px/1.3 var(--font)">Masala chai and a bad paperback.</span></span><svg class="ico i-edit" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--text-3);width:18px;height:18px"><path class="body" d="M4.2 19.8l1-4.1L15.6 5.3a1.8 1.8 0 0 1 2.6 0l.5.5a1.8 1.8 0 0 1 0 2.6L8.3 18.8z" pathLength="1"></path><path d="M13.8 7.1l3.1 3.1" pathLength="1"></path><circle class="dot" cx="4.6" cy="19.4" r="1.05" fill="currentColor" stroke="none"></circle></svg></button>
+<button type="button" class="pick glass" style="padding:11px 14px"><span style="flex:1"><span class="t-label" style="display:block">Ask me about</span><span style="display:block;margin-top:4px;font:500 15px/1.3 var(--font)">Building payments for small shops.</span></span><svg class="ico i-edit" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--text-3);width:18px;height:18px"><path class="body" d="M4.2 19.8l1-4.1L15.6 5.3a1.8 1.8 0 0 1 2.6 0l.5.5a1.8 1.8 0 0 1 0 2.6L8.3 18.8z" pathLength="1"></path><path d="M13.8 7.1l3.1 3.1" pathLength="1"></path><circle class="dot" cx="4.6" cy="19.4" r="1.05" fill="currentColor" stroke="none"></circle></svg></button>
+</div>
+</section>
+
+<section class="in-up d3" style="margin-top:18px" aria-label="Basics">
+<h2 class="t-label sec">Basics</h2>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px">
+<button type="button" class="pick glass" style="min-height:56px;padding:8px 12px"><span style="flex:1;min-width:0"><span class="t-label" style="display:block">Work</span><span style="display:block;margin-top:3px;font:500 14px/1.3 var(--font)">Product lead</span></span><svg class="ico i-chev-right" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--text-3);width:16px;height:16px"><path d="M9.5 6l6 6-6 6" pathLength="1"></path></svg></button>
+<button type="button" class="pick glass" style="min-height:56px;padding:8px 12px"><span style="flex:1;min-width:0"><span class="t-label" style="display:block">Education</span><span style="display:block;margin-top:3px;font:500 14px/1.3 var(--font)">IIM Bangalore</span></span><svg class="ico i-chev-right" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--text-3);width:16px;height:16px"><path d="M9.5 6l6 6-6 6" pathLength="1"></path></svg></button>
+<button type="button" class="pick glass" style="min-height:56px;padding:8px 12px"><span style="flex:1;min-width:0"><span class="t-label" style="display:block">Height</span><span class="t-mono" style="display:block;margin-top:3px;font-size:14px;font-weight:500">165 cm</span></span><svg class="ico i-chev-right" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--text-3);width:16px;height:16px"><path d="M9.5 6l6 6-6 6" pathLength="1"></path></svg></button>
+<button type="button" class="pick glass" style="min-height:56px;padding:8px 12px"><span style="flex:1;min-width:0"><span class="t-label" style="display:block">Languages</span><span style="display:block;margin-top:3px;font:500 14px/1.3 var(--font)">English, Russian</span></span><svg class="ico i-chev-right" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--text-3);width:16px;height:16px"><path d="M9.5 6l6 6-6 6" pathLength="1"></path></svg></button>
+</div>
+</section>
+
+<a href="Networking-details.html" class="glass rim lift in-up d4" style="display:flex;align-items:center;gap:12px;margin-top:18px;padding:10px 14px;min-height:60px;border-radius:var(--r-m);text-decoration:none;color:#fff">
+<span class="chip" style="padding:0 10px"><svg class="ico i-briefcase" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M3.8 10a2.2 2.2 0 0 1 2.2-2.2h12a2.2 2.2 0 0 1 2.2 2.2v8a2.2 2.2 0 0 1-2.2 2.2H6A2.2 2.2 0 0 1 3.8 18z" pathLength="1"></path><path d="M9.2 7.8V6.3a1.5 1.5 0 0 1 1.5-1.5h2.6a1.5 1.5 0 0 1 1.5 1.5v1.5" pathLength="1"></path><path d="M3.8 13.2h6.3M13.9 13.2h6.3" pathLength="1"></path><circle class="dot" cx="12" cy="13.2" r="1.5" fill="currentColor" stroke="none"></circle></svg>Networking</span>
+<span style="flex:1;min-width:0"><span style="display:block;font:600 15px/1.2 var(--font)">Networking details</span><span class="t-label" style="display:block;margin-top:3px">Role, industry, open to</span></span>
+<svg class="ico i-chev-right" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--text-3);width:18px;height:18px"><path d="M9.5 6l6 6-6 6" pathLength="1"></path></svg>
+</a>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPreview }}" hint-placeholder-val="{{ false }}">
+<div class="in-up" style="flex:1;min-height:0;display:flex;flex-direction:column;margin-top:16px">
+<div class="photo pt pt-1 rim" style="flex:1;min-height:0;border-radius:var(--r-xl);box-shadow:var(--glow-2)">
+<div class="over" style="padding:20px">
+<div style="display:flex;align-items:center;gap:8px"><span style="font:600 30px/1 var(--font);letter-spacing:-.03em">Anastasia, 31</span><span class="badge-verified"><svg class="ico i-check" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;stroke-width:2.4"><path d="M5 12.6l4.4 4.4L19 7.2" pathLength="1"></path></svg></span></div>
+<div class="t-small" style="margin-top:6px">Product lead · fintech</div>
+<div style="display:flex;gap:6px;margin-top:12px"><span class="chip">~1 h free</span><span class="chip">Zone B · after security</span></div>
+<div class="glass" style="margin-top:14px;border-radius:var(--r-m);padding:12px 14px"><div class="t-label">Best airport snack</div><div style="margin-top:4px;font:500 16px/1.35 var(--font)">Masala chai and a bad paperback.</div></div>
+</div>
+</div>
+<p class="t-label" style="margin:14px 4px 0;display:flex;gap:8px;align-items:center"><svg class="ico i-lock" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path class="body" d="M7.2 10.8h9.6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7.2a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z" pathLength="1"></path><path class="shackle" d="M8.6 10.8V8a3.4 3.4 0 0 1 6.8 0v.6" pathLength="1"></path><circle class="dot" cx="12" cy="15.8" r="1.45" fill="currentColor" stroke="none"></circle></svg>How verified travellers in your zone see you. Gate, seat and flight stay private.</p>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = !!(this.state && this.state.preview);
+    return {
+      isEdit: !p, isPreview: p,
+      editCls: p ? "" : "on", previewCls: p ? "on" : "",
+      editOn: p ? "false" : "true", previewOn: p ? "true" : "false",
+      showEdit: () => this.setState({ preview: false }),
+      showPreview: () => this.setState({ preview: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

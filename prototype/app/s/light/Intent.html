@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Intent</title>
+<script src="../../bridge.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/light.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+.it{display:flex;flex-direction:column;gap:14px;width:100%;padding:20px;border-radius:26px;text-align:left;color:#0b0c0e;font:inherit;cursor:pointer;transition:transform var(--t-fast) var(--ease-out),box-shadow var(--t-base),border-color var(--t-base),background var(--t-base)}
+.it:hover{border-color:var(--line-3)}
+.it:active{transform:scale(.98)}
+.it:focus-visible{outline:2px solid #0b0c0e;outline-offset:3px}
+.it:not([aria-pressed="false"]){border-color:rgba(11,12,14,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,0.2),0 0 0 1px rgba(255,255,255,0.35),0 0 36px rgba(24,26,32,0.1)}
+.it .ck{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line-3);color:transparent;transition:all var(--t-base) var(--ease-spring)}
+.it:not([aria-pressed="false"]) .ck{background:#0b0c0e;border-color:#0b0c0e;color:#ffffff;box-shadow:0 0 16px rgba(255,255,255,0.4)}
+.it .tile{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;padding:54px 20px 34px;display:flex;flex-direction:column">
+
+<header style="display:flex;align-items:center;gap:16px;height:44px">
+<a class="icon-btn" href="Birthday.html" aria-label="Back"><svg class="ico i-chev-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" pathLength="1"></path></svg></a>
+<div class="steps" style="flex:1" role="progressbar" aria-label="Sign-up progress" aria-valuemin="1" aria-valuemax="9" aria-valuenow="3"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<span class="t-label t-mono" style="min-width:28px;text-align:right">3/9</span>
+</header>
+<main style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin:0 -20px;padding:8px 20px 16px;display:flex;flex-direction:column">
+
+<h1 class="t-h1 in-up" style="margin:32px 0 0">What brings you here?</h1>
+<p class="t-body in-up d1" style="margin:10px 0 0">Pick one or both.</p>
+
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:28px">
+<button type="button" class="it glass rim in-up d2" aria-pressed="{{ datingOn }}" onClick="{{ toggleDating }}">
+<span style="display:flex;justify-content:space-between;align-items:flex-start;width:100%">
+<span class="tile" style="background:#0b0c0e;color:#ffffff;box-shadow:0 0 24px rgba(255,255,255,0.2)"><svg class="ico i-like" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><circle class="dot" cx="12" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg></span>
+<span class="ck" aria-hidden="true"><svg class="ico i-check" viewBox="0 0 24 24" style="width:14px;height:14px;stroke-width:2.6"><path d="M5 12.6l4.4 4.4L19 7.2" pathLength="1"></path></svg></span>
+</span>
+<span><span class="t-h2" style="display:block">Dating</span>
+<span class="t-small" style="display:block;margin-top:4px">Meet someone for a coffee, a chat, or more.</span></span>
+</button>
+
+<button type="button" class="it glass rim in-up d3" aria-pressed="{{ netOn }}" onClick="{{ toggleNet }}">
+<span style="display:flex;justify-content:space-between;align-items:flex-start;width:100%">
+<span class="tile glass"><svg class="ico i-briefcase" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path class="body" d="M3.8 10a2.2 2.2 0 0 1 2.2-2.2h12a2.2 2.2 0 0 1 2.2 2.2v8a2.2 2.2 0 0 1-2.2 2.2H6A2.2 2.2 0 0 1 3.8 18z" pathLength="1"></path><path d="M9.2 7.8V6.3a1.5 1.5 0 0 1 1.5-1.5h2.6a1.5 1.5 0 0 1 1.5 1.5v1.5" pathLength="1"></path><path d="M3.8 13.2h6.3M13.9 13.2h6.3" pathLength="1"></path><circle class="dot" cx="12" cy="13.2" r="1.5" fill="currentColor" stroke="none"></circle></svg></span>
+<span class="ck" aria-hidden="true"><svg class="ico i-check" viewBox="0 0 24 24" style="width:14px;height:14px;stroke-width:2.6"><path d="M5 12.6l4.4 4.4L19 7.2" pathLength="1"></path></svg></span>
+</span>
+<span><span class="t-h2" style="display:block">Networking</span>
+<span class="t-small" style="display:block;margin-top:4px">Swap ideas with people in your field.</span></span>
+</button>
+</div>
+
+<p class="in-up d4" style="display:flex;gap:10px;align-items:flex-start;margin:20px 0 0">
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;margin-top:1px;color:var(--text-3)"><path d="M7 4l-3 3 3 3M4 7h12M17 20l3-3-3-3M20 17H8"></path></svg>
+<span class="t-label" style="font-weight:400;line-height:1.45">You get a separate profile for each. Switch any time.</span>
+</p>
+
+</main>
+<a class="btn btn-primary btn-block in-up d5" href="Photos.html">Continue</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { dating: true, net: true };
+  renderVals() {
+    const s = this.state || { dating: true, net: true };
+    return {
+      datingOn: s.dating ? "true" : "false", netOn: s.net ? "true" : "false",
+      toggleDating: () => this.setState({ dating: !s.dating }),
+      toggleNet: () => this.setState({ net: !s.net })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Where are you?</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/dark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+.zt{position:relative;z-index:1;min-height:56px;padding:10px 14px;border-radius:18px;text-align:left;cursor:pointer;color:#fff;font:inherit;display:flex;flex-direction:column;justify-content:space-between;background:rgba(12,13,15,.86);border:1px solid var(--line-2);transition:border-color var(--t-base),box-shadow var(--t-base),transform var(--t-fast) var(--ease-out)}
+.zt:hover{border-color:var(--line-3);box-shadow:0 0 20px rgba(255,255,255,.08)}
+.zt:active{transform:scale(.97)}
+.zt:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.zt.on{border-color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));box-shadow:var(--glow-3)}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;padding:54px 20px 34px;display:flex;flex-direction:column">
+
+<div style="display:flex;align-items:center;gap:12px">
+<a class="icon-btn" href="Checkin-scan.html" aria-label="Back"><svg class="ico i-chev-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" pathLength="1"></path></svg></a>
+<div class="toast glass-strong rim" role="status" style="flex:1;padding:8px 14px 8px 8px;border-radius:var(--r-pill);gap:10px">
+<span class="badge-verified" style="width:28px;height:28px"><svg class="ico i-check" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;stroke-width:2.4"><path d="M5 12.6l4.4 4.4L19 7.2" pathLength="1"></path></svg></span>
+<span style="font:600 14px/1.2 var(--font)">Location verified</span>
+<span class="t-label" style="margin-left:auto">Delhi</span>
+</div>
+</div>
+
+<h1 class="t-h1 in-up d1" style="margin:24px 0 0">Where are <span class="t-silver">you</span>?</h1>
+<p class="t-small in-up d1" style="margin:8px 0 0">People only ever see your zone, never your gate.</p>
+
+<section class="glass rim in-up d2" style="margin-top:20px;border-radius:var(--r-l);padding:14px">
+<div style="display:flex;align-items:center;gap:12px;padding:0 2px 12px">
+<span class="glass" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"></path></svg></span>
+<div style="flex:1"><div style="font:600 16px/1.2 var(--font)">Terminal 3</div><div class="t-label" style="margin-top:3px">Indira Gandhi International · DEL</div></div>
+</div>
+<div class="seg" role="group" aria-label="Security">
+<button type="button" class="{{ segBefore }}" onClick="{{ pickBefore }}">Before security</button>
+<button type="button" class="{{ segAfter }}" onClick="{{ pickAfter }}">After security</button>
+</div>
+</section>
+
+<section class="glass in-up d3" style="flex:1;min-height:0;margin-top:14px;border-radius:var(--r-l);padding:14px 14px 16px;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+<span class="t-label">Pick your zone · tap to change</span><span class="t-label t-mono">T3 · airside</span>
+</div>
+<div style="position:relative;flex:1;min-height:0;max-height:300px">
+<svg viewBox="0 0 320 188" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.2);stroke-width:1">
+<path d="M160 0v188M0 94h320" stroke-dasharray="2 5"></path>
+<circle cx="160" cy="94" r="5" fill="#000" stroke="rgba(255,255,255,.5)"></circle>
+</svg>
+<div role="radiogroup" aria-label="Zone" style="height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(56px,1fr));gap:14px 18px">
+<button type="button" role="radio" class="{{ zA }}" onClick="{{ pickA }}"><span style="font:600 17px/1 var(--font)">Zone A</span><span class="t-label">Food court</span></button>
+<button type="button" role="radio" class="{{ zB }}" onClick="{{ pickB }}"><span style="display:flex;align-items:center;justify-content:space-between;width:100%"><span style="font:600 17px/1 var(--font)">Zone B</span><span class="dot-live"></span></span><span class="t-label" style="color:var(--text-2)">You're here · cafés</span></button>
+<button type="button" role="radio" class="{{ zC }}" onClick="{{ pickC }}"><span style="font:600 17px/1 var(--font)">Zone C</span><span class="t-label">Lounges</span></button>
+<button type="button" role="radio" class="{{ zD }}" onClick="{{ pickD }}"><span style="font:600 17px/1 var(--font)">Zone D</span><span class="t-label">Duty free</span></button>
+</div>
+</div>
+</section>
+
+<a class="btn btn-primary btn-block in-up d4" href="Time-window.html" style="margin-top:20px;flex:none">Confirm Zone B<svg class="ico i-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5" pathLength="1"></path></svg></a>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { after: true, zone: "B" };
+  renderVals() {
+    const s = this.state || { after: true, zone: "B" };
+    const z = (k) => (s.zone === k ? "zt on" : "zt");
+    const go = (k) => () => this.setState({ zone: k });
+    return {
+      segBefore: s.after ? "" : "on", segAfter: s.after ? "on" : "",
+      pickBefore: () => this.setState({ after: false }), pickAfter: () => this.setState({ after: true }),
+      zA: z("A"), zB: z("B"), zC: z("C"), zD: z("D"),
+      pickA: go("A"), pickB: go("B"), pickC: go("C"), pickD: go("D")
+    };
+  }
+}
+</script>
+</body>
+</html>

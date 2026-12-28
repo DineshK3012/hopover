@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Language and region</title>
+<script src="../../bridge.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/dark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+.rad{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px;border-radius:var(--r-m);cursor:pointer;transition:background var(--t-base)}
+.rad:hover{background:var(--glass-1)}
+.rad+.rad{box-shadow:inset 0 1px 0 var(--line-1)}
+.rad b{font:500 16px/1.3 var(--font)}
+.rad span{margin-left:auto;font:400 13px/1.3 var(--font);color:var(--text-3)}
+.rad input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-3);margin:0;flex:none;cursor:pointer;transition:border-color var(--t-base),background var(--t-base)}
+.rad input:checked{border-color:#fff;background:radial-gradient(circle,#fff 0 5px,transparent 5.5px);box-shadow:0 0 12px rgba(255,255,255,.3)}
+.rad input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.rad:has(input:checked){background:var(--glass-2)}
+.sr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 14px;font:500 15px/1.3 var(--font);color:#fff;text-decoration:none;border-radius:var(--r-m)}
+.sr+.sr{box-shadow:inset 0 1px 0 var(--line-1)}
+.sr:is(a,button):hover{background:var(--glass-1)}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;padding:54px 20px 0">
+<header style="flex:none;display:flex;align-items:center">
+<a class="icon-btn" href="Settings.html" aria-label="Back"><svg class="ico i-chev-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" pathLength="1"></path></svg></a>
+</header>
+<h1 class="t-h1 in-up" style="flex:none;margin:14px 0 0">Language and region</h1>
+
+<div style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 34px">
+<fieldset class="in-up d1" style="border:0;margin:20px 0 0;padding:0">
+<legend class="t-label" style="padding:0 4px;margin-bottom:8px">App language</legend>
+<div class="glass" style="border-radius:var(--r-l);padding:4px">
+<label class="rad"><input type="radio" name="lang" checked><b>English</b><span>India</span></label>
+<label class="rad"><input type="radio" name="lang"><b lang="hi">हिन्दी</b><span>Hindi</span></label>
+<label class="rad"><input type="radio" name="lang"><b lang="ta">தமிழ்</b><span>Tamil</span></label>
+<label class="rad"><input type="radio" name="lang"><b lang="bn">বাংলা</b><span>Bengali</span></label>
+<label class="rad"><input type="radio" name="lang"><b lang="mr">मराठी</b><span>Marathi</span></label>
+<label class="rad"><input type="radio" name="lang"><b lang="te">తెలుగు</b><span>Telugu</span></label>
+</div>
+</fieldset>
+
+<h2 class="t-label in-up d2" style="margin:24px 4px 8px">Region and formats</h2>
+<div class="glass in-up d2" style="border-radius:var(--r-l);padding:4px">
+<button type="button" class="sr" style="width:100%;border:0;background:transparent;cursor:pointer;text-align:left">Region<span style="display:flex;align-items:center;gap:6px;color:var(--text-3);font-weight:400">India<svg class="ico i-chev-right" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M9.5 6l6 6-6 6" pathLength="1"></path></svg></span></button>
+<div class="sr"><span id="un">Units</span><div class="seg" role="group" aria-labelledby="un" style="width:56%"><button type="button" class="on" aria-pressed="true">Metric</button><button type="button" aria-pressed="false">Imperial</button></div></div>
+<div class="sr"><span id="tf">Time format</span><div class="seg" role="group" aria-labelledby="tf" style="width:56%"><button type="button" class="on t-mono" aria-pressed="true">24 h</button><button type="button" class="t-mono" aria-pressed="false">12 h</button></div></div>
+</div>
+<p class="t-label in-up d3" style="margin:10px 4px 0">Example: boarding at <span class="t-mono" style="color:var(--text-2)">15:10</span>, Runway Café <span class="t-mono" style="color:var(--text-2)">300 m</span> away.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){ return {}; } }
+</script>
+</body>
+</html>

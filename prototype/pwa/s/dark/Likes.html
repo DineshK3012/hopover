@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Likes</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/dark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+.scr{scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.lk{display:flex;flex-direction:column;color:#fff;text-decoration:none;border-radius:22px}
+.lk:active{transform:scale(.98)}
+.lk:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.lk .ph{height:132px;border-radius:21px 21px 0 0}
+.lk .ph .chip{position:absolute;top:10px;left:10px;z-index:2;height:26px;padding:0 10px;font-size:13px}
+.lk .ph .chip:not(.on){background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.lk q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:400 14px/1.35 var(--font);color:var(--text-2);quotes:"\201C" "\201D"}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;padding:54px 20px 0;display:flex;flex-direction:column">
+
+<header class="in-up" style="display:flex;align-items:center;justify-content:space-between;height:40px">
+<h1 class="t-h1" style="margin:0">Likes</h1>
+<span class="chip"><span class="dot-live"></span>Delhi T3 · Zone B</span>
+</header>
+
+<div class="seg in-up d1" role="tablist" style="margin-top:16px">
+<button type="button" role="tab" aria-selected="true" class="on">Liked you (4)</button>
+<button type="button" role="tab" aria-selected="false">You liked</button>
+</div>
+
+<div class="scr" style="flex:1;min-height:0;overflow-y:auto;margin:16px -20px 0;padding:0 20px 110px">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+
+<a class="lk glass lift in-up d2" href="Profile-detail.html" aria-label="Mila, 27, Dating. Open profile">
+<div class="photo pt pt-2 ph"><span class="chip on"><svg class="ico i-like" viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><circle class="dot" cx="12" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg>Dating</span>
+<div class="over" style="padding:10px 12px"><span style="font:600 16px/1 var(--font)">Mila, 27</span></div></div>
+<div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1">
+<span class="t-label">Liked your prompt</span>
+<q>Your bookshop hack is real. Coffee before we board?</q>
+<span class="chip t-mono" style="margin-top:auto;align-self:flex-start;height:26px;font:500 13px/1 var(--mono)">~40 min</span>
+</div>
+</a>
+
+<a class="lk glass lift in-up d2" href="Profile-detail.html" aria-label="Cole, 34, Networking. Open profile">
+<div class="photo pt pt-5 ph"><span class="chip"><svg class="ico i-briefcase" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M3.8 10a2.2 2.2 0 0 1 2.2-2.2h12a2.2 2.2 0 0 1 2.2 2.2v8a2.2 2.2 0 0 1-2.2 2.2H6A2.2 2.2 0 0 1 3.8 18z" pathLength="1"></path><path d="M9.2 7.8V6.3a1.5 1.5 0 0 1 1.5-1.5h2.6a1.5 1.5 0 0 1 1.5 1.5v1.5" pathLength="1"></path><path d="M3.8 13.2h6.3M13.9 13.2h6.3" pathLength="1"></path><circle class="dot" cx="12" cy="13.2" r="1.5" fill="currentColor" stroke="none"></circle></svg>Networking</span>
+<div class="over" style="padding:10px 12px"><span style="font:600 16px/1 var(--font)">Cole, 34</span></div></div>
+<div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1">
+<span class="t-label">Liked your intro</span>
+<q>Fellow founder. Twenty minutes to swap notes?</q>
+<span class="chip t-mono" style="margin-top:auto;align-self:flex-start;height:26px;font:500 13px/1 var(--mono)">~1 h 10 min</span>
+</div>
+</a>
+
+<a class="lk glass lift in-up d3" href="Profile-detail.html" aria-label="Polina, 28, Dating. Open profile">
+<div class="photo pt pt-7 ph"><span class="chip on"><svg class="ico i-like" viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><circle class="dot" cx="12" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg>Dating</span>
+<div class="over" style="padding:10px 12px"><span style="font:600 16px/1 var(--font)">Polina, 28</span></div></div>
+<div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1">
+<span class="t-label">Liked your photo</span>
+<q>Aisle, always. Happy to defend it over filter coffee.</q>
+<span class="chip t-mono" style="margin-top:auto;align-self:flex-start;height:26px;font:500 13px/1 var(--mono)">~30 min</span>
+</div>
+</a>
+
+<a class="lk glass lift in-up d3" href="Profile-detail.html" aria-label="Irina, 30, Networking, leaving soon. Open profile">
+<div class="photo pt pt-6 ph"><span class="chip"><svg class="ico i-briefcase" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M3.8 10a2.2 2.2 0 0 1 2.2-2.2h12a2.2 2.2 0 0 1 2.2 2.2v8a2.2 2.2 0 0 1-2.2 2.2H6A2.2 2.2 0 0 1 3.8 18z" pathLength="1"></path><path d="M9.2 7.8V6.3a1.5 1.5 0 0 1 1.5-1.5h2.6a1.5 1.5 0 0 1 1.5 1.5v1.5" pathLength="1"></path><path d="M3.8 13.2h6.3M13.9 13.2h6.3" pathLength="1"></path><circle class="dot" cx="12" cy="13.2" r="1.5" fill="currentColor" stroke="none"></circle></svg>Networking</span>
+<div class="over" style="padding:10px 12px"><span style="font:600 16px/1 var(--font)">Irina, 30</span></div></div>
+<div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1">
+<span class="t-label">Liked your prompt</span>
+<q>Also flying to Mumbai. Quick strategy chat?</q>
+<span class="chip chip-outline urgent" style="margin-top:auto;align-self:flex-start;height:26px;font-size:13px"><svg class="ico i-clock" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M14.02 5.47A7.8 7.8 0 1 1 9.98 5.47" pathLength="1"></path><path d="M12 9.2v3.8l2.8 1.7" pathLength="1"></path><circle class="dot" cx="12" cy="5.2" r="1.3" fill="currentColor" stroke="none"></circle></svg>Leaving soon</span>
+</div>
+</a>
+</div>
+
+<p class="t-label in-up d4" style="margin:18px 0 0;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center">
+<svg class="ico i-plane" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><g transform="rotate(45 12 12)"><path class="body" d="M12 2.6v17.2M12 9.6l-8.4 4.6M12 9.6l8.4 4.6M12 17.6l-3 2.2M12 17.6l3 2.2" pathLength="1"></path></g><circle class="dot trail" cx="5.2" cy="18.8" r="1.25" fill="currentColor" stroke="none"></circle></svg>Likes expire when either of you leaves the airport.</p>
+</div>
+
+<nav class="tabbar" aria-label="Main">
+<a class="tab" href="Here.html"><svg class="ico i-here" viewBox="0 0 24 24" aria-hidden="true"><path class="orbit" d="M19.40 8.23A8.3 8.3 0 1 1 15.77 4.60" pathLength="1"></path><path class="beam" d="M16.53 12.80A4.6 4.6 0 1 1 11.20 7.47" pathLength="1"></path><circle class="dot" cx="12" cy="12" r="2" fill="currentColor" stroke="none"></circle></svg>Here</a>
+<a class="tab on" href="Likes.html" aria-current="page"><svg class="ico i-like" viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><circle class="dot" cx="12" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg>Likes<span class="pip"></span></a>
+<a class="tab" href="Chats.html"><svg class="ico i-chat" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M15.3 4.6H7.1a3 3 0 0 0-3 3v6.8a3 3 0 0 0 3 3h1v3.3l3.9-3.3h5a3 3 0 0 0 3-3V7.6a3 3 0 0 0-3-3" pathLength="1"></path><circle class="dots" cx="8.4" cy="11" r="1.05" fill="currentColor" stroke="none"></circle><circle class="dot dots" cx="12" cy="11" r="1.25" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15.6" cy="11" r="1.05" fill="currentColor" stroke="none"></circle></svg>Chats</a>
+<a class="tab" href="You.html"><svg class="ico i-user" viewBox="0 0 24 24" aria-hidden="true"><path class="head" d="M15.59 7.10A3.7 3.7 0 1 1 12.90 4.41" pathLength="1"></path><path class="body" d="M5 20.2c.9-3.9 3.6-6 7-6s6.1 2.1 7 6" pathLength="1"></path></svg>You</a>
+</nav>
+<a class="orb" href="Trip-pass.html" aria-label="Trip pass: 1 hour 12 minutes left" style="--left:62"><small>Trip</small><span class="flap" aria-label="1:12"><i>1</i><b>:</b><i>1</i><i>2</i></span></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

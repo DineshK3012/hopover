@@ -1,0 +1,6 @@
+/* Hopover prototype: each kit screen fills the phone instead of a fixed 390×844 board */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body>x-dc>div.lo{width:100%!important;height:100vh!important}
+*{-webkit-tap-highlight-color:transparent;scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+a,button{touch-action:manipulation}

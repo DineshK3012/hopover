@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Offline and error states</title>
+<script src="../../bridge.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/light.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+.ep{flex:1;min-height:0;overflow:hidden;border-radius:var(--r-xl);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.il{position:relative;width:60px;height:60px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--glass-2);border:1px solid var(--line-2)}
+.il::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--line-1)}
+.il .ico{width:26px;height:26px}
+.ep h2{margin:0;font:600 18px/1.25 var(--font);letter-spacing:-.01em}
+.ep p{margin:4px 0 0;font:400 14px/1.4 var(--font);color:var(--text-2)}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:54px 20px 34px">
+
+<p class="t-label in-up" style="flex:none;margin:0 4px">When things go wrong</p>
+
+<section class="ep glass rim in-up d1" role="alert" aria-labelledby="e1">
+<div style="display:flex;align-items:center;gap:20px">
+<span class="il float" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 12.6a10 10 0 0 1 4.3-2.4M19 12.6a10 10 0 0 0-2.1-1.5M2 8.8a15 15 0 0 1 4.1-2.5M22 8.8A15 15 0 0 0 11 5M12 20h.01"></path></svg></span>
+<div style="min-width:0"><h2 id="e1">You're offline</h2><p>Your trip stays live. We'll sync likes and messages when you're back.</p></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;padding-left:80px"><button type="button" class="btn btn-glass btn-sm" style="min-height:44px"><svg class="ico i-refresh" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M19.6 11.2a7.6 7.6 0 1 0-2.2 5.6" pathLength="1"></path><path d="M19.8 5.2v6h-6" pathLength="1"></path></svg>Retry</button></div>
+</section>
+
+<section class="ep in-up d2" role="alert" aria-labelledby="e2" style="border:1px dashed rgba(11,12,14,.5);background:var(--glass-1)">
+<div style="display:flex;align-items:center;gap:20px">
+<span class="il urgent" aria-hidden="true" style="border-style:dashed;border-color:var(--line-3)"><svg class="ico i-pin-alert" viewBox="0 0 24 24"><path class="body" d="M12 21s-6.6-5.7-6.6-11.1a6.6 6.6 0 0 1 13.2 0C18.6 15.3 12 21 12 21z" pathLength="1"></path><path d="M12 6.6v3.4" pathLength="1"></path><circle class="dot" cx="12" cy="12.6" r="1.05" fill="currentColor" stroke="none"></circle></svg></span>
+<div style="min-width:0"><h2 id="e2">Location couldn't be verified</h2><p>Step closer to a window or turn on precise location.</p></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;padding-left:80px"><button type="button" class="btn btn-glass btn-sm" style="min-height:44px">Try again</button><a class="btn btn-ghost btn-sm" href="Checkin-zone.html" style="min-height:44px">Enter zone manually</a></div>
+</section>
+
+<section class="ep glass rim in-up d3" role="alert" aria-labelledby="e3">
+<div style="display:flex;align-items:center;gap:20px">
+<span class="il" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="40 14"></circle><path d="M9 10h.01M15 10h.01M9.5 15.5h5"></path></svg></span>
+<div style="min-width:0"><h2 id="e3">Something went wrong</h2><p>Not your fault. Nothing was lost. Give it another go.</p></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;padding-left:80px"><button type="button" class="btn btn-glass btn-sm" style="min-height:44px">Reload</button></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic { renderVals(){ return {}; } }
+</script>
+</body>
+</html>

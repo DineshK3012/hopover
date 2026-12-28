@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Safety sheet</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/light.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+.sr{width:100%;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer;min-height:56px;padding:8px 12px;gap:14px}
+.sr:active{transform:scale(.985)}
+.sr:focus-visible{outline:2px solid #0b0c0e;outline-offset:2px}
+.sr .tl{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--glass-2);border:1px solid var(--line-1);flex:none}
+.sr .nm{display:block;font:600 16px/1.25 var(--font)}
+.sr .chev{color:var(--text-3)}
+.sos{border:1.5px dashed rgba(11,12,14,.7);border-radius:18px;padding:10px 14px}
+.sos:hover{border-style:solid;background:var(--glass-1)}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;padding:54px 20px 34px;display:flex;flex-direction:column">
+
+<div aria-hidden="true" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px;height:48px"><span class="icon-btn"><svg class="ico i-chev-left" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6" pathLength="1"></path></svg></span><span class="avatar pt pt-3" style="width:36px;height:36px"></span><span style="font:600 16px var(--font)">Ryan</span></div>
+<div class="bub in" style="margin-top:12px">Runway Café works. See you there.</div>
+</div>
+
+<div class="scrim"></div>
+
+<section class="sheet glass-strong rim" role="dialog" aria-modal="true" aria-labelledby="sf-t">
+<div class="grab"></div>
+<div style="display:flex;align-items:center;gap:12px">
+<span class="badge-verified" style="width:40px;height:40px;border-radius:14px" aria-hidden="true"><svg class="ico i-shield-check" viewBox="0 0 24 24"><path class="body" d="M12 3.2l7.2 2.9v5.6c0 4.4-3 7.9-7.2 9.3-4.2-1.4-7.2-4.9-7.2-9.3V6.1z" pathLength="1"></path><path d="M9 12.2l2.1 2.1 4-4" pathLength="1"></path></svg></span>
+<div style="flex:1">
+<h2 id="sf-t" class="t-h2" style="margin:0">Safety</h2>
+<p class="t-label" style="margin:4px 0 0">With Ryan · only you see this</p>
+</div>
+<a class="icon-btn" href="Chat-thread.html" aria-label="Close"><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" pathLength="1"></path></svg></a>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:2px;margin-top:16px">
+<button type="button" class="row sr glass rim in-up d1" style="padding:10px 12px;margin-bottom:8px">
+<span class="tl" style="background:#0b0c0e;color:#ffffff;box-shadow:0 0 20px rgba(255,255,255,0.25)"><svg class="ico i-eye-off" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M2.8 12s3.4-6.2 9.2-6.2 9.2 6.2 9.2 6.2-3.4 6.2-9.2 6.2S2.8 12 2.8 12z" pathLength="1"></path><path d="M14.99 11.20A3.1 3.1 0 1 1 12.80 9.01" pathLength="1"></path><path class="slash" d="M4.4 4.4l15.2 15.2" pathLength="1"></path></svg></span>
+<span style="flex:1;min-width:0"><span class="nm">Hide me now</span><span class="t-label">Instantly disappear from discovery</span></span>
+</button>
+<a class="row sr in-up d2" href="Share-meetup.html"><span class="tl"><svg class="ico i-share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.8V4.6M7.6 9L12 4.6 16.4 9" pathLength="1"></path><path class="body" d="M5 13.6v4.9A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4.9" pathLength="1"></path></svg></span><span style="flex:1;min-width:0"><span class="nm">Share my meetup</span><span class="t-label">Runway Café · <span class="t-mono">14:20</span></span></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+<button type="button" class="row sr in-up d2"><span class="tl"><svg class="ico i-heart-off" viewBox="0 0 24 24" aria-hidden="true"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><path class="slash" d="M4.4 4.4l15.2 15.2" pathLength="1"></path></svg></span><span style="flex:1;min-width:0"><span class="nm">Unmatch</span><span class="t-label">End the chat quietly</span></span></button>
+<button type="button" class="row sr in-up d3"><span class="tl"><svg class="ico i-block" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M18.96 7.30A8.4 8.4 0 1 1 16.70 5.04" pathLength="1"></path><path d="M6.3 6.3l11.4 11.4" pathLength="1"></path></svg></span><span style="flex:1;min-width:0"><span class="nm">Block</span><span class="t-label">They can't see or message you</span></span></button>
+<a class="row sr in-up d3" href="Report.html"><span class="tl"><svg class="ico i-flag" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 21V4.5" pathLength="1"></path><path class="body" d="M5.5 4.8h10.8l-2.4 4.1 2.4 4.1H5.5" pathLength="1"></path><circle class="dot" cx="5.5" cy="21" r="1.2" fill="currentColor" stroke="none"></circle></svg></span><span style="flex:1;min-width:0"><span class="nm">Report</span><span class="t-label">Tell us what happened</span></span><svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a>
+</div>
+
+<a class="row sr sos in-up d4" href="tel:112" style="margin-top:12px"><span class="tl urgent" style="background:transparent;border:1px solid rgba(11,12,14,.5)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span><span style="flex:1;min-width:0"><span class="nm">Emergency <span class="t-mono">112</span></span><span class="t-label" style="color:var(--text-2)">Call local emergency services</span></span></a>
+
+<div style="display:flex;justify-content:center;margin-top:8px">
+<a class="btn btn-ghost" href="Safety-centre.html">Safety centre<svg class="ico i-chev-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6" pathLength="1"></path></svg></a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

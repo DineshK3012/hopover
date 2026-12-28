@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Splash</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/light.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+.lo:has(.sp-tap:hover) .sp-hint{color:#0b0c0e}
+.sp-tap:focus-visible{outline:2px solid #0b0c0e;outline-offset:-6px;border-radius:44px}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;padding:54px 20px 34px;display:flex;flex-direction:column;align-items:center">
+
+<div aria-hidden="true" style="position:absolute;left:50%;top:330px;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,12,14,.09),transparent 70%);pointer-events:none"></div>
+
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;width:100%;margin-top:-30px">
+<div class="radar in-up" style="width:300px;height:300px">
+<span aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;border:1px solid var(--line-1)"></span>
+<span aria-hidden="true" style="position:absolute;inset:50px;border-radius:50%;border:1px solid var(--line-1)"></span>
+<span aria-hidden="true" style="position:absolute;inset:100px;border-radius:50%;border:1px solid var(--line-2)"></span>
+<span class="sweep" aria-hidden="true" style="animation-duration:7s;opacity:.55"></span>
+<i></i><i></i><i></i>
+<span style="position:relative;width:92px;height:92px;display:grid;place-items:center;color:var(--text-1)">
+<svg class="hh" viewBox="0 0 100 100" width="66" height="66" role="img" aria-label="Hopover" style="display:block;overflow:visible;transform:translateX(2px)"><g fill="none" stroke="currentColor" stroke-width="12.5" stroke-linecap="round"><path class="hh-stem" d="M27 12 V 88" pathLength="1"></path><path class="hh-sh" d="M27 60 C 27 40, 40 31, 52 31 C 64 31, 72.6 38.5, 73.5 47" pathLength="1"></path></g><circle class="hh-trail" cx="73.6" cy="58.6" r="3.2" fill="currentColor"></circle><circle class="hh-trail hh-trail2" cx="73.6" cy="72" r="3.4" fill="currentColor"></circle><circle class="hh-rip" cx="73.6" cy="88" r="6.25" fill="none" stroke="currentColor" stroke-width="2"></circle><circle class="hh-land" cx="73.6" cy="88" r="6.25" fill="currentColor"></circle></svg>
+</span>
+</div>
+
+<div style="display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+<h1 class="in-up d2" style="margin:0;color:var(--text-1)"><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Hopover</span><span aria-hidden="true"><span class="hw4" style="position:relative;display:inline-flex;align-items:baseline;font:600 58px/1 Geist,system-ui,sans-serif;letter-spacing:-.05em;padding-top:27px">h<span style="position:relative;display:inline-flex;align-items:baseline"><span style="position:relative;display:inline-block">o<svg viewBox="0 0 10 10" aria-hidden="true" style="position:absolute;left:calc(50% + .022em);top:var(--oc,.56em);width:.105em;height:.105em;margin:-.0525em 0 0 -.0525em;overflow:visible"><circle class="o-dot" cx="5" cy="5" r="5" fill="currentColor"></circle></svg></span>p<span style="position:relative;display:inline-block">o<svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;left:calc(50% + .022em);top:var(--oc,.565em);width:.17em;height:.17em;margin:-.085em 0 0 -.085em;overflow:visible"><path class="hw-heart" d="M50 86 C 50 86, 12 62, 12 37 C 12 22, 23 13, 35 13 C 42.5 13, 47.5 17.5, 50 24 C 52.5 17.5, 57.5 13, 65 13 C 77 13, 88 22, 88 37 C 88 62, 50 86, 50 86 Z" fill="currentColor"></path></svg></span><svg viewBox="0 0 100 40" aria-hidden="true" style="position:absolute;left:var(--ax,.28em);top:-.42em;width:var(--aw,1.15em);height:calc(var(--aw,1.15em) * .4);overflow:visible"><defs><mask id="hwm4" maskUnits="userSpaceOnUse" x="-10" y="-20" width="120" height="70"><path d="M0 40 C 20 8, 80 8, 100 40" fill="none" stroke="#fff" stroke-width="9" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" dur="6.4s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.055;0.523;1"></animate></path></mask></defs><g mask="url(#hwm4)"><path d="M0 40 C 20 8, 80 8, 100 40" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="5 5.6"></path><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.84;.93;1"></animate></g><g><path d="M9.4 0C9.4-.95 8.5-1.25 7.4-1.25H2.4L-3.4-8.2H-5.3L-2.4-1.25H-6.6L-8.5-3.6H-9.7L-8.7 0-9.7 3.6H-8.5L-6.6 1.25H-2.4L-5.3 8.2H-3.4L2.4 1.25H7.4C8.5 1.25 9.4.95 9.4 0Z" fill="currentColor" transform="scale(.8)"></path><animateMotion dur="6.4s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyTimes="0;0.055;0.523;1" keyPoints="0;0;1;1" path="M0 40 C 20 8, 80 8, 100 40"></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.84;.93;1"></animate></g></svg></span>ver</span></span></h1>
+<p class="t-body in-up d4" style="margin:0;font-size:17px;max-width:260px">Meet someone before you board.</p>
+</div>
+</div>
+
+<div class="in-up d5" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+<span class="t-label sp-hint" style="display:inline-flex;align-items:center;gap:8px;transition:color var(--t-base)"><span class="dot-live" style="width:6px;height:6px"></span>Tap anywhere to begin</span>
+<span class="t-label t-mono" style="font-size:12px;letter-spacing:.12em">DATING · NETWORKING</span>
+</div>
+
+<a class="sp-tap" href="Welcome.html" aria-label="Continue" style="position:absolute;inset:0;z-index:5;border-radius:0"></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

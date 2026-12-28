@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Toasts and dialogs</title>
+<script src="../../bridge.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/light.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+sc-if{display:contents}
+.toast{min-height:56px}
+.toast b{font:600 15px/1.3 var(--font)}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;padding:54px 20px 110px">
+
+<div aria-hidden="true" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;opacity:.7">
+<div class="glass tripbar" style="flex:none;min-height:48px"><span class="dot-live"></span><span class="t-small" style="flex:1;color:#0b0c0e">Delhi T3 · Zone B</span><span class="chip">9 here now</span></div>
+<div class="seg" style="flex:none"><span class="on" style="display:grid;place-items:center;min-height:40px;border-radius:var(--r-pill);font:500 14px/1 var(--font)">Dating</span><span style="display:grid;place-items:center;font:500 14px/1 var(--font);color:var(--text-3)">Networking</span></div>
+<div class="photo pt-3" style="flex:1;min-height:0;border-radius:var(--r-xl)">
+<div class="over"><div style="font:600 28px/1 var(--font)">Ryan, 29</div><div class="t-small" style="margin-top:6px">Architect · Austin · ~40 min free</div></div>
+</div>
+</div>
+
+<nav class="tabbar" aria-hidden="true">
+<span class="tab on"><svg class="ico i-target" viewBox="0 0 24 24"><path class="body" d="M18.71 8.43A7.6 7.6 0 1 1 15.57 5.29" pathLength="1"></path><circle class="dot" cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"></circle></svg>Here</span>
+<span class="tab"><svg class="ico i-like" viewBox="0 0 24 24"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><circle class="dot" cx="12" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg>Likes</span>
+<span class="tab"><svg class="ico i-chat" viewBox="0 0 24 24"><path class="body" d="M15.3 4.6H7.1a3 3 0 0 0-3 3v6.8a3 3 0 0 0 3 3h1v3.3l3.9-3.3h5a3 3 0 0 0 3-3V7.6a3 3 0 0 0-3-3" pathLength="1"></path><circle class="dots" cx="8.4" cy="11" r="1.05" fill="currentColor" stroke="none"></circle><circle class="dot dots" cx="12" cy="11" r="1.25" fill="currentColor" stroke="none"></circle><circle class="dots" cx="15.6" cy="11" r="1.05" fill="currentColor" stroke="none"></circle></svg>Chats</span>
+<span class="tab"><svg class="ico i-user" viewBox="0 0 24 24"><path class="head" d="M15.59 7.10A3.7 3.7 0 1 1 12.90 4.41" pathLength="1"></path><path class="body" d="M5 20.2c.9-3.9 3.6-6 7-6s6.1 2.1 7 6" pathLength="1"></path></svg>You</span>
+</nav>
+<a class="orb" href="Trip-pass.html" aria-label="Trip pass: 1 hour 12 minutes left" style="--left:62"><small>Trip</small><span class="flap" aria-label="1:12"><i>1</i><b>:</b><i>1</i><i>2</i></span></a>
+
+<div class="scrim" style="position:absolute"></div>
+
+<div style="position:absolute;inset:0;padding:54px 20px 34px;display:flex;flex-direction:column;gap:16px">
+<div role="status" aria-live="polite" style="flex:none;display:flex;flex-direction:column;gap:8px">
+<div class="toast glass-strong rim">
+<span class="badge-verified" style="width:28px;height:28px"><svg class="ico i-check" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;stroke-width:2.2"><path d="M5 12.6l4.4 4.4L19 7.2" pathLength="1"></path></svg></span>
+<b style="flex:1">Like sent</b><a class="btn btn-ghost btn-sm" href="Likes.html" style="min-height:44px">View</a>
+</div>
+<div class="toast glass-strong" style="animation-delay:120ms">
+<span class="avatar sm pt-3"></span>
+<b style="flex:1;font-weight:500">Ryan is typing…</b>
+<span class="typing" aria-hidden="true" style="padding:8px 10px"><i></i><i></i><i></i></span>
+</div>
+<div class="toast" style="animation-delay:240ms;background:rgba(255,255,255,.86);border:1px dashed rgba(11,12,14,.55)">
+<svg class="ico urgent" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"></circle><path d="M12 9.5V13l2.5 1.5M9.5 3h5"></path></svg>
+<b style="flex:1;font-weight:500">Leaving soon: <span class="t-mono">10 min</span> left</b>
+</div>
+</div>
+
+<div style="flex:1;min-height:0;display:grid;place-items:center">
+<sc-if value="{{ open }}" hint-placeholder-val="{{ true }}">
+<div class="dialog glass-strong rim" role="alertdialog" aria-modal="true" aria-labelledby="dt" aria-describedby="dd" style="position:relative;left:auto;right:auto;top:auto;transform:none;animation-name:fadeUp;width:100%;padding:22px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),var(--glow-2)">
+<span class="avatar lg pt-3 ring" style="display:block;margin:0 auto;width:56px;height:56px"></span>
+<h2 id="dt" class="t-h2" style="margin:14px 0 0">Unmatch Ryan?</h2>
+<p id="dd" class="t-small" style="margin:8px 0 0;text-wrap:balance">You won't see each other again on this trip or later.</p>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px">
+<button type="button" class="btn btn-ghost btn-block" style="min-height:52px;border:1px solid var(--line-2)" onClick="{{ close }}">Cancel</button>
+<button type="button" class="btn btn-primary btn-block" onClick="{{ close }}">Unmatch</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ closed }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="btn btn-glass in-up" onClick="{{ show }}" >Show dialog</button>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const open = !(this.state && this.state.closed);
+    return {
+      open, closed: !open,
+      close: () => this.setState({ closed: true }),
+      show: () => this.setState({ closed: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

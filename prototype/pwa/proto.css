@@ -1,0 +1,15 @@
+/* Hopover prototype: each kit screen fills the phone instead of a fixed 390×844 board */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body>x-dc>div.lo{width:100%!important;height:100vh!important}
+*{-webkit-tap-highlight-color:transparent;scrollbar-width:none}
+::-webkit-scrollbar{display:none}
+a,button{touch-action:manipulation}
+html.re .in-up{animation:none!important}
+@media (max-height:660px){body>x-dc>div.lo{padding-top:30px!important}}
+/* phones: the phone's own status bar is outside the app, so the kit's 54px status-bar gap shrinks */
+html.ph body>x-dc>div.lo[style*="padding:54px"]{padding-top:16px!important}
+html.ph body>x-dc>div.lo [style*="top:54px"]{top:16px!important}
+/* phones: a zoomed-out, denser layout. Everything is drawn smaller and the screen gets proportionally more room */
+html.ph body>x-dc>div.lo{zoom:var(--z,1);width:var(--zw,100%)!important;height:var(--zh,100vh)!important}
+html{scrollbar-width:none}
+html.ph body{position:fixed;inset:0;overflow:hidden}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Share meetup</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/light.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+.ct{min-height:56px;padding:6px 4px;cursor:pointer;margin:0 -4px}
+.ini{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--g-750);border:1px solid var(--line-2);font:600 14px/1 var(--font);color:var(--text-2);flex:none}
+.cb{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:0;border-radius:8px;border:1.5px solid var(--line-3);display:grid;place-items:center;cursor:pointer;transition:background var(--t-base),border-color var(--t-base),transform var(--t-fast) var(--ease-spring)}
+.cb:checked{background:#0b0c0e;border-color:#0b0c0e;box-shadow:0 0 14px rgba(255,255,255,0.3)}
+.cb:checked::after{content:"";width:10px;height:5px;border:2px solid #ffffff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.cb:active{transform:scale(.9)}.cb:focus-visible{outline:2px solid #0b0c0e;outline-offset:3px}
+.kv{display:flex;justify-content:space-between;gap:12px;font:400 14px/1.3 var(--font);padding:8px 0;border-top:1px solid var(--line-1)}
+.kv dt{color:var(--text-3)}.kv dd{margin:0;text-align:right}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;padding:54px 20px 34px;display:flex;flex-direction:column">
+
+<div aria-hidden="true" style="display:flex;flex-direction:column">
+<div style="display:flex;justify-content:center;align-items:center;height:48px;font:600 16px/1 var(--font)">Meetup set</div>
+<div class="glass rim" style="margin-top:16px;border-radius:28px;padding:20px 22px;height:220px">
+<div class="t-label">Dating meetup</div>
+<div class="t-h2" style="margin-top:10px">Runway Café · Zone B</div>
+</div>
+</div>
+
+<div class="scrim"></div>
+
+<section class="sheet glass-strong rim" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+<div class="grab"></div>
+<div style="display:flex;align-items:flex-start;gap:12px">
+<h2 id="sh-t" class="t-h2" style="margin:0;flex:1">Share your meetup with someone you trust</h2>
+<a class="icon-btn" href="Meetup-confirmed.html" aria-label="Close"><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" pathLength="1"></path></svg></a>
+</div>
+
+<p class="t-label" style="margin:20px 0 8px">What they'll see</p>
+<div class="glass in-up d1" style="border-radius:20px;padding:14px 16px 6px">
+<div style="display:flex;align-items:center;gap:12px;padding-bottom:12px">
+<span style="display:flex"><span class="avatar pt pt-1 sm" style="box-shadow:0 0 0 2px var(--g-850)"></span><span class="avatar pt pt-3 sm" style="margin-left:-10px;box-shadow:0 0 0 2px var(--g-850)"></span></span>
+<span style="flex:1;font:600 16px/1.3 var(--font)">Anastasia is meeting Ryan</span>
+</div>
+<dl style="margin:0">
+<div class="kv"><dt>Where</dt><dd>Runway Café · Zone B, DEL T3</dd></div>
+<div class="kv"><dt>When</dt><dd class="t-mono">Today · 14:20</dd></div>
+<div class="kv"><dt>Link</dt><dd style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><span class="dot-live"></span>Live until the meetup ends</dd></div>
+</dl>
+</div>
+
+<fieldset class="in-up d2" style="border:0;padding:0;margin:20px 0 0">
+<legend class="t-label" style="padding:0;margin-bottom:4px">Send to</legend>
+<label class="row ct"><span class="ini" aria-hidden="true">A</span><span style="flex:1;min-width:0"><span style="display:block;font:600 16px/1.25 var(--font)">Amma</span><span class="t-label">Mobile</span></span><input class="cb" type="checkbox" checked></label>
+<label class="row ct"><span class="ini" aria-hidden="true">NI</span><span style="flex:1;min-width:0"><span style="display:block;font:600 16px/1.25 var(--font)">Nandini Iyer</span><span class="t-label">Sister · Mobile</span></span><input class="cb" type="checkbox"></label>
+<label class="row ct"><span class="ini" aria-hidden="true">RM</span><span style="flex:1;min-width:0"><span style="display:block;font:600 16px/1.25 var(--font)">Rhea Menon</span><span class="t-label">Friend · Mobile</span></span><input class="cb" type="checkbox"></label>
+</fieldset>
+
+<div class="in-up d3" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:16px">
+<button type="button" class="btn btn-glass"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>Copy link</button>
+<button type="button" class="btn btn-primary"><svg class="ico i-share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.8V4.6M7.6 9L12 4.6 16.4 9" pathLength="1"></path><path class="body" d="M5 13.6v4.9A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4.9" pathLength="1"></path></svg>Share</button>
+</div>
+<p class="t-label" style="margin:12px 0 0;text-align:center">They won't need the app.</p>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

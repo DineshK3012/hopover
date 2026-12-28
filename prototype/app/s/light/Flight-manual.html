@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Enter your flight</title>
+<script src="../../bridge.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/light.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+.fm-body{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 16px}
+.fm-body::-webkit-scrollbar{display:none}
+.fm-sel{position:relative}
+.fm-sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:56px;padding:0 44px 0 18px;border-radius:var(--r-m);font:400 17px/1 var(--font);color:#0b0c0e;background:var(--glass-1);border:1px solid var(--line-2);cursor:pointer;transition:border-color var(--t-base)}
+.fm-sel select:hover{border-color:var(--line-3)}
+.fm-sel select:focus-visible{outline:2px solid #0b0c0e;outline-offset:3px}
+.fm-sel .ico{position:absolute;right:16px;top:18px;pointer-events:none}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;padding:54px 20px 34px">
+<div class="in-up" style="display:flex;align-items:center;justify-content:space-between;flex:none">
+<a class="icon-btn" href="Boarding-pass-scan.html" aria-label="Back"><svg class="ico i-chev-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" pathLength="1"></path></svg></a>
+<span class="t-label">Step 2 of 3</span>
+</div>
+<h1 class="t-h1 in-up d1" style="margin:24px 0 0;flex:none">Enter your flight</h1>
+<p class="t-small in-up d1" style="margin:8px 0 20px;flex:none">We match it to today's schedule. Nothing is shared.</p>
+<div class="fm-body">
+<div class="field in-up d2">
+<label for="fm-air">Airline</label>
+<div class="fm-sel"><select id="fm-air"><option>Indus Air</option><option>Skyline Airways</option><option>Coastal Jet</option></select><svg class="ico i-chev-down" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6" pathLength="1"></path></svg></div>
+</div>
+<div class="in-up d2" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px">
+<div class="field"><label for="fm-no">Flight number</label><input id="fm-no" value="IA 2417" autocomplete="off" style="font-family:var(--mono)"></div>
+<div class="field"><label for="fm-date">Date</label><input id="fm-date" value="Today, 12 Dec"></div>
+</div>
+<section class="glass rim in-up d3" role="status" style="margin-top:20px;border-radius:var(--r-l);padding:18px">
+<div style="display:flex;align-items:center;gap:10px">
+<span class="badge-verified"><svg class="ico i-check" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;stroke-width:2.6"><path d="M5 12.6l4.4 4.4L19 7.2" pathLength="1"></path></svg></span>
+<span style="font:600 15px/1 var(--font)">Found</span>
+<span class="t-label" style="margin-left:auto">Indus Air · IA 2417</span>
+</div>
+<div style="display:flex;align-items:center;gap:14px;margin-top:16px">
+<span class="flap lg" aria-label="DEL"><i>D</i><i>E</i><i>L</i></span>
+<span style="flex:1;height:1px;background:linear-gradient(90deg,var(--line-3),transparent 50%,var(--line-3));position:relative"><span class="float" style="position:absolute;left:50%;top:-10px;margin-left:-10px"><svg class="ico i-plane" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="body" d="M12 2.6v17.2M12 9.6l-8.4 4.6M12 9.6l8.4 4.6M12 17.6l-3 2.2M12 17.6l3 2.2" pathLength="1"></path></g><circle class="dot trail" cx="5.2" cy="18.8" r="1.25" fill="currentColor" stroke="none"></circle></svg></span></span>
+<span class="t-mono" style="font-size:34px;font-weight:500">BOM</span>
+</div>
+<div style="display:flex;justify-content:space-between;margin-top:10px" class="t-label"><span>Delhi · T3</span><span>Mumbai</span></div>
+<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line-1);display:flex;justify-content:space-between;align-items:center">
+<span class="t-small">Departs <span class="t-mono" style="color:#0b0c0e">15:40</span></span>
+<span class="t-small">Boarding around <span class="t-mono" style="color:#0b0c0e">15:10</span></span>
+</div>
+</section>
+<p class="in-up d4" style="display:flex;gap:10px;margin:16px 0 0;font:400 13px/1.45 var(--font);color:var(--text-3)"><svg class="ico i-lock" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;margin-top:1px"><path class="body" d="M7.2 10.8h9.6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7.2a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z" pathLength="1"></path><path class="shackle" d="M8.6 10.8V8a3.4 3.4 0 0 1 6.8 0v.6" pathLength="1"></path><circle class="dot" cx="12" cy="15.8" r="1.45" fill="currentColor" stroke="none"></circle></svg><span>Your flight stays private. Others only see a rough range like “~45 min free”.</span></p>
+</div>
+<a class="btn btn-primary btn-block in-up d5" href="Checkin-zone.html" style="flex:none;margin-top:12px">Confirm flight</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

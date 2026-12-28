@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Hopover</title>
+<meta name="description" content="Hopover: meet someone at the airport before you board. Dating and networking with travellers in your terminal. Demo app with sample people.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hopover">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#050506" id="tc">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050506;--app:#000;--ink:#fff;--ink2:#a7abb3;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.12);--on:#fff;--onink:#0b0c0e;--bez:#16171a;--card:#141518}
+:root[data-ui=light]{color-scheme:light;--bg:#e9e9e6;--app:#f4f4f2;--ink:#0b0c0e;--ink2:#555a62;--line:rgba(11,12,14,.12);--glass:rgba(11,12,14,.05);--glass2:rgba(11,12,14,.1);--on:#0b0c0e;--onink:#fff;--bez:#fdfdfc;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font:inherit;color:inherit}
+.stage{height:100%;display:grid;grid-template-columns:auto minmax(0,380px);gap:56px;justify-content:center;align-items:center;padding:24px}
+.dev{position:relative;border-radius:56px;padding:11px;background:var(--bez);box-shadow:0 0 0 1px var(--line),0 40px 90px rgba(0,0,0,.35)}
+.scr{position:relative;overflow:hidden;border-radius:46px;background:var(--app);isolation:isolate}
+.pg{position:absolute;inset:0;overflow:hidden;background:var(--app);visibility:hidden;will-change:transform}
+.pg.cur{visibility:visible}
+.pg iframe{display:block;border:0;width:390px;height:844px;transform-origin:0 0;background:var(--app)}
+.panel{max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:none;padding:4px 2px}
+.brand{display:flex;align-items:flex-end;gap:12px;margin-bottom:6px}
+.tag{font:500 12px/1 "Geist Mono",monospace;color:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:6px 9px;margin-bottom:4px}
+.lede{color:var(--ink2);margin:10px 0 18px;max-width:36em}
+h2{font:600 13px/1.3 Geist,sans-serif;color:var(--ink2);margin:22px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:99px;background:var(--glass);border:1px solid var(--line)}
+.seg button{min-height:40px;border:0;border-radius:99px;background:transparent;cursor:pointer;font-weight:500;transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.note{font-size:13px;color:var(--ink2);margin:8px 2px 0}
+.grp{display:flex;flex-wrap:wrap;gap:6px}
+.grp button{min-height:34px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13.5px}
+.grp button:hover{background:var(--glass2)}
+.grp button[aria-current=true]{background:var(--on);color:var(--onink);border-color:transparent}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.btn{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-weight:500}
+.btn.pri{background:var(--on);color:var(--onink);border-color:transparent}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.qr{display:flex;gap:16px;align-items:center;margin-top:22px;padding:14px;border-radius:20px;border:1px solid var(--line);background:var(--glass)}
+#qrc{flex:none;width:112px;height:112px}.qr canvas,.qr img{display:block;width:112px;height:112px;border-radius:10px;background:#fff;padding:6px;flex:none}
+.qr p{margin:0;font-size:13.5px;color:var(--ink2)}.qr b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.fab,.scrim,.x{display:none}
+.small{font-size:12.5px;color:var(--ink2);margin-top:18px}
+/* toast and message banner, drawn over the app */
+.toast{position:absolute;z-index:20;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 104px);display:flex;justify-content:center;pointer-events:none}
+.toast span{max-width:100%;background:var(--on);color:var(--onink);font:500 14px/1.35 Geist,sans-serif;padding:11px 16px;border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+.toast.on span{opacity:1;transform:none}
+.ban{position:absolute;z-index:21;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:22px;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.35);transform:translateY(-140%);transition:transform .45s cubic-bezier(.16,1,.3,1);cursor:pointer;text-align:left;width:auto;color:var(--ink)}
+.ban.on{transform:none}
+.ban i{width:40px;height:40px;border-radius:50%;background:#333 center/cover;flex:none}
+.ban b{display:block;font-size:14px}.ban span{display:block;font-size:13.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ban small{margin-left:auto;align-self:flex-start;font:500 11px/1 "Geist Mono",monospace;color:var(--ink2)}
+/* install card */
+.inst{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);padding:18px;border-radius:26px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45);transform:translateY(130%);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.inst.on{transform:none}
+.inst .hd{display:flex;gap:12px;align-items:center}
+.inst img{width:52px;height:52px;border-radius:13px}
+.inst b{font-size:16px}.inst p{margin:2px 0 0;color:var(--ink2);font-size:13.5px}
+.inst ol{margin:14px 0 4px;padding-left:20px;font-size:14px;line-height:1.6}
+.inst .acts{display:flex;gap:8px;margin-top:12px}.inst .acts .btn{flex:1}
+.ico-share{display:inline-block;width:16px;height:16px;vertical-align:-3px}
+.cover{position:absolute;inset:0;z-index:4;background:var(--app);opacity:0;pointer-events:none;transition:opacity .11s linear}
+.cover.on{opacity:1;pointer-events:auto}
+body.phone .pg{will-change:auto}
+body.phone .pg iframe{width:100%;height:100%;transform:none}
+body.phone .dev{position:fixed;inset:0;border-radius:0;padding:0;background:none;box-shadow:none}
+body.phone .scr{border-radius:0;width:100%!important;height:100%!important}
+body.phone .stage{display:block;padding:0}
+.boot{position:absolute;inset:0;display:grid;place-items:center;background:var(--app);z-index:5;transition:opacity .4s}
+.boot.gone{opacity:0;pointer-events:none}
+/* phone: the app fills the screen */
+@media (max-width:860px){
+  body{background:var(--app)}
+  .stage{display:block;padding:0}
+  .dev{position:fixed;inset:0;border-radius:0;padding:0;background:none;box-shadow:none}
+  .scr{border-radius:0;width:100%;height:100%}
+  .fab{display:grid;place-items:center;position:fixed;z-index:15;top:calc(env(safe-area-inset-top) + 8px);right:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer;opacity:.75}
+  .scrim{display:block;position:fixed;inset:0;z-index:16;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+  .panel{position:fixed;z-index:17;left:0;right:0;bottom:0;max-height:84vh;background:var(--bg);border-radius:26px 26px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .35s cubic-bezier(.16,1,.3,1);box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+  body.open .panel{transform:none}
+  body.open .scrim{opacity:1;pointer-events:auto}
+  .x{display:grid;place-items:center;position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass);cursor:pointer}
+  .qr{display:none}
+}
+/* installed on the home screen: no prototype controls at all */
+@media (display-mode:standalone){.fab{display:none!important}}
+body.standalone .fab{display:none!important}
+body.banning .fab{opacity:0;pointer-events:none}
+body.phone .fab{display:none!important}
+/* nothing hidden may draw a scrollbar or a sliver on Android */
+*{scrollbar-width:none}::-webkit-scrollbar{display:none;width:0;height:0}
+.inst{visibility:hidden;transition:transform .45s cubic-bezier(.16,1,.3,1),visibility 0s .45s}.inst.on{visibility:visible;transition:transform .45s cubic-bezier(.16,1,.3,1),visibility 0s}
+.ban{visibility:hidden;transition:transform .45s cubic-bezier(.16,1,.3,1),visibility 0s .45s}.ban.on{visibility:visible;transition:transform .45s cubic-bezier(.16,1,.3,1),visibility 0s}
+body.phone .panel{visibility:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s}
+body.phone.open .panel{visibility:visible;transition:transform .35s cubic-bezier(.16,1,.3,1),visibility 0s}
+body.phone #pb{display:none}
+body.phone .scrim{visibility:hidden}body.phone.open .scrim{visibility:visible}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.hh,.hw{--d:4.8s}
+.hh-stem,.hh-sh{stroke-dasharray:1;stroke-dashoffset:0}
+.hh-stem{animation:hStem var(--d) cubic-bezier(.16,1,.3,1) infinite}
+.hh-sh{animation:hSh var(--d) cubic-bezier(.16,1,.3,1) infinite}
+.hh-trail,.hh-land,.hh-rip,.hw-dot,.hw-land{transform-box:fill-box;transform-origin:center}
+.hh-land,.hw-land{transform-origin:50% 100%}
+.hh-trail{animation:hTrail var(--d) cubic-bezier(.34,1.56,.64,1) infinite}
+.hh-land{animation:hLand var(--d) linear infinite}
+.hh-rip{animation:hRip var(--d) ease-out infinite}
+.hh{animation:hFade var(--d) ease infinite}
+.hw-dot{animation:wDot var(--d) ease-out infinite}
+.hw-land{animation:hLand var(--d) .62s linear infinite}
+.hw-o1{transform-origin:50% 100%;animation:oLaunch var(--d) ease-out infinite}
+.hw-o2{transform-origin:50% 100%;animation:oDip var(--d) ease-out infinite}
+@keyframes hStem{0%{stroke-dashoffset:1}10%,100%{stroke-dashoffset:0}}
+@keyframes hSh{0%,9%{stroke-dashoffset:1}23%,100%{stroke-dashoffset:0}}
+@keyframes hTrail{0%,21%{transform:scale(0)}26%{transform:scale(1.5)}30%,100%{transform:scale(1)}}
+@keyframes hLand{0%,23%{transform:translateY(-34px);opacity:0;animation-timing-function:cubic-bezier(.5,0,1,.6)}24%{opacity:1}30%{transform:translateY(0) scale(1.32,.7);animation-timing-function:cubic-bezier(.2,.8,.4,1)}35%{transform:translateY(-7px) scale(.9,1.1)}40%{transform:translateY(0) scale(1.06,.95)}44%,100%{transform:none;opacity:1}}
+@keyframes hRip{0%,29%{transform:scale(1);opacity:0}31%{opacity:.7}52%,100%{transform:scale(2.8);opacity:0}}
+@keyframes hFade{0%,88%{opacity:1}97%,100%{opacity:0}}
+@keyframes wDot{0%{transform:scale(0);opacity:0}4%{transform:scale(1.5);opacity:1}8%{transform:scale(1)}74%{opacity:1;transform:scale(1)}84%,100%{opacity:0;transform:scale(.4)}}
+@keyframes oLaunch{0%{transform:none}2%{transform:translateY(.03em) scale(1.06,.92)}7%,100%{transform:none}}
+@keyframes oDip{0%,42%{transform:none}44%{transform:translateY(.05em) scale(1.05,.9)}50%{transform:translateY(-.015em) scale(.98,1.03)}55%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.hh,.hh *,.hw,.hw *{animation:none!important}}
+
+.hw-land{animation:wLand var(--d) linear infinite}
+.hw-o2{animation:oDip2 var(--d) ease-out infinite}
+@keyframes wLand{0%,18%{transform:translateY(-16px) scale(.4);opacity:0;animation-timing-function:cubic-bezier(.5,0,1,.6)}19%{opacity:1}23%{transform:translateY(0) scale(1.35,.7);animation-timing-function:cubic-bezier(.2,.8,.4,1)}27%{transform:translateY(-4px) scale(.92,1.08)}31%{transform:translateY(0) scale(1.05,.96)}35%,84%{transform:none;opacity:1}92%,100%{opacity:0}}
+@keyframes oDip2{0%,22%{transform:none}24%{transform:translateY(.05em) scale(1.05,.9)}29%{transform:translateY(-.015em) scale(.98,1.03)}34%,100%{transform:none}}
+.hw-dot,.hw-land,.hh-trail,.hh-land,.hh-rip{animation-fill-mode:both}
+
+.hw{--d:5.6s}
+.hw .hw-dot{animation:wDot2 var(--d) ease-out infinite both}
+.hw .pin{transform-box:fill-box;transform-origin:50% 100%}
+.hw .pin-a{animation:pinA var(--d) cubic-bezier(.34,1.56,.64,1) infinite both}
+.hw .pin-b{animation:pinB var(--d) linear infinite both}
+.hw .land-dot{transform-box:fill-box;transform-origin:center;animation:landDot var(--d) cubic-bezier(.34,1.56,.64,1) infinite both}
+.hw-o1,.hw-o2{animation:none}
+@keyframes wDot2{0%{transform:scale(0);opacity:0}3%{transform:scale(1.6);opacity:1}6%{transform:scale(1)}66%{opacity:1;transform:scale(1)}76%,100%{opacity:0;transform:scale(.3)}}
+@keyframes pinA{0%{transform:scale(1)}3%{transform:translateY(.03em) scale(1.06,.92)}7%{transform:translateY(-.02em) scale(.97,1.04)}11%,100%{transform:none}}
+@keyframes pinB{0%,36%{transform:none}38.5%{transform:translateY(.05em) scale(1.08,.88);animation-timing-function:cubic-bezier(.2,.8,.4,1)}43%{transform:translateY(-.06em) scale(.96,1.05)}48%{transform:translateY(0) scale(1.02,.98)}52%,100%{transform:none}}
+@keyframes landDot{0%,37%{transform:scale(0);opacity:0}41%{transform:scale(1.7);opacity:1}47%,82%{transform:scale(1);opacity:1}92%,100%{transform:scale(0);opacity:0}}
+.hh .hh-trail2{animation-name:hTrail2}
+@keyframes hTrail2{0%,23.5%{transform:scale(0)}28.5%{transform:scale(1.5)}32.5%,100%{transform:scale(1)}}
+
+.hw4 .hw-heart{transform-box:fill-box;transform-origin:center;animation:heartPop 6.4s cubic-bezier(.34,1.56,.64,1) infinite both}
+.hw4 .o-dot{transform-box:fill-box;transform-origin:center;animation:originPulse 6.4s ease-out infinite both}
+@keyframes heartPop{0%,52%{transform:scale(0)}56.5%{transform:scale(1.45)}61%,84%{transform:scale(1)}93%,100%{transform:scale(0)}}
+@keyframes originPulse{0%{transform:scale(1)}3%{transform:scale(1.45)}8%,100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hw4 *{animation:none!important}}
+
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="dev" id="dev"><div class="scr" id="scr">
+    <div class="pg cur" id="pa"><iframe title="Hopover" id="fa"></iframe></div>
+    <div class="pg" id="pb"><iframe title="Hopover" id="fb"></iframe></div>
+    <div class="cover" id="cover"></div>
+    <div class="boot" id="boot"><svg class="hh" viewBox="0 0 100 100" width="64" height="64" role="img" aria-label="Hopover symbol, animated" style="display:block;overflow:visible"><g fill="none" stroke="currentColor" stroke-width="12.5" stroke-linecap="round"><path class="hh-stem" d="M27 12 V 88" pathLength="1"></path><path class="hh-sh" d="M27 60 C 27 40, 40 31, 52 31 C 64 31, 72.6 38.5, 73.5 47" pathLength="1"></path></g><circle class="hh-trail" cx="73.6" cy="58.6" r="3.2" fill="currentColor"></circle><circle class="hh-trail hh-trail2" cx="73.6" cy="72" r="3.4" fill="currentColor"></circle><circle class="hh-rip" cx="73.6" cy="88" r="6.25" fill="none" stroke="currentColor" stroke-width="2"></circle><circle class="hh-land" cx="73.6" cy="88" r="6.25" fill="currentColor"></circle></svg></div>
+    <button class="ban" id="ban" type="button"><i></i><span style="min-width:0;flex:1"><b></b><span></span></span><small>now</small></button>
+    <div class="toast" id="toast"><span></span></div>
+  </div></div>
+  <aside class="panel" id="panel" aria-label="Demo controls">
+    <button class="x" id="close" type="button" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="brand"><span class="hw4" style="position:relative;display:inline-flex;align-items:baseline;font:600 34px/1 Geist,system-ui,sans-serif;letter-spacing:-.05em;padding-top:16px">h<span style="position:relative;display:inline-flex;align-items:baseline"><span style="position:relative;display:inline-block">o<svg viewBox="0 0 10 10" aria-hidden="true" style="position:absolute;left:calc(50% + .022em);top:var(--oc,.56em);width:.105em;height:.105em;margin:-.0525em 0 0 -.0525em;overflow:visible"><circle class="o-dot" cx="5" cy="5" r="5" fill="currentColor"></circle></svg></span>p<span style="position:relative;display:inline-block">o<svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;left:calc(50% + .022em);top:var(--oc,.565em);width:.17em;height:.17em;margin:-.085em 0 0 -.085em;overflow:visible"><path class="hw-heart" d="M50 86 C 50 86, 12 62, 12 37 C 12 22, 23 13, 35 13 C 42.5 13, 47.5 17.5, 50 24 C 52.5 17.5, 57.5 13, 65 13 C 77 13, 88 22, 88 37 C 88 62, 50 86, 50 86 Z" fill="currentColor"></path></svg></span><svg viewBox="0 0 100 40" aria-hidden="true" style="position:absolute;left:var(--ax,.28em);top:-.42em;width:var(--aw,1.15em);height:calc(var(--aw,1.15em) * .4);overflow:visible"><defs><mask id="hwm1" maskUnits="userSpaceOnUse" x="-10" y="-20" width="120" height="70"><path d="M0 40 C 20 8, 80 8, 100 40" fill="none" stroke="#fff" stroke-width="9" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" dur="6.4s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.055;0.523;1"></animate></path></mask></defs><g mask="url(#hwm1)"><path d="M0 40 C 20 8, 80 8, 100 40" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="5 5.6"></path><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.84;.93;1"></animate></g><g><path d="M9.4 0C9.4-.95 8.5-1.25 7.4-1.25H2.4L-3.4-8.2H-5.3L-2.4-1.25H-6.6L-8.5-3.6H-9.7L-8.7 0-9.7 3.6H-8.5L-6.6 1.25H-2.4L-5.3 8.2H-3.4L2.4 1.25H7.4C8.5 1.25 9.4.95 9.4 0Z" fill="currentColor" transform="scale(.8)"></path><animateMotion dur="6.4s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyTimes="0;0.055;0.523;1" keyPoints="0;0;1;1" path="M0 40 C 20 8, 80 8, 100 40"></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.84;.93;1"></animate></g></svg></span>ver</span><span class="tag">demo app</span></div>
+    <p class="lede">Swipe people at Delhi T3, like and match, chat (they reply), plan a meetup, and set up your own profile with your photo. Everything is saved on this device. Sample people and data.</p>
+    <h2 id="thl">Theme</h2>
+    <div class="seg" role="group" aria-labelledby="thl" id="theme"><button type="button" data-p="system">System</button><button type="button" data-p="light">Light</button><button type="button" data-p="dark">Dark</button></div>
+    <p class="note" id="tnote"></p>
+    <div class="qr" id="qr"><div id="qrc"></div><p><b>Open on your phone</b>Scan, then add Hopover to your Home Screen to use it like an app.</p></div>
+    <h2>Start</h2><div class="grp"><button type="button" data-s="Splash">Splash</button><button type="button" data-s="Welcome">Welcome</button><button type="button" data-s="Welcome-back">Welcome back</button><button type="button" data-s="Sign-in">Sign in</button><button type="button" data-s="Verify-code">Verify code</button><button type="button" data-s="Account-recovery">Account recovery</button><button type="button" data-s="Age-blocked">Age blocked</button></div><h2>Profile set-up</h2><div class="grp"><button type="button" data-s="Name">Name</button><button type="button" data-s="Birthday">Birthday</button><button type="button" data-s="Intent">Intent</button><button type="button" data-s="Networking-details">Networking details</button><button type="button" data-s="Photos">Photos</button><button type="button" data-s="Photo-crop">Photo crop</button><button type="button" data-s="Photo-uploading">Photo uploading</button><button type="button" data-s="Prompts">Prompts</button><button type="button" data-s="Prompt-picker">Prompt picker</button><button type="button" data-s="Selfie-verify">Selfie verify</button><button type="button" data-s="Selfie-verified">Selfie verified</button><button type="button" data-s="House-rules">House rules</button><button type="button" data-s="Profile-ready">Profile ready</button></div><h2>Check in at the airport</h2><div class="grp"><button type="button" data-s="Location-permission">Location permission</button><button type="button" data-s="Location-denied">Location denied</button><button type="button" data-s="Notifications-permission">Notifications permission</button><button type="button" data-s="Boarding-pass-scan">Boarding pass scan</button><button type="button" data-s="Flight-manual">Flight manual</button><button type="button" data-s="Checkin-scan">Check-in scan</button><button type="button" data-s="Checkin-zone">Check-in zone</button><button type="button" data-s="Time-window">Time window</button><button type="button" data-s="Loading">Loading</button></div><h2>Here now</h2><div class="grp"><button type="button" data-s="Here">Here now</button><button type="button" data-s="Here-networking">Here networking</button><button type="button" data-s="Mode-switch">Mode switch</button><button type="button" data-s="Filters-sheet">Filters sheet</button><button type="button" data-s="Empty-here">Empty here</button><button type="button" data-s="Hide-me-active">Hide me active</button><button type="button" data-s="Profile-detail">Profile detail</button><button type="button" data-s="Profile-detail-networking">Profile detail networking</button><button type="button" data-s="Photo-viewer">Photo viewer</button><button type="button" data-s="Like-sheet">Like sheet</button><button type="button" data-s="Connect-sheet">Connect sheet</button><button type="button" data-s="Zone-change">Zone change</button><button type="button" data-s="Leaving-soon">Leaving soon</button></div><h2>Likes and matches</h2><div class="grp"><button type="button" data-s="Likes">Likes</button><button type="button" data-s="Likes-empty">Likes empty</button><button type="button" data-s="Match">Match</button><button type="button" data-s="Networking-match">Networking match</button></div><h2>Chats and meetups</h2><div class="grp"><button type="button" data-s="Chats">Chats</button><button type="button" data-s="Chats-empty">Chats empty</button><button type="button" data-s="Chat-new-match">Chat new match</button><button type="button" data-s="Chat-thread">Chat thread</button><button type="button" data-s="Meetup-propose">Meetup propose</button><button type="button" data-s="Meetup-confirmed">Meetup confirmed</button><button type="button" data-s="Meetup-checkin">Meetup check-in</button><button type="button" data-s="Share-meetup">Share meetup</button></div><h2>Perks and offers</h2><div class="grp"><button type="button" data-s="Perks">Perks</button><button type="button" data-s="Perk-detail">Perk detail</button><button type="button" data-s="Voucher">Voucher</button><button type="button" data-s="Voucher-redeemed">Voucher redeemed</button><button type="button" data-s="Travel-offers">Travel offers</button></div><h2>Trip</h2><div class="grp"><button type="button" data-s="Trip-pass">Trip pass</button><button type="button" data-s="Time-up">Time up</button><button type="button" data-s="Trip-ended">Trip ended</button></div><h2>You and settings</h2><div class="grp"><button type="button" data-s="You">You</button><button type="button" data-s="Edit-profile">Edit profile</button><button type="button" data-s="Profile-preview">Profile preview</button><button type="button" data-s="Settings">Settings</button><button type="button" data-s="Notifications">Notifications</button><button type="button" data-s="Language-region">Language and region</button><button type="button" data-s="Verification-status">Verification status</button><button type="button" data-s="Privacy-centre">Privacy centre</button><button type="button" data-s="Download-data">Download data</button><button type="button" data-s="Blocked-people">Blocked people</button><button type="button" data-s="Delete-account">Delete account</button><button type="button" data-s="Delete-confirm">Delete confirm</button><button type="button" data-s="Account-deleted">Account deleted</button><button type="button" data-s="Help-centre">Help centre</button></div><h2>Safety</h2><div class="grp"><button type="button" data-s="Safety-centre">Safety centre</button><button type="button" data-s="Safety-sheet">Safety sheet</button><button type="button" data-s="Emergency">Emergency</button><button type="button" data-s="Emergency-share">Sharing location</button><button type="button" data-s="Report">Report</button><button type="button" data-s="Report-sent">Report sent</button><button type="button" data-s="Block-confirm">Block confirm</button><button type="button" data-s="Grievance">Make a complaint</button><button type="button" data-s="Rules-reminder">Rules reminder</button></div><h2>Partner counter (staff demo)</h2><div class="grp"><button type="button" data-s="Partner-redeem">Redeem at counter</button><button type="button" data-s="Partner-redeem-confirm">Confirm redemption</button></div><h2>Website · delete without the app</h2><div class="grp"><button type="button" data-s="Web-delete">Delete page</button><button type="button" data-s="Web-delete-code">Enter code</button><button type="button" data-s="Web-delete-confirm">Confirm</button><button type="button" data-s="Web-delete-done">Account closed</button><button type="button" data-s="Web-delete-help">No code</button></div><h2>System states</h2><div class="grp"><button type="button" data-s="Offline-error">Offline error</button><button type="button" data-s="Toasts-dialogs">Toasts and dialogs</button></div>
+    <div class="row"><button class="btn pri" type="button" id="restart">Restart from splash</button><button class="btn" type="button" id="install2">Install app</button><button class="btn" type="button" id="reset">Reset demo data</button></div>
+    <p class="small">Theme and reset also live in the app: You → Settings.</p>
+  </aside>
+</div>
+<button class="fab" id="fab" type="button" aria-label="Demo menu"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/><circle cx="18" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button>
+<div class="scrim" id="scrim"></div>
+<div class="inst" id="inst" role="dialog" aria-labelledby="ib">
+  <div class="hd"><img src="icons/icon-192.png" alt=""><div><b id="ib">Install Hopover</b><p>Add it to your Home Screen. It opens full screen and works offline.</p></div></div>
+  <ol id="isteps"></ol>
+  <div class="acts"><button class="btn" type="button" id="ilater">Not now</button><button class="btn pri" type="button" id="igo">Got it</button></div>
+</div>
+<script src="store.js"></script>
+<script>
+{
+  const H = window.HOP, root = document.documentElement;
+  const SCREENS = ["Splash", "Welcome", "Welcome-back", "Sign-in", "Verify-code", "Account-recovery", "Age-blocked", "Name", "Birthday", "Intent", "Networking-details", "Photos", "Photo-crop", "Photo-uploading", "Prompts", "Prompt-picker", "Selfie-verify", "Selfie-verified", "House-rules", "Profile-ready", "Location-permission", "Location-denied", "Notifications-permission", "Boarding-pass-scan", "Flight-manual", "Checkin-scan", "Checkin-zone", "Time-window", "Loading", "Here", "Here-networking", "Mode-switch", "Filters-sheet", "Empty-here", "Hide-me-active", "Profile-detail", "Profile-detail-networking", "Photo-viewer", "Like-sheet", "Connect-sheet", "Zone-change", "Leaving-soon", "Likes", "Likes-empty", "Match", "Networking-match", "Chats", "Chats-empty", "Chat-new-match", "Chat-thread", "Meetup-propose", "Meetup-confirmed", "Meetup-checkin", "Share-meetup", "Perks", "Perk-detail", "Voucher", "Voucher-redeemed", "Travel-offers", "Trip-pass", "Time-up", "Trip-ended", "You", "Edit-profile", "Profile-preview", "Settings", "Notifications", "Language-region", "Verification-status", "Privacy-centre", "Download-data", "Blocked-people", "Delete-account", "Delete-confirm", "Account-deleted", "Help-centre", "Safety-centre", "Safety-sheet", "Emergency", "Emergency-share", "Report", "Report-sent", "Block-confirm", "Grievance", "Rules-reminder", "Partner-redeem", "Partner-redeem-confirm", "Web-delete", "Web-delete-code", "Web-delete-confirm", "Web-delete-done", "Web-delete-help", "Offline-error", "Toasts-dialogs"];
+  const SHEETS = ['Like-sheet', 'Connect-sheet', 'Filters-sheet', 'Safety-sheet', 'Meetup-propose', 'Mode-switch', 'Prompt-picker'];
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  if (standalone) document.body.classList.add('standalone');
+  const PHONE = innerWidth <= 860 || matchMedia('(pointer: coarse)').matches && innerWidth < 1024;
+  if (PHONE) document.body.classList.add('phone');
+  const P = [document.getElementById('pa'), document.getElementById('pb')], F = [document.getElementById('fa'), document.getElementById('fb')];
+  let curI = 0, cur = null, shown = '', stack = [], pending = null, busy = false;
+  const eff = () => { const p = H.pref(); return p === 'system' ? (mq.matches ? 'dark' : 'light') : p; };
+  const toHash = n => n === 'Settings' ? 'app-settings' : n;
+  const fromHash = h => h === 'app-settings' ? 'Settings' : h;
+  const NOTE = { system: 'Default. Follows this phone, so it switches when your phone does.', light: 'Always light.', dark: 'Always dark.' };
+
+  function paint() {
+    const p = H.pref(); root.dataset.ui = eff();
+    document.getElementById('tc').content = eff() === 'dark' ? '#000000' : '#f4f4f2';
+    document.querySelectorAll('#theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p));
+    document.getElementById('tnote').textContent = NOTE[p];
+    document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-current', b.dataset.s === cur));
+  }
+
+  // ----- navigation: load the next screen in the hidden frame, then slide it in -----
+  function load(name, mode) {
+    if (!SCREENS.includes(name)) name = 'Here';
+    shown = eff();
+    const url = 's/' + shown + '/' + name + '.html';
+    if (PHONE) {
+      // phones: one plain frame, no scaling, a quick fade between screens (some Android browsers stop painting hidden or scaled frames)
+      pending = { name, mode, i: curI };
+      const c = document.getElementById('cover');
+      if (cur) { c.classList.add('on'); clearTimeout(load.t); load.t = setTimeout(() => { F[curI].src = url; }, 110); } else F[curI].src = url;
+      return;
+    }
+    pending = { name, mode, i: 1 - curI };
+    F[pending.i].src = url;
+  }
+  function go(name, mode) {
+    mode = mode || 'push';
+    if (mode === 'push' && stack.length > 1 && stack[stack.length - 2] === name) mode = 'back';
+    if (mode === 'push') { stack.push(name); history.pushState({ n: stack.length }, '', '#' + toHash(name)); }
+    else if (mode === 'back') { if (stack.length > 1) { stack.pop(); stack[stack.length - 1] = name; ignorePop = true; history.back(); } else stack = [name]; }
+    else if (mode === 'tab') { stack = [name]; history.replaceState({ n: 1 }, '', '#' + toHash(name)); }
+    else { if (!stack.length) stack = [name]; else stack[stack.length - 1] = name; history.replaceState({ n: stack.length }, '', '#' + toHash(name)); }
+    load(name, mode);
+  }
+  let ignorePop = false;
+  addEventListener('popstate', () => {
+    if (ignorePop) { ignorePop = false; return; }
+    if (stack.length > 1) { stack.pop(); load(stack[stack.length - 1], 'back'); }
+  });
+  function swap() {
+    if (PHONE) { cur = pending.name; pending = null; document.getElementById('cover').classList.remove('on'); document.getElementById('boot').classList.add('gone'); paint(); return; }
+    const { name, mode, i } = pending; pending = null;
+    const nw = P[i], old = P[curI], wasSheet = SHEETS.includes(cur), isSheet = SHEETS.includes(name);
+    const E = 'cubic-bezier(.2,.8,.2,1)', T = 340;
+    nw.classList.add('cur');
+    let a1, a2;
+    if (!cur || mode === 'replace' && !cur) { a1 = [{ opacity: 0 }, { opacity: 1 }]; }
+    else if (mode === 'back' && wasSheet) { nw.style.zIndex = 1; old.style.zIndex = 2; a2 = [{ transform: 'none' }, { transform: 'translateY(100%)' }]; }
+    else if (isSheet && mode !== 'back') { nw.style.zIndex = 2; old.style.zIndex = 1; a1 = [{ transform: 'translateY(100%)' }, { transform: 'none' }]; }
+    else if (mode === 'push') { nw.style.zIndex = 2; old.style.zIndex = 1; a1 = [{ transform: 'translateX(100%)' }, { transform: 'none' }]; a2 = [{ transform: 'none', filter: 'brightness(1)' }, { transform: 'translateX(-28%)', filter: 'brightness(.7)' }]; }
+    else if (mode === 'back') { nw.style.zIndex = 1; old.style.zIndex = 2; a1 = [{ transform: 'translateX(-28%)', filter: 'brightness(.7)' }, { transform: 'none', filter: 'brightness(1)' }]; a2 = [{ transform: 'none' }, { transform: 'translateX(100%)' }]; }
+    else { nw.style.zIndex = 2; old.style.zIndex = 1; a1 = [{ opacity: 0 }, { opacity: 1 }]; }
+    const anims = [];
+    if (a1) anims.push(nw.animate(a1, { duration: T, easing: E }).finished);
+    if (a2 && cur) anims.push(old.animate(a2, { duration: T, easing: E, fill: 'forwards' }).finished);
+    const prevI = curI; curI = i; cur = name;
+    document.getElementById('boot').classList.add('gone');
+    Promise.all(anims).then(() => { if (prevI !== curI) { P[prevI].classList.remove('cur'); P[prevI].getAnimations().forEach(a => a.cancel()); F[prevI].src = 'about:blank'; } });
+    paint();
+  }
+  addEventListener('message', e => {
+    const d = e.data || {};
+    if (!d.hop) return;
+    const fromCur = e.source === F[curI].contentWindow, fromNext = pending && e.source === F[pending.i].contentWindow;
+    if (d.hop === 'at') {
+      if (fromNext) { if (d.theme !== eff()) { load(pending.name, pending.mode); return; } swap(); }
+      else if (fromCur && d.theme !== eff()) load(cur, 'fade');
+      return;
+    }
+    if (!fromCur) return;
+    if (d.hop === 'nav') go(d.to, d.mode);
+    if (d.hop === 'toast') toast(d.text);
+    if (d.hop === 'pref') setPref(d.pref);
+    if (d.hop === 'sent') onSent(d.pid, d.text);
+    if (d.hop === 'likeback') setTimeout(() => likeBack(d.pid), d.ms);
+    if (d.hop === 'install') showInstall(true);
+    if (d.hop === 'reset') { stack = []; go('Splash', 'tab'); toast('Demo data reset'); }
+  });
+  function setPref(p) {
+    try { localStorage.setItem('hop-theme', p); } catch (e) {}
+    paint();
+    if (eff() !== shown && cur) load(cur, 'fade');
+    else try { F[curI].contentWindow.postMessage({ hop: 'pref', pref: p }, '*'); } catch (e) {}
+  }
+  addEventListener('hashchange', () => { const n = fromHash(location.hash.slice(1)); if (n && n !== cur && SCREENS.includes(n)) go(n, 'tab'); });
+  mq.addEventListener('change', () => { if (H.pref() === 'system' && cur) { paint(); load(cur, 'fade'); } });
+
+  // ----- toast, message banner -----
+  let tt;
+  function toast(t) { const el = document.getElementById('toast'); el.firstElementChild.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2600); }
+  let bt, banTo = null;
+  function banner(pid, title, text, to) {
+    const b = document.getElementById('ban'), p = H.P[pid];
+    b.querySelector('i').style.backgroundImage = 'url(img/p' + p.ph + '.jpg)';
+    b.querySelector('b').textContent = title; b.querySelector('span span').textContent = text;
+    banTo = { pid, to }; b.classList.add('on'); document.body.classList.add('banning');
+    if (navigator.vibrate) try { navigator.vibrate(18); } catch (e) {}
+    clearTimeout(bt); bt = setTimeout(() => { b.classList.remove('on'); document.body.classList.remove('banning'); }, 4200);
+  }
+  document.getElementById('ban').addEventListener('click', () => {
+    document.getElementById('ban').classList.remove('on');
+    if (!banTo) return; H.load(); H.s.focus = banTo.pid; H.save(); go(banTo.to, 'push');
+  });
+  function tell(m) { try { F[curI].contentWindow.postMessage(m, '*'); } catch (e) {} }
+
+  // ----- the people reply -----
+  const timers = {};
+  function onSent(pid, text) {
+    const p = H.P[pid]; if (!p || !p.replies) return;
+    clearTimeout(timers[pid]);
+    timers[pid] = setTimeout(() => {
+      tell({ hop: 'typing', pid, on: true });
+      timers[pid] = setTimeout(() => {
+        H.load(); if (H.s.blocked.includes(pid)) return;
+        const r = H.reply(pid, text); H.say(pid, 't', r);
+        const viewing = cur === 'Chat-thread' && H.s.focus === pid;
+        if (!viewing) { H.load(); H.s.unread[pid] = (H.s.unread[pid] || 0) + 1; H.save(); banner(pid, p.n, r, 'Chat-thread'); }
+        tell({ hop: 'msg', pid });
+      }, 1300 + Math.random() * 1500);
+    }, 600 + Math.random() * 700);
+  }
+  function likeBack(pid) {
+    H.load(); const s = H.s, p = H.P[pid];
+    if (s.matches.includes(pid) || s.blocked.includes(pid) || !s.liked.includes(pid)) return;
+    H.match(pid); H.say(pid, 't', p.note); H.load(); H.s.unread[pid] = 1; H.save();
+    banner(pid, "It's a match with " + p.n, p.note, 'Chat-thread');
+    tell({ hop: 'state' });
+  }
+
+  // ----- fit the 390-wide app to any screen -----
+  function fit() {
+    if (PHONE) { F.forEach(f => { f.style.width = '100%'; f.style.height = '100%'; f.style.transform = 'none'; }); return; }
+    const phone = innerWidth <= 860;
+    let s, h = 844;
+    if (phone) { s = Math.min(innerWidth / 390, 1.15); h = Math.round(innerHeight / s); }
+    else s = Math.min(1, (innerHeight - 70) / 844);
+    F.forEach(f => { f.style.width = '390px'; f.style.height = h + 'px'; f.style.transform = 'scale(' + s + ')'; });
+    const scr = document.getElementById('scr');
+    if (!phone) { scr.style.width = 390 * s + 'px'; scr.style.height = h * s + 'px'; } else { scr.style.width = ''; scr.style.height = ''; }
+  }
+  new ResizeObserver(fit).observe(document.body);
+  addEventListener('orientationchange', fit);
+
+  // ----- demo controls -----
+  const open = v => document.body.classList.toggle('open', v);
+  document.getElementById('fab').addEventListener('click', () => open(true));
+  document.getElementById('scrim').addEventListener('click', () => open(false));
+  document.getElementById('close').addEventListener('click', () => open(false));
+  document.getElementById('theme').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPref(b.dataset.p); });
+  document.getElementById('panel').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { go(b.dataset.s, 'tab'); open(false); } });
+  document.getElementById('restart').addEventListener('click', () => { go('Splash', 'tab'); open(false); });
+  document.getElementById('reset').addEventListener('click', () => { H.reset(); go('Splash', 'tab'); open(false); toast('Demo data reset'); });
+
+  // ----- install -----
+  let deferred = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; });
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const SHARE = '<svg class="ico-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  function showInstall(force) {
+    const card = document.getElementById('inst'), steps = document.getElementById('isteps'), go2 = document.getElementById('igo');
+    if (deferred) { steps.innerHTML = '<li>Tap Install below.</li><li>Open Hopover from your Home Screen.</li>'; go2.textContent = 'Install'; }
+    else if (ios) { steps.innerHTML = '<li>Open this page in Safari.</li><li>Tap Share ' + SHARE + ' in the toolbar.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>'; go2.textContent = 'Got it'; }
+    else { steps.innerHTML = '<li>Open the browser menu (⋮).</li><li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li>'; go2.textContent = 'Got it'; }
+    card.classList.add('on');
+  }
+  function hideInstall() { document.getElementById('inst').classList.remove('on'); try { localStorage.setItem('hop-inst', '1'); } catch (e) {} }
+  document.getElementById('ilater').addEventListener('click', hideInstall);
+  document.getElementById('igo').addEventListener('click', async () => { if (deferred) { deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; } hideInstall(); });
+  document.getElementById('install2').addEventListener('click', () => { open(false); showInstall(true); });
+  let seen = '1'; try { seen = localStorage.getItem('hop-inst'); } catch (e) {}
+  if (!standalone && innerWidth <= 860 && !seen) setTimeout(() => showInstall(), 6500);
+
+  // ----- QR code to open on a phone (desktop only) -----
+  if (innerWidth > 860) {
+    const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+    s.onload = () => { const q = qrcode(0, 'M'); q.addData(location.origin + location.pathname); q.make(); document.getElementById('qrc').innerHTML = q.createImgTag(4, 0); };
+    document.head.appendChild(s);
+  }
+
+  // ----- offline -----
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    const had = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded) { reloaded = true; location.reload(); } });
+    navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+  }
+
+  fit(); paint();
+  const start = fromHash(location.hash.slice(1));
+  stack = [];
+  if (start && SCREENS.includes(start) && start !== 'Splash') { stack = [start]; history.replaceState({ n: 1 }, '', '#' + toHash(start)); load(start, 'fade'); }
+  else { stack = ['Splash']; history.replaceState({ n: 1 }, '', location.pathname); load('Splash', 'fade'); }
+}
+</script>
+</body>
+</html>

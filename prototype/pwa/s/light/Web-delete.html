@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Delete your Hopover account</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/light.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+.ls{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font:400 15px/1.4 var(--font);color:var(--text-2)}
+.ls li{display:flex;gap:10px;align-items:flex-start}
+.ls .ico{width:18px;height:18px;margin-top:1px;color:var(--text-3);flex:none}
+.lnk{color:var(--text-1);text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.web-ft{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;font:400 13px/1.4 var(--font);color:var(--text-3)}
+.web-ft a{color:var(--text-2);text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.keep{border-radius:var(--r-l);padding:16px 18px;border:1px dashed rgba(11,12,14,.45)}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;padding:54px 20px 34px;display:flex;flex-direction:column">
+<header style="display:flex;align-items:center;justify-content:space-between;height:44px;flex:none"><a href="Web-delete.html" aria-label="Hopover" style="display:flex;align-items:center;gap:10px;color:#0b0c0e;text-decoration:none;min-height:44px"><span style="width:30px;height:30px;border-radius:9px;background:#0b0c0e;color:#ffffff;display:grid;place-items:center;font:700 17px/1 var(--font);flex:none">h</span><span style="font:600 17px/1 var(--font);letter-spacing:-.01em">hopover</span></a></header>
+<main style="flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin:0 -20px;padding:26px 20px 8px">
+<h1 class="t-h1 in-up" style="margin:0">Delete your<br>Hopover account</h1>
+<p class="t-body in-up d1" style="margin:10px 0 0">You don't need the app. We send a code to check it's you.</p>
+<div class="in-up d2" style="margin-top:22px"><div class="seg" role="tablist" aria-label="Find my account with"><button type="button" role="tab" class="{{ phCls }}" aria-selected="{{ phSel }}" onClick="{{ pickPhone }}">Phone number</button><button type="button" role="tab" class="{{ emCls }}" aria-selected="{{ emSel }}" onClick="{{ pickEmail }}">Email</button></div>
+<div class="field" style="margin-top:16px">
+<sc-if value="{{ isPhone }}" hint-placeholder-val="{{ true }}">
+<label for="wd-ph">Phone number on your account</label>
+<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="btn btn-glass" style="padding:0 14px;flex:none" aria-label="Country code: India, +91"><span class="t-mono">+91</span><svg class="ico i-chev-down" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;color:var(--text-3)"><path d="M6 9.5l6 6 6-6" pathLength="1"></path></svg></button><input id="wd-ph" type="tel" inputmode="tel" autocomplete="tel-national" value="98112 34210" style="flex:1;min-width:0;font-family:var(--mono)"></div>
+</sc-if>
+<sc-if value="{{ isEmail }}" hint-placeholder-val="{{ false }}">
+<label for="wd-em">Email on your account</label>
+<input id="wd-em" type="email" autocomplete="email" value="anastasia@inbox.example" style="margin-top:8px">
+</sc-if>
+</div>
+<a class="btn btn-primary btn-block" href="Web-delete-code.html" style="margin-top:14px">Send me a code</a></div>
+<a class="lnk t-small in-up d2" href="Web-delete-help.html" style="margin-top:4px">I can't use either of these</a>
+<section class="glass in-up d3" style="border-radius:var(--r-l);padding:16px 18px;margin-top:18px"><h2 class="t-label" style="margin:0">Erased within 30 days</h2><ul class="ls"><li><svg class="ico i-trash" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.6h5V7" pathLength="1"></path><path class="body" d="M6.5 7l.9 12.4a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7" pathLength="1"></path><path d="M10 11v5.4M14 11v5.4" pathLength="1"></path></svg><span>Both profiles, photos and prompts</span></li><li><svg class="ico i-trash" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.6h5V7" pathLength="1"></path><path class="body" d="M6.5 7l.9 12.4a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7" pathLength="1"></path><path d="M10 11v5.4M14 11v5.4" pathLength="1"></path></svg><span>Matches, likes and chats</span></li><li><svg class="ico i-trash" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.6h5V7" pathLength="1"></path><path class="body" d="M6.5 7l.9 12.4a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7" pathLength="1"></path><path d="M10 11v5.4M14 11v5.4" pathLength="1"></path></svg><span>Trips, check-ins and meetups</span></li><li><svg class="ico i-trash" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.6h5V7" pathLength="1"></path><path class="body" d="M6.5 7l.9 12.4a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7" pathLength="1"></path><path d="M10 11v5.4M14 11v5.4" pathLength="1"></path></svg><span>Your selfie check result</span></li></ul></section>
+<section class="keep in-up d3" style="margin-top:10px"><h2 class="t-label" style="margin:0">Kept locked, and why</h2><ul class="ls"><li><svg class="ico i-lock" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M7.2 10.8h9.6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7.2a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z" pathLength="1"></path><path class="shackle" d="M8.6 10.8V8a3.4 3.4 0 0 1 6.8 0v.6" pathLength="1"></path><circle class="dot" cx="12" cy="15.8" r="1.45" fill="currentColor" stroke="none"></circle></svg><span>Your name, phone, email and date of birth, for <span class="t-mono" style="color:#0b0c0e">180 days</span>. Indian law requires it.</span></li><li><svg class="ico i-lock" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M7.2 10.8h9.6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7.2a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z" pathLength="1"></path><path class="shackle" d="M8.6 10.8V8a3.4 3.4 0 0 1 6.8 0v.6" pathLength="1"></path><circle class="dot" cx="12" cy="15.8" r="1.45" fill="currentColor" stroke="none"></circle></svg><span>Safety reports and removed content, for <span class="t-mono" style="color:#0b0c0e">180 days</span>, to protect other travellers.</span></li><li><svg class="ico i-lock" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M7.2 10.8h9.6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7.2a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z" pathLength="1"></path><path class="shackle" d="M8.6 10.8V8a3.4 3.4 0 0 1 6.8 0v.6" pathLength="1"></path><circle class="dot" cx="12" cy="15.8" r="1.45" fill="currentColor" stroke="none"></circle></svg><span>Security logs and billing records, for as long as the law requires.</span></li></ul></section>
+<footer class="web-ft" style="margin-top:22px"><span style="flex-basis:100%">Hopover, made by [Company name]</span><a href="#">Privacy policy</a><a href="#">Terms</a><a href="Web-delete-help.html">Help</a></footer></main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { by: 'phone' }; }
+  renderVals() { const e = this.state.by === 'email'; return { isPhone: !e, isEmail: e, phCls: e ? '' : 'on', emCls: e ? 'on' : '', phSel: String(!e), emSel: String(e), pickPhone: () => this.setState({ by: 'phone' }), pickEmail: () => this.setState({ by: 'email' }) }; }
+}
+</script>
+</body>
+</html>

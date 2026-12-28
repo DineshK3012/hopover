@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Filters</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/light.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+.scrim{z-index:5}.sheet{z-index:6}
+.sh-mid{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 8px}
+.sh-mid::-webkit-scrollbar{display:none}
+
+.fs-rail{position:relative;height:44px}
+.fs-rail::before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--line-2)}
+.fs-fill{position:absolute;top:50%;height:4px;margin-top:-2px;border-radius:4px;background:var(--silver);box-shadow:0 0 12px rgba(255,255,255,0.4)}
+.fs-th{position:absolute;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#0b0c0e;border:0;cursor:grab;box-shadow:0 0 0 5px rgba(255,255,255,0.1),0 0 18px rgba(255,255,255,0.4)}
+.fs-th:focus-visible{outline:2px solid #0b0c0e;outline-offset:4px}
+.fs-sec{padding:16px 0;border-top:1px solid var(--line-1)}
+.fs-sec h3{margin:0 0 12px;font:500 13px/1.3 var(--font);color:var(--text-3)}
+.fs-chips{display:flex;flex-wrap:wrap;gap:8px}.fs-chips .chip{height:36px;cursor:pointer;font-family:var(--font)}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;display:flex;flex-direction:column;padding:54px 20px 34px">
+<div class="tripbar glass " style="flex:none;padding:6px 6px 6px 8px;gap:8px">
+<span style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass-2);flex:none"><svg class="ico i-plane" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path class="body" d="M12 2.6v17.2M12 9.6l-8.4 4.6M12 9.6l8.4 4.6M12 17.6l-3 2.2M12 17.6l3 2.2" pathLength="1"></path></g><circle class="dot trail" cx="5.2" cy="18.8" r="1.25" fill="currentColor" stroke="none"></circle></svg></span>
+<div style="flex:1;min-width:0">
+<div style="font:600 14px/1.2 var(--font)">Delhi T3 · Zone B</div>
+<div style="display:flex;align-items:center;gap:7px;margin-top:4px"><span class="dot-live" style="width:6px;height:6px"></span><span class="flap" aria-label="1:12"><i>1</i><b>:</b><i>1</i><i>2</i></span><span class="t-board" style="margin-left:2px">left</span></div>
+</div>
+<a class="icon-btn" href="Hide-me-active.html" aria-label="Hide me"><svg class="ico i-eye-off" viewBox="0 0 24 24" aria-hidden="true"><path class="body" d="M2.8 12s3.4-6.2 9.2-6.2 9.2 6.2 9.2 6.2-3.4 6.2-9.2 6.2S2.8 12 2.8 12z" pathLength="1"></path><path d="M14.99 11.20A3.1 3.1 0 1 1 12.80 9.01" pathLength="1"></path><path class="slash" d="M4.4 4.4l15.2 15.2" pathLength="1"></path></svg></a>
+<a class="icon-btn" href="Filters-sheet.html" aria-label="Filters"><svg class="ico i-sliders" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h8.6M17.4 7.5H20M4 16.5h2.6M11.4 16.5H20" pathLength="1"></path><path d="M17.16 6.71A2.3 2.3 0 1 1 15.79 5.34" pathLength="1"></path><circle class="dot" cx="9" cy="16.5" r="2.3" fill="currentColor" stroke="none"></circle></svg></a>
+</div>
+<nav class="seg " aria-label="Mode" style="flex:none;margin-top:10px">
+<span class="on" aria-current="page" style="min-height:40px;border-radius:var(--r-pill);display:inline-flex;align-items:center;justify-content:center;gap:6px;font:500 14px/1 var(--font)"><svg class="ico i-like" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><circle class="dot" cx="12" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg>Dating</span>
+<a href="Here-networking.html"><svg class="ico i-briefcase" viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path class="body" d="M3.8 10a2.2 2.2 0 0 1 2.2-2.2h12a2.2 2.2 0 0 1 2.2 2.2v8a2.2 2.2 0 0 1-2.2 2.2H6A2.2 2.2 0 0 1 3.8 18z" pathLength="1"></path><path d="M9.2 7.8V6.3a1.5 1.5 0 0 1 1.5-1.5h2.6a1.5 1.5 0 0 1 1.5 1.5v1.5" pathLength="1"></path><path d="M3.8 13.2h6.3M13.9 13.2h6.3" pathLength="1"></path><circle class="dot" cx="12" cy="13.2" r="1.5" fill="currentColor" stroke="none"></circle></svg>Networking</a>
+</nav>
+<div aria-hidden="true" class="photo pt-2" style="flex:1;min-height:0;margin:14px 0 130px;border-radius:var(--r-xl)"></div>
+<div class="scrim"></div>
+<section class="sheet glass-strong rim" role="dialog" aria-modal="true" aria-labelledby="fs-t" style="max-height:calc(100% - 44px);display:flex;flex-direction:column">
+<div class="grab"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px">
+<div><h2 id="fs-t" class="t-h3" style="margin:0">Filters</h2><div class="t-label" style="display:flex;align-items:center;gap:6px;margin-top:2px"><svg class="ico i-like" viewBox="0 0 24 24" aria-hidden="true" style="width:13px;height:13px"><path class="l" d="M14.6 21.4L12 19.3C7 15.5 3.8 12.5 4.4 8.8C5 5.2 9.6 4.4 12 8.2" pathLength="1"></path><path class="r" d="M9.4 21.4L12 19.3C17 15.5 20.2 12.5 19.6 8.8C19 5.2 14.4 4.4 12 8.2" pathLength="1"></path><circle class="dot" cx="12" cy="8.2" r="1.6" fill="currentColor" stroke="none"></circle></svg>Dating</div></div>
+<a class="icon-btn" href="Here.html" aria-label="Close"><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" pathLength="1"></path></svg></a>
+</div>
+<div class="sh-mid">
+<div class="fs-sec in-up">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Age range</h3><span class="t-mono" style="font-size:15px">24 – 34</span></div>
+<div class="fs-rail"><span class="fs-fill" style="left:14%;right:62%"></span>
+<button type="button" class="fs-th" style="left:14%" aria-label="Minimum age, 24"></button>
+<button type="button" class="fs-th" style="left:38%" aria-label="Maximum age, 34"></button></div>
+<div class="t-label t-mono" style="display:flex;justify-content:space-between"><span>18</span><span>60</span></div>
+</div>
+<div class="fs-sec in-up d1"><h3>Show me</h3>
+<div class="seg" role="radiogroup" aria-label="Show me"><button type="button" role="radio" aria-checked="true" class="on">Women</button><button type="button" role="radio" aria-checked="false">Men</button><button type="button" role="radio" aria-checked="false">Everyone</button></div>
+</div>
+<div class="fs-sec in-up d2"><h3>Time free</h3>
+<div class="fs-chips"><button type="button" class="chip">Any</button><button type="button" class="chip on">≥ 30 min</button><button type="button" class="chip">≥ 1 h</button></div>
+</div>
+<div class="fs-sec in-up d3" style="display:flex;align-items:center;gap:14px">
+<div style="flex:1"><div style="font:500 15px/1.3 var(--font)">Verified only</div><div class="t-label" style="margin-top:2px">Selfie-checked travellers</div></div>
+<button type="button" class="switch on" role="switch" aria-checked="true" aria-label="Verified only"></button>
+</div>
+<div class="fs-sec in-up d4"><h3>Languages</h3>
+<div class="fs-chips"><button type="button" class="chip on">English</button><button type="button" class="chip on">Hindi</button><button type="button" class="chip">Marathi</button><button type="button" class="chip">Tamil</button><button type="button" class="chip chip-outline">+ Add</button></div>
+</div>
+</div>
+<div style="flex:none;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:12px">
+<button type="button" class="btn btn-ghost" style="min-height:52px">Reset</button>
+<a class="btn btn-primary" href="Here.html">Show 7 people</a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

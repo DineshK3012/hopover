@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layover UI/UX research</title>
+<meta name="claude:search" content="A UI/UX research report and design brief for an airport dating and networking app. It compares competitor dating and networking apps, lists what users love and hate, sets out requirements and anti-patterns, and shows phone wireframes of the proposed screens with a visual style guide. Similar to a product design teardown or a competitive UX audit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1216);--ink:light-dark(#14171c,#eef1f5);--mut:light-dark(#5a6270,#9aa3b2);
+--line:light-dark(#e3e6eb,#262b33);--soft:light-dark(#f3f5f8,#171b21);
+--blue:#2f5bff;--blue2:light-dark(#e8eeff,#1a2550);--date:#ff4f7b;--net:#0e9f8e;--coffee:#c98a12;--warn:#ff5a4e;--ok:#1a9d5b;
+--hero:#2f5bff;--heroink:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:19px;font-weight:700;margin-top:1.2em}
+p{margin:0 0 1em;max-width:70ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--hero);color:var(--heroink)}
+.hero a{color:#fff}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:60ch;opacity:.95}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tag{background:rgba(255,255,255,.16);border-radius:99px;padding:6px 12px;font-size:14px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;white-space:nowrap}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{background:var(--soft)}
+@media(max-width:900px){.nav{position:static}}
+.alt{background:var(--soft)}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:820px){.cols2,.cols3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.alt .card{background:var(--bg)}
+ul{padding-left:1.2em;margin:0 0 1em}li{margin:.25em 0}
+.love li::marker{color:var(--ok)}.hate li::marker{color:var(--warn)}
+.k{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;color:var(--mut)}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;margin:2px 4px 2px 0}
+.p-do{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.p-dont{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.p-mvp{background:var(--blue2);color:var(--blue)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.bars .row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;font-size:15px}
+.bars .b{height:22px;border-radius:6px;background:var(--blue);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;padding-left:8px}
+.bars.red .b{background:var(--warn)}
+.src{font-size:13px;color:var(--mut)}
+.src a{color:var(--mut)}
+.verdict{border-left:4px solid var(--blue);padding:4px 0 4px 16px;margin:16px 0}
+.big{font-family:"Inter Tight";font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;border-top:1px solid var(--line);padding-top:18px}
+@media(max-width:820px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:700;font-family:"Inter Tight";font-size:18px;min-height:28px}
+/* phones */
+.phones{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
+.phones>figure{flex:none;scroll-snap-align:start;margin:0;width:260px}
+.hero .phones{padding-bottom:0}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px;line-height:1.45}
+figcaption b{color:var(--ink);display:block;font-size:15px}
+.hero figcaption,.hero figcaption b{color:#fff}
+.ph{width:260px;height:540px;border-radius:38px;background:#0b0d10;padding:9px;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.sc{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;background:#fff;color:#14171c;font:13px/1.4 Inter,sans-serif;display:flex;flex-direction:column}
+.sc.dk{background:#12151a;color:#eef1f5}
+.sb{display:flex;justify-content:space-between;padding:10px 20px 4px;font-size:11px;font-weight:600}
+.isl{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:20px;border-radius:12px;background:#0b0d10}
+.bd{flex:1;padding:8px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.t1{font:800 21px/1.1 "Inter Tight",sans-serif}
+.t2{font:700 15px/1.2 "Inter Tight",sans-serif}
+.m{color:#6b7380;font-size:11.5px}
+.dk .m{color:#9aa3b2}
+.btn{border-radius:14px;padding:11px;text-align:center;font-weight:700;font-size:13px;background:var(--blue);color:#fff}
+.btn.o{background:transparent;border:1.5px solid #d5d9e0;color:inherit}
+.btn.g{background:#eef1f5;color:#14171c}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;border-radius:99px;padding:3px 8px;background:#eef1f5;color:#14171c}
+.chip.d{background:#ffe3ea;color:#c2184a}.chip.n{background:#d8f3ef;color:#08705f}.chip.c{background:#fbefd5;color:#8a5b00}
+.chip.v{background:#e8eeff;color:#2f5bff}.chip.w{background:#ffe5e2;color:#c0322a}
+.tab{display:flex;justify-content:space-around;border-top:1px solid #e9ecf0;padding:8px 6px 14px;font-size:10px;color:#6b7380}
+.dk .tab{border-color:#262b33}
+.tab span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tab i{width:20px;height:20px;border-radius:6px;background:#d5d9e0;display:block}
+.tab .on{color:var(--blue)}.tab .on i{background:var(--blue)}
+.ph-img{border-radius:16px;background:linear-gradient(160deg,#9db4ff,#5d7bff 55%,#3a52c9);position:relative}
+.ph-img.b{background:linear-gradient(160deg,#ffc0cf,#ff7d9c 60%,#d84a6f)}
+.ph-img.c{background:linear-gradient(160deg,#a5eadf,#3fbfaa 60%,#178a78)}
+.ph-img .ov{position:absolute;left:10px;bottom:10px;right:10px;color:#fff}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(150deg,#ffb3c4,#ff6b8f);flex:none}
+.av.n{background:linear-gradient(150deg,#9ee6da,#22a58f)}
+.row{display:flex;gap:8px;align-items:center}
+.sp{justify-content:space-between}
+.box{border:1.5px solid #e3e6eb;border-radius:14px;padding:10px}
+.dk .box{border-color:#2a3039}
+.bub{max-width:78%;padding:8px 11px;border-radius:16px;font-size:12.5px}
+.bub.l{background:#eef1f5;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.r{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.timer{display:flex;align-items:center;justify-content:space-between;background:#14171c;color:#fff;border-radius:12px;padding:8px 10px;font-size:12px}
+.timer b{font-family:"JetBrains Mono",monospace}
+.seg{display:flex;background:#eef1f5;border-radius:12px;padding:3px;gap:3px}
+.seg span{flex:1;text-align:center;padding:6px 4px;border-radius:9px;font-size:11.5px;font-weight:600;color:#5a6270}
+.seg .on{background:#fff;color:#14171c;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;padding:14px;box-shadow:0 -10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px}
+.dim{position:absolute;inset:0;background:rgba(10,12,16,.45)}
+.prog{height:4px;border-radius:4px;background:#eef1f5}.prog i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sw div{border-radius:12px;height:64px;display:flex;align-items:flex-end;padding:6px;font-size:11px;font-weight:600;color:#fff}
+.tok td:first-child{white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){.phones{scroll-behavior:smooth}}
+.ctrl{display:flex;gap:8px;margin-bottom:8px}
+.ctrl button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}
+.ctrl button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero .ctrl button{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap hgrid">
+<div>
+<p class="k" style="color:#dfe6ff">UI/UX research · 11 Dec 2026</p>
+<h1>Layover should feel like a calm departure board, not another swipe app</h1>
+<p class="lead">I reviewed 16 competing dating, friendship and networking apps and their real sign-up flows, plus user reviews, market data and store rules. The finding: people are tired of endless swiping, paywalled likes and fake profiles. They respond well to apps that are <b>personal, time-boxed and push you toward meeting in person</b>. Layover's limited airport window can be its strength, if the UI is honest about who is actually there and makes safety one tap away.</p>
+<div class="tags"><span class="tag">Tinder</span><span class="tag">Hinge</span><span class="tag">Bumble</span><span class="tag">Bumble BFF</span><span class="tag">Raya</span><span class="tag">happn</span><span class="tag">Grindr</span><span class="tag">The League</span><span class="tag">Coffee Meets Bagel</span><span class="tag">Feeld</span><span class="tag">Boo</span><span class="tag">Timeleft</span><span class="tag">Aisle</span><span class="tag">Lunchclub</span><span class="tag">LinkedIn</span><span class="tag">Meetup</span></div>
+<p style="font-size:15px;opacity:.9">How the research was done: the App Store screenshot galleries and real onboarding flows (Hinge, Tinder, Bumble and happn, from Mobbin and AppFuel) were viewed in the ego browser; user reviews, Reddit threads, earnings reports and platform rules were gathered by web research. Sources sit beside each claim.</p>
+</div>
+<div>
+<div class="ctrl"><button type="button" id="hp" aria-label="Previous screen">‹</button><button type="button" id="hn" aria-label="Next screen">›</button></div>
+<div class="phones" id="heroPhones"></div>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Sections"><div class="scroll">
+<a href="#summary">Summary</a><a href="#market">Market</a><a href="#competitors">Competitors</a><a href="#loves">Loves and hates</a><a href="#flows">Sign-up flows</a><a href="#musts">Must-haves</a><a href="#donts">What not to do</a><a href="#rules">Store and legal rules</a><a href="#ia">App structure</a><a href="#wireframes">Wireframes</a><a href="#style">Visual style</a><a href="#next">Next steps</a>
+</div></nav>
+
+<section class="band" id="summary"><div class="wrap">
+<h2>What the design has to do</h2>
+<div class="cols3">
+<div class="card"><h3 style="margin-top:0">1. Show who is really here, and for how long</h3><p>Every competitor's biggest complaint is fake or inactive profiles. Layover's verified airport presence plus a visible "free for about 40 min" window is something no big app has. Make it the hero of every card.</p></div>
+<div class="card"><h3 style="margin-top:0">2. Get people to a café, not into a chat loop</h3><p>Users praise Hinge's "comment on a specific photo or prompt" and Timeleft's "just show up" format. Combine them: a like with a note, then a one-tap meetup proposal at a public café in your zone, with a countdown.</p></div>
+<div class="card"><h3 style="margin-top:0">3. Keep the core free and safety visible</h3><p>Paywalled likes and teaser counts are the most hated pattern in the category. Seeing who's here, liking, chatting and meeting stay free. Block, report, "Hide me now" and "Share my meetup" are always one tap away.</p></div>
+</div>
+<div class="figs" style="margin-top:28px">
+<div><div class="big">16</div><div class="src">apps whose store galleries were reviewed</div></div>
+<div><div class="big">4</div><div class="src">real sign-up flows inspected screen by screen (Hinge, Tinder, Bumble, happn)</div></div>
+<div><div class="big">3</div><div class="src">intents in one account: Dating, Networking, Coffee</div></div>
+<div><div class="big">10</div><div class="src">wireframed screens for the core flow</div></div>
+</div>
+</div></section>
+
+<section class="band alt" id="market"><div class="wrap">
+<h2>The market is shrinking on swiping and growing on meeting in person</h2>
+<div class="cols2">
+<div>
+<p><b>Fewer payers, each paying more.</b> Match Group's Q3 2025 payers fell 5% to 14.5M while revenue per payer rose 7%; Tinder payers fell 7% to 9.3M. Hinge keeps growing. <span class="src">(<a href="https://www.sec.gov/Archives/edgar/data/891103/000089110325000179/mtch8-k20251104ex992.htm">Match 8-K</a>)</span></p>
+<p><b>Bumble is resetting.</b> FY2025 revenue fell 10% to $966M; paying users fell about 20% in Q4. It dropped "women message first" in Aug 2026 and is replacing the swipe with an AI matchmaker, "Bee" (full launch unconfirmed as of Dec 2026). <span class="src">(<a href="https://fortune.com/2026/03/12/bumble-2025-earnings-stock-increase-whitney-wolfe-herd-comeback/">Fortune</a>, <a href="https://www.fastcompany.com/91588707/bumble-ends-women-message-first-dating-app">Fast Company</a>)</span></p>
+<p><b>People want to meet in person.</b> More than half of Gen Z report dating-app burnout "often or always"; Tinder launched Events and modes such as Double Date; Timeleft (dinners with strangers) reports about 150k diners a month in 200+ cities. <span class="src">(<a href="https://www.aol.com/articles/why-gen-z-leaving-dating-170550511.html">Forbes Health via AOL</a>, <a href="https://techcrunch.com/2025/09/10/tinder-evolves-some-features-into-dating-modes/">TechCrunch</a>, <a href="https://timfrin.substack.com/p/inside-timelefts-journey-to-connecting">Timeleft interview</a>)</span></p>
+<p><b>AI is accepted as a coach, rejected as a ghostwriter.</b> In Match's 2026 survey, 47% of US singles felt negative about AI in dating, but 64% could see it helping. Hinge's opt-in Prompt Feedback and Convo Starters are the accepted model; Tinder's camera-roll scanning drew privacy criticism. <span class="src">(<a href="https://www.techcrunch.com/2026/06/18/almost-half-of-u-s-singles-feel-negatively-about-ai-in-dating-match-says/">TechCrunch</a>, <a href="https://gizmodo.com/tinder-is-testing-ai-features-that-look-through-your-camera-roll-2000682170">Gizmodo</a>)</span></p>
+<p><b>Selfie verification is becoming mandatory.</b> Tinder's Face Check (video selfie plus liveness) is required for new US users from Oct 2025. <span class="src">(<a href="https://techcrunch.com/2025/10/22/tinder-will-require-new-users-in-the-us-to-verify-their-identity-with-a-selfie">TechCrunch</a>)</span></p>
+</div>
+<div>
+<h3 style="margin-top:0">2025 downloads, year-on-year change</h3>
+<div class="bars" id="dl"></div>
+<p class="src">Source: <a href="https://www.apptweak.com/en/reports/most-downloaded-dating-apps?currency=us">AppTweak 2025 report</a>. Bars show the size of the change; Hinge grew, Bumble and Badoo shrank.</p>
+<h3>Every airport dating app so far has stalled</h3>
+<table class="stack"><thead><tr><th>App</th><th>What happened</th></tr></thead><tbody id="airApps"></tbody></table>
+<p class="src">Sources: <a href="https://www.nbcnews.com/business/travel/airport-dating-site-struggles-liftoff-flna1c8773769">NBC News</a>, <a href="https://yourstory.com/2019/06/airbus-bizlab-startup-hey-flyer-travel-buddy">YourStory</a>, <a href="https://www.fodors.com/news/travel-tips/would-you-try-these-airport-dating-apps">Fodor's</a>, <a href="https://www.thenextweb.com/news/tripr-iphone-connects-travelers-will-place-time">TNW</a>.</p>
+</div>
+</div>
+<div class="verdict"><b>Implication for design:</b> the main cause of failure is an empty screen, not a bad UI. The design has to handle "nobody here yet" well: honest counts, people arriving soon, pre-registering a future trip, and Coffee and Networking modes so the pool is bigger than dating alone. One founder said airport apps get dismissed as "another dating app of the sky", so lead with travel and coffee, not dating.</div>
+</div></section>
+
+<section class="band" id="competitors"><div class="wrap">
+<h2>Competitors one by one: what to take, what to avoid</h2>
+<p>For each app: what its screens look like today (from its App Store gallery), its signature pattern, what users praise and complain about, and the lesson for Layover. Ratings are US App Store averages as of 11 Dec 2026. Tap an app to open it.</p>
+<div id="compList"></div>
+<p class="src">Review sources include Trustpilot, App Store listings, review-mining reports (Kimola, JustUseApp, Sikayetvar), press and design critiques. Reddit could not be read directly, so user voice comes from those. Single-anecdote claims are labelled "reported".</p>
+</div></section>
+
+<section class="band alt" id="loves"><div class="wrap">
+<h2>Across all 16 apps, fake profiles and paywalls dominate the complaints</h2>
+<p>Each bar counts how many of the apps the theme came up for. This is a qualitative tally from reviews and press, not a statistical sample.</p>
+<div class="cols2">
+<div><h3 style="margin-top:0">What users love</h3><div class="bars" id="loveBars"></div></div>
+<div><h3 style="margin-top:0">What users hate</h3><div class="bars red" id="hateBars"></div></div>
+</div>
+<div class="cols3" style="margin-top:26px">
+<div class="card"><div class="big">78%</div><p style="margin:.4em 0 0">of US app users feel burned out at least sometimes; average swiping time 51 minutes a day. <span class="src">(<a href="https://www.globaldatinginsights.com/news/new-forbes-study-explores-dating-app-burnout/">Forbes Health / OnePoll, 2024</a>)</span></p></div>
+<div class="card"><div class="big">56%</div><p style="margin:.4em 0 0">of women under 50 who used apps were sent unwanted explicit content. <span class="src">(<a href="https://www.pewresearch.org/internet/2023/02/02/the-experiences-of-u-s-online-daters/">Pew Research, 2023</a>)</span></p></div>
+<div class="card"><div class="big">82%</div><p style="margin:.4em 0 0">of Indian women on matchmaking apps want government-ID verification; 78% have seen fake profiles. <span class="src">(<a href="https://www.shethepeople.tv/news/fake-profiles-matchmaking-apps-survey-matrimony-app-scams-6950352">Juleo / YouGov, 2024</a>)</span></p></div>
+</div>
+<h3>What users say they wish existed</h3>
+<ul>
+<li>Filters that are actually respected, and seeing who liked you without paying.</li>
+<li>Knowing how many open chats a match already has; accountability against ghosting (Hinge's Your Turn Limits raised replies 20%, company figure).</li>
+<li>Government-ID verification, especially among women in India.</li>
+<li>Several travel plans at once (a Raya user), short scheduled meetups, clear prices and easy cancelling.</li>
+</ul>
+<div class="verdict"><b>A warning about verification data:</b> in July 2025 the Tea app leaked about 13,000 verification selfies and IDs. Collect the minimum, keep it briefly, and say so on the verification screen. <span class="src">(<a href="https://www.malwarebytes.com/blog/news/2025/07/tea-dating-advice-app-has-users-private-messages-disclosed">Malwarebytes</a>)</span></div>
+</div></section>
+
+<section class="band alt" id="flows"><div class="wrap">
+<h2>What the real sign-up flows teach</h2>
+<p>I went screen by screen through the full onboarding of Hinge (37 screens), Tinder (27), Bumble (20) and happn (25). Store screenshots are marketing; these are what a new user actually sees.</p>
+<div class="cols2">
+<div class="card"><h3 style="margin-top:0">Patterns worth copying</h3><ul class="love">
+<li><b>One question per screen</b>, a big serif or bold heading ("What's your name?"), the keyboard already open and a single round "next" button. All four apps do this; it makes a 25-step flow feel quick.</li>
+<li><b>Hinge's "Visible / Hidden" toggle under each answer</b> (religion, politics, hometown, job). Users decide what shows on their profile while still giving data for matching.</li>
+<li><b>An age confirmation dialog</b> ("Are you 29 years old? This can't be changed later") in Hinge and happn. It cuts mistakes and supports the adults-only rule.</li>
+<li><b>Permission priming before the system dialog</b>. Bumble shows "Now, can we get your location?" with a reason before iOS asks, and gives a "Not now" for notifications.</li>
+<li><b>House rules with an "I agree" button</b> (Tinder: be yourself, stay safe, play it cool, be proactive) set the tone before any profile is seen.</li>
+<li><b>Progress shown by small icons</b> along the top (Hinge), not a percentage.</li>
+<li><b>Last name optional, with a "Why?" link</b> (Hinge), explaining the data choice in place.</li>
+</ul></div>
+<div class="card"><h3 style="margin-top:0">Patterns to avoid or fix</h3><ul class="hate">
+<li><b>Too long before any value.</b> Hinge asks about 30 questions before you see a single profile. Layover users may be at the gate with 40 minutes: ask only what the chosen intent needs, then let people browse.</li>
+<li><b>Phone number as the only route</b> early in Bumble and Tinder. Travelers abroad may have no local SIM or roaming; offer Apple, Google and email too.</li>
+<li><b>Legal wall first.</b> happn opens on a long terms-and-data screen with "Agree &amp; Close". India's DPDP rules want separate, plain purposes instead (see store and legal rules).</li>
+<li><b>Notification prompt before any reason exists</b>. Ask when someone first likes you or a meetup is near, not at sign-up.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="musts"><div class="wrap">
+<h2>Must-haves for a dating and networking app in 2026</h2>
+<p><span class="pill p-mvp">MVP</span> needed for the first pilot · <span class="pill p-do">Later</span> after the core works</p>
+<div id="mustList"></div>
+</div></section>
+
+<section class="band alt" id="donts"><div class="wrap">
+<h2>What Layover should not do</h2>
+<div class="cols2" id="dontList"></div>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+<h2>Store and legal rules that change the screens</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Rule</th><th>What it requires</th><th>What it means for the UI</th></tr></thead><tbody id="ruleRows"></tbody></table></div>
+<p class="src">Sources: <a href="https://developer.apple.com/app-store/review/guidelines/">Apple App Review Guidelines</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14747720">Google Play child safety standards</a>, <a href="https://pib.gov.in/PressReleasePage.aspx?PRID=2190655">DPDP Rules 2025 (PIB)</a>, <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>, <a href="https://developer.apple.com/design/human-interface-guidelines/">Apple HIG</a>, <a href="https://m3.material.io/">Material 3</a>. This is design guidance, not legal advice; have Indian counsel confirm DPDP duties.</p>
+</div></section>
+
+<section class="band alt" id="ia"><div class="wrap">
+<h2>App structure: four tabs, one always-visible trip bar</h2>
+<div class="cols2">
+<div>
+<p>Keep the bottom navigation to four items so it works the same as an iOS tab bar and an Android navigation bar. A thin <b>trip bar</b> sits above it whenever you're checked in: airport, zone and time left, with a tap to "Hide me now" or end the session.</p>
+<table><thead><tr><th>Tab</th><th>What's in it</th></tr></thead><tbody>
+<tr><td><b>Here</b></td><td>Check-in, the discovery list for the current mode, empty-state options, people arriving soon</td></tr>
+<tr><td><b>Likes</b></td><td>Everyone who liked you, with their note, free and unblurred. Accept or pass.</td></tr>
+<tr><td><b>Chats</b></td><td>Active matches first (with countdown), then saved chats from past trips</td></tr>
+<tr><td><b>You</b></td><td>Dating and Networking profiles, verification, trips, privacy centre, safety centre, settings, delete account</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3 style="margin-top:0">Core flow</h3>
+<div id="flowSteps"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="wireframes"><div class="wrap">
+<h2>Wireframes for the core flow</h2>
+<p>Mid-fidelity, drawn in the proposed visual style. Scroll sideways or use the arrows. Names and people are sample content.</p>
+<div class="ctrl"><button type="button" id="wp" aria-label="Previous wireframe">‹</button><button type="button" id="wn" aria-label="Next wireframe">›</button></div>
+<div class="phones" id="allPhones"></div>
+</div></section>
+
+<section class="band alt" id="style"><div class="wrap">
+<h2>Visual style: wayfinding clarity, warm people</h2>
+<p>Competitors split into loud and playful (Tinder, Bumble, BFF), editorial and calm (Hinge, The League, Timeleft) and dark and exclusive (Raya, Grindr). Layover borrows its clarity from airport signage: high-contrast type, tabular times, and one colour per mode, so a glance tells you whether you're in Dating or Networking. Photos and people bring the warmth.</p>
+<h3>Colour</h3>
+<div class="sw" id="swatches"></div>
+<p class="src" style="margin-top:8px">Colour is never the only cue: every mode chip also carries its name and an icon, to meet WCAG 2.2 and work for colour-blind users.</p>
+<div class="cols2" style="margin-top:20px">
+<div>
+<h3 style="margin-top:0">Type</h3>
+<table class="tok"><tbody>
+<tr><td><b style="font:800 26px 'Inter Tight'">Inter Tight 800</b></td><td>Screen titles, 26–28pt</td></tr>
+<tr><td><b style="font:700 18px 'Inter Tight'">Inter Tight 700</b></td><td>Names and section heads, 17–20pt</td></tr>
+<tr><td>Inter 400/600</td><td>Body 15–17pt, chips 12–13pt. Or SF Pro on iOS and Roboto on Android to match the system.</td></tr>
+<tr><td><span style="font:600 16px 'JetBrains Mono'">42:10</span></td><td>Tabular figures for countdowns and times only</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3 style="margin-top:0">Shape, motion and platform</h3>
+<ul>
+<li>Radius 14–16 for cards and buttons, 22 for bottom sheets. Photos are full-bleed inside cards.</li>
+<li>Touch targets at least 44pt on iOS and 48dp on Android.</li>
+<li>Dynamic Type and Android font scaling to 200%; layouts stack instead of truncating.</li>
+<li>Dark mode from day one, with the same mode colours.</li>
+<li>Motion is short and meaningful: a match moment, a confirmed meetup, a gentle pulse on the countdown in the last 10 minutes. All off under reduced motion.</li>
+<li>Haptics only for match, meetup confirmed and boarding-soon warnings.</li>
+<li>Shared design tokens, platform shells: iOS tab bar and sheets (Liquid Glass on iOS 26), Material navigation bar and predictive back on Android.</li>
+<li>Every swipe has a visible button too (WCAG 2.5.7).</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+<h2>Next steps</h2>
+<div id="nextSteps"></div>
+<p class="src" style="margin-top:20px">Caveats: several 2026 figures come from company statements or news summaries and are marked as such where used. Survey numbers on burnout and AI come mostly from companies that sell dating products. App store galleries are marketing images; the onboarding flows came from Mobbin and AppFuel captures, which may lag the live apps by a few months.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s);
+
+const dl=[["Hinge",25.4,"+25.4%"],["Badoo",9.2,"−9.2%"],["Bumble",19.0,"−19.0%"]];
+$("dl").innerHTML=dl.map(([n,v,l])=>`<div class="row"><span>${n}</span><div><div class="b" style="width:${v*3.4}%;${l[0]=="−"?"background:var(--warn)":""}">${l}</div></div></div>`).join("");
+
+const air=[["MeetAtTheAirport (2013)","Airport-bar meetups by flight; struggled to gain traction"],["Wingman (2014)","Swipe among passengers on the same flight; no traction after beta"],["Tripr (2014–15)","Matched overlapping trips; no sign it is still active"],["Hey Flyer (was MeetMe@Airport)","Pivoted to airport services after being seen as \"another dating app of the sky\""],["Waitdate, JetLatch, AirLove (2025–26)","New, very few reviews so far"]];
+$("airApps").innerHTML=air.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join("");
+
+const comp=[
+["Tinder","4.20 · 1.76M ratings","Dark editorial serif rebrand, full-bleed photo cards, explore tiles by intent (long-term, short-term, double date), \"It's a Match\" moment with quick emoji replies.","Swipe card stack; Modes; blurred Likes You grid; Passport; Face Check selfie verification.",
+["Fast, familiar gesture","Passport for travel","Face Check video selfie, mandatory for new US users since Oct 2025"],
+["Paying for Gold and seeing fewer matches (reported)","Blurred Likes You suspected as bait; opaque tiered pricing","Camera-roll scanning AI raised privacy worries","Paying subscribers down from 11.1M (2022) to 8.77M (2025)"],
+"Take the match moment and intent explore tiles. Avoid the blurred grid and pay-to-see.",
+[["TechCrunch","https://techcrunch.com/2025/10/22/tinder-will-require-new-users-in-the-us-to-verify-their-identity-with-a-selfie"],["Trustpilot","https://www.trustpilot.com/review/tinder.com?page=8"],["Mozilla","https://www.mozillafoundation.org/en/campaigns/tell-tinder-its-time-for-meaningful-transparency-into-your-pricing-algorithms"]]],
+["Hinge","4.40 · 1.15M ratings","Warm off-white ground, plum accent, serif headings; vertical profile mixing photos, prompts and voice prompts; Dating Intentions panel; Hidden Words; selfie badge.","Like or comment on one specific photo or prompt; Your Turn Limits; Match Note; Roses and Standouts.",
+["Commenting on a specific prompt gives a built-in opener (most praised)","Usable free tier","Your Turn Limits cut ghosting (replies +20%, company figure)","Match Note to share something private before chatting"],
+["Standouts and Roses feel like paywalling the best profiles","Unexplained bans are the largest complaint category","Suspected hidden attractiveness score"],
+"Take like-with-comment, prompts, Visible/Hidden toggles and Your Turn Limits. Give ban reasons and an appeal.",
+[["CBS","https://www.cbsnews.com/news/hinge-dating-app-review/"],["Hinge press","https://hinge.co/press/your-turn-limits"],["Trustpilot","https://ca.trustpilot.com/review/hinge.co?page=7"]]],
+["Bumble","4.32 · 1.78M ratings","Bright yellow with black type, ID-verified badge on photos, prompt cards with a \"Compliment\" action, filters with \"Verified profiles only\".","Swipe; women message first (dropped Aug 2026); match expiry (now 72h); Opening Moves; Travel Mode banner.",
+["Women's control over first contact (historically)","Opening Moves reduce the burden of opening","Travel Mode banner is honest about visiting"],
+["24h expiry punished people who forgot (now 72h)","Dropping women-first: \"regular Tinder with a yellow background\"","Paywall, inactive profiles, billing after cancelling"],
+"Take the verified-only filter and an honest travel banner. Don't make timers punitive; frame the countdown as boarding time.",
+[["NPR","https://npr.org/2024/05/06/1249296671/bumble-dating-apps-women-opening-moves"],["Fast Company","https://www.fastcompany.com/91588707/bumble-ends-women-message-first-dating-app"],["Kimola","https://kimola.com/reports/mixed-reviews-complaints-bumble-paywall-user-experience-141385"]]],
+["Bumble BFF","4.22 · 9.3k ratings","Playful yellow, sticker-like labels (\"Just moved\", \"Booktok\"), People and Groups tabs, events with RSVP.","Friend swipe plus groups and community events (relaunched Sept 2025). Bumble Bizz has been removed.",
+["Interface liked; some real friendships"],["Same-gender matching only; bans without appeal"],
+"Bizz's removal is a warning: networking as a swipe mode didn't last. Make Networking about a specific coffee, not browsing.",
+[["TechCrunch","https://techcrunch.com/2025/09/18/bumble-bffs-revamped-app-is-here-focusing-on-friend-groups-and-community-building"],["Bumble support","https://support.bumble.com/hc/en-us/articles/30208230972189-Availability-of-Bumble-Bizz"]]],
+["Raya","4.04 · 16.7k ratings","All-dark UI with music-backed photo slideshows, a travel globe, member map and voice notes. Dating, work and friends in one community.","Application and waitlist; referral vetting; screenshot warnings; travel plans; map of nearby members.",
+["Vetting feels safe","Screenshot deterrence protects privacy","Map of members at nearby venues"],
+["Waitlists of months to years, no status","\"Hard to tell if you matched… buttons hard to understand\"","Map useless where few members are nearby; one travel plan at a time"],
+"Raya is the closest to Layover's dating plus work mix. Take its privacy tone; avoid hidden-meaning icons and the live map.",
+[["AOL","https://www.aol.com/accepted-raya-know-getting-exclusive-110000516.html"],["App Store","https://apps.apple.com/US/app/id957215308"]]],
+["happn","4.35 · 49k ratings","Off-white with black, \"Crossed paths\" grids per spot, chips like \"Your exact location is hidden\" and \"Certified profile\".","Proximity timeline of people you passed; \"Up for\" (coffee, drinks); Invisibility; CrushTime.",
+["Crossed-paths serendipity","\"Up for\" status pushes toward meeting","Exact location never shown"],
+["Bots and fake profiles dominate; Trustpilot 1.2/5","Wrong crossings from cities not visited in years","\"Sarah is nearby\" alerts feel creepy; billing after deleting"],
+"The nearest analogue. Copy \"location hidden\" reassurance and \"Up for\"; never send proximity alerts; verify presence properly.",
+[["SwipeStats","https://www.swipestats.io/blog/happn-review"],["Trustpilot","https://uk.trustpilot.com/review/happn.com?page=4"]]],
+["Grindr","4.45 · 391k ratings","Black with yellow, dense grid sorted by distance, \"Right Now\" map, filters, safe photo sharing with screenshot blocking.","Nearby grid; Right Now (available now); Roam for pre-trip; expiring albums.",
+["Fast nearby meeting, especially travelling","Right Now map shows who's available","Roam lets you connect before arriving"],
+["Pop-up ads in chats: \"unusable\"","Free grid cut to a few dozen profiles","Rising fake accounts"],
+"\"Available now\" plus pre-trip visibility is right for Layover. Never put ads in chat, never shrink the free list to sell an upgrade.",
+[["Xtra","https://xtramagazine.com/love-sex/grindr-app-changes-worse-280953"],["Grindr blog","https://www.grindr.com/blog/introducing-map-view-a-new-way-to-see-whos-on-right-now"]]],
+["The League","4.21 · 57k ratings","Dark luxury photography, serif headings, matches list showing days left, curated daily batch.","Application; LinkedIn verification; small daily batch; flakiness score.",
+["LinkedIn verification hides you from coworkers","Serious intent"],["Waitlist up to 6 months, pay to skip","Very expensive tiers; flakiness score feels punitive"],
+"Hiding from coworkers is useful for Networking mode (optional LinkedIn link). Avoid public scores of people.",
+[["The List","https://thelist.com/1064871/heres-what-users-dislike-the-most-about-the-league-dating-app"],["roast.dating","https://roast.dating/blog/the-league-dating-app-review"]]],
+["Coffee Meets Bagel","4.33 · 22.8k ratings","Calm, profile-first layout; limited daily batch.","A few curated matches a day; chat window that expires; Beans currency.",
+["Small batch feels meaningful and calm"],["Too few matches outside big cities","Subscription plus a second currency","Chat expiry annoys"],
+"A short list fits Layover. Avoid two layers of payment.",
+[["The List","https://www.thelist.com/1005029/heres-what-users-dislike-the-most-about-the-coffee-meets-bagel-dating-app"]]],
+["Feeld","4.30 · 104k ratings","Saturated colour fields, inclusive identity pickers, verified badge celebration screen.","House-rules cards; desires fields; paired profiles; Ping (sun icon).",
+["Onboarding that teaches; inclusivity valued"],["Update bug leaked locations; lock-outs","Sun icon for Ping is unclear; hidden horizontal swipe"],
+"Teach rules with swipeable cards. Use standard icons; test location code hard.",
+[["Pratt IXD critique","https://ixd.prattsi.org/2025/09/design-critique-feeld/"]]],
+["Boo","4.17 · 216k ratings","Personality-type matching with compatibility explanations; social feed.","MBTI matching; coins earned for activity.",
+["Explains why two people might get along"],["Unlimited messaging paywalled","Scam scripts and bots"],
+"A one-line \"why you two\" on Networking cards helps. Don't paywall messaging.",
+[["Datingscout","https://www.datingscout.com/boo/review"]]],
+["Timeleft","4.62 · 9.3k ratings","Off-white, warm serif italics, event list by day, venue map card, \"Your group\" preview, icebreaker game card.","Personality quiz; weekly dinner for 5–6 strangers; venue revealed on the day; in-app icebreakers.",
+["No planning: \"just show up\"","Personality, not selfies"],["\"Little more than a booking site\"; pay even if few turn up","Noisy venues; app hard to use during dinner"],
+"The highest-rated app here sells a plan, not a feed. Layover's café proposal should feel this easy.",
+[["Trustpilot","https://uk.trustpilot.com/review/timeleft.com?page=8"],["Axios","https://www.axios.com/local/denver/2024/08/28/timeleft-app-denver-dinner-friends"]]],
+["Aisle (India)","4.47 · 11.2k ratings","Deep purple-black ground, voice prompts, comment-to-connect, Concierge search grid, \"Likes you\" for premium.","Serious, date-to-marry intent; written \"invites\" for premium users.",
+["Clear serious intent for Indian users"],["Useful features paywalled, especially for men","Recent reviews mostly 1-star; weak location filters"],
+"Indian users value seriousness and trust. Offer ID verification and women-first as an option.",
+[["YourStory","https://yourstory.com/weekender/high-intent-dating-app-aisle-relationships-tinder-bumble"],["Trustpilot","https://ca.trustpilot.com/review/aisle.co"]]],
+["Lunchclub","3.96 · 70 ratings","Bright colour blocks; goal picker (invest, find cofounder, mentor); calendar slot picker for meetings.","AI-matched 1:1 intros by video or in person.",
+["Goal-based matching, scheduling built in"],["App not updated since 2022; company reportedly pivoted (unconfirmed)"],
+"Take the goal picker and time-slot picking for Networking mode.",
+[["TechCrunch","https://techcrunch.com/2019/09/18/lunchclub-raises-4m-from-a16z-for-its-ai-warm-intro-service"],["Articuler","https://www.articuler.ai/resources/compare/lunchclub-alternatives/"]]],
+["LinkedIn","4.76 · 647k ratings","Standard professional feed and profile.","Connections, messaging, \"who viewed your profile\".",
+["Scale and identity"],["Upsell bait notifications","Pop-ups, spam outreach, AI filler"],
+"Optional LinkedIn link as a Networking trust signal; never copy its notification bait.",
+[["Sikayetvar","https://www.sikayetvar.com/en/linkedin-us/linkedin-premium-misleading-profile-view-notifications-complaint"]]],
+["Meetup","4.71 · 273k ratings","Event cards, groups, RSVP.","Interest groups and scheduled events.",
+["Easy for local communities"],["Messaging and waitlists moved behind a subscription","Last-minute cancellations, no-shows"],
+"Plan for no-shows: \"Running late\" and \"Cancel\" buttons on every meetup.",
+[["Trustpilot","https://ca.trustpilot.com/review/meetup.com"]]]
+];
+$("compList").innerHTML=comp.map(([n,r,look,pat,love,hate,lesson,src],i)=>`<details${i<2?" open":""}><summary>${n} <span class="src" style="font-weight:400;font-family:Inter">· ${r}</span></summary>
+<div class="cols2" style="margin-top:10px"><div><p><b>What the screens look like:</b> ${look}</p><p><b>Signature pattern:</b> ${pat}</p></div>
+<div><ul class="love">${love.map(x=>`<li>${x}</li>`).join("")}</ul><ul class="hate">${hate.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>
+<div class="verdict" style="margin:6px 0"><b>For Layover:</b> ${lesson}</div>
+<p class="src" style="margin:0">Sources: ${src.map(([t,u])=>`<a href="${u}">${t}</a>`).join(", ")}</p></details>`).join("");
+
+const loves=[["Verification that proves people are real",8],["Built-in conversation starters",6],["Short curated lists, not endless swiping",6],["Intent shown up front",6],["Travel features",5],["Real-world proximity",4],["Pushes toward an actual meetup",4],["Privacy protections",4],["Fast, obvious core gesture",4],["A free tier that works",3]];
+const hates=[["Bots, fakes and scams",10],["Core features paywalled",9],["Paying with no better results",5],["Billing traps after cancelling",5],["Ghosting and inactive profiles",5],["Pool too small or wrong location",5],["Bugs, including location leaks",5],["Bans with no reason or appeal",4],["Pop-up upsells and teasers",4],["Opaque algorithms, pay-to-win",4]];
+const bars=(a)=>a.map(([t,v])=>`<div class="row"><span>${t}</span><div><div class="b" style="width:${v*9}%">${v} apps</div></div></div>`).join("");
+$("loveBars").innerHTML=bars(loves);$("hateBars").innerHTML=bars(hates);
+
+const must=[
+["Sign-up and identity",[["MVP","Apple, Google, email and phone sign-in; Sign in with Apple when any social login is offered"],["MVP","Date of birth with an age-confirm dialog, 18+ only, plus OS age signals"],["MVP","Selfie liveness verification with a badge on the profile"],["Later","Optional ID check (DigiLocker in India, to be confirmed)"]]],
+["Profile",[["MVP","Separate Dating and Networking profiles under one account; Coffee uses a light shared profile"],["MVP","3–6 photos, 3 prompts, voice prompt optional; Networking adds role, industry, \"can help with / looking for\""],["MVP","Visible/Hidden toggle per field, Hinge-style"],["Later","Opt-in AI prompt coach that gives feedback but never writes for you"]]],
+["Check-in and discovery",[["MVP","Airport presence check, terminal and zone confirm (airside or landside), free-until time"],["MVP","A short list ranked by time overlap and fit, not an endless swipe stack; buttons as well as swipes"],["MVP","Honest counts: \"9 people here now, 23 arriving in the next 3 hours\""],["MVP","Mode switch at the top: Dating, Networking, Coffee"],["Later","Pre-register a future trip to see who overlaps"]]],
+["Matching and chat",[["MVP","Like a specific photo or prompt with an optional short note; chat opens only after mutual acceptance"],["MVP","Likes are visible to everyone for free, no blurred teasers"],["MVP","Chat with a countdown, icebreakers from the profile, voice notes"],["MVP","\"Suggest a spot\": curated public cafés in your zone, both must accept"],["Later","Opt-in AI opener suggestions, Hinge Convo Starters style"]]],
+["Safety",[["MVP","Block and report on every profile and chat, also after unmatch or trip end"],["MVP","\"Hide me now\" in the trip bar; ending a session never deletes chats"],["MVP","Share my meetup: send café, time and the match's first name and photo to a friend"],["MVP","Pre-send nudge for harmful messages and a filter for unwanted words in notes"],["MVP","Safety centre and community rules linked from profile and chat"],["Later","Check-in after the meetup time (\"All good?\")"]]],
+["Privacy and account",[["MVP","Never show gate, seat, flight number or exact location; times shown as ranges"],["MVP","Consent per purpose (location, selfie, boarding-pass scan, AI, marketing) with one-tap withdrawal"],["MVP","Delete account in the app, covering both profiles"],["MVP","Generic lock-screen notification text by default"]]]
+];
+$("mustList").innerHTML=`<div class="cols3">${must.map(([h,items])=>`<div class="card"><h3 style="margin-top:0">${h}</h3><ul style="list-style:none;padding:0">${items.map(([t,x])=>`<li><span class="pill ${t=="MVP"?"p-mvp":"p-do"}">${t}</span> ${x}</li>`).join("")}</ul></div>`).join("")}</div>`;
+
+const dont=[
+["Don't paywall the core loop","Seeing who's here, likes, chat and meeting stay free. Blurred \"5 people like you\" teasers are the most hated pattern in the category, and Couchsurfing's 2020 paywall broke its community. Charge for convenience instead: a per-trip pass, seeing future overlap, extended chat time, lounge perks."],
+["Don't build an endless swipe stack","Swipe fatigue is the top complaint, and the airport pool is small anyway. Show a short, ranked list and say when you've seen everyone."],
+["Don't fake liquidity","No recycled, inactive or bot profiles to fill the screen. An honest empty state with options beats a full screen of people who already boarded."],
+["Don't reveal the itinerary","No gate, seat, flight number, exact boarding time or live map of people. Show \"~40 min\" and \"Zone B, after security\"."],
+["Don't mix the modes","Dating photos and prompts never appear in Networking, and the other way round. The mode colour and name are in every header."],
+["Don't ask everything before showing value","Ask only what the chosen intent needs; finish the profile later with gentle prompts."],
+["Don't ask for permissions cold","Explain location just before check-in, notifications when they first help, camera when scanning."],
+["Don't spam notifications or use guilt","No \"Someone is waiting for you!\" pushes after the trip ends, and no fake urgency. Real urgency (boarding soon) is enough."],
+["Don't hide safety tools in menus","Block, report and Share my meetup sit in the chat header and on the meetup card."],
+["Don't let AI speak for people","AI can coach and suggest; it never sends messages or invents profile text without the person editing it. No camera-roll scanning."],
+["Don't make cancelling hard","One-tap cancel, clear renewal terms. The FTC's $14M settlement with Match in 2025 was about exactly this."],
+["Don't rely on swipe or colour alone","Every gesture has a button; every colour cue has a label."]
+];
+$("dontList").innerHTML=dont.map(([h,t])=>`<div class="card"><h3 style="margin-top:0"><span class="pill p-dont">Don't</span> ${h.replace(/^Don't /,"")}</h3><p style="margin:0">${t}</p></div>`).join("");
+
+const rules=[
+["Apple 1.2 (user content)","Filtering, reporting with timely response, blocking, published contact","Report and block on every profile and chat; mutual-like gate; no rating of people"],
+["Apple 4.3 (spam / saturated categories)","Dating apps must offer a meaningfully different experience","Store screenshots and onboarding lead with verified airport presence, time window and café meetups"],
+["Apple 4.8 (login)","If social login is offered, also offer a privacy-respecting login such as Sign in with Apple","Apple button at equal prominence on iOS"],
+["Apple 5.1.1(v)","Account deletion inside the app","You → Settings → Delete account, covering both profiles"],
+["Google Play child safety","Published CSAE standards, in-app reporting, a named child-safety contact","Community rules page linked in-app; report reasons include suspected minor"],
+["Age assurance (e.g. Texas SB 2420)","OS age-range signals where required","18+ rating, date-of-birth gate, Apple Declared Age Range, selfie age estimate"],
+["India DPDP Act and Rules 2025","Plain notice per purpose, easy withdrawal, rights to access, correct, erase, grievance officer","Separate consent screens per purpose; Privacy centre with consent log and data requests; core duties apply from about May 2027"],
+["WCAG 2.2 AA","Contrast 4.5:1, targets, no drag-only actions, focus not hidden, accessible sign-in","Buttons for every swipe; OTP autofill; sticky bars never cover focused fields"],
+["Apple HIG / Material 3","44pt / 48dp targets, 3–5 tab destinations, dynamic type, system back","Four tabs; predictive back on Android; text scaling to 200%"]
+];
+$("ruleRows").innerHTML=rules.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+
+const flow=["Choose intent: Dating, Networking or Coffee","Light sign-up: name, age, 2+ photos, selfie check","Check in: location, airport, terminal, zone","Set your window: flight or boarding time, free until","See who's here: short ranked list, honest counts","Like with a note; chat opens on mutual accept","Suggest a café; both confirm; share with a friend","Meet, or keep chatting after the trip"];
+$("flowSteps").innerHTML=flow.map((s,i)=>`<div class="row" style="align-items:flex-start;margin:0 0 10px"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px">${i+1}</span><span style="padding-top:4px">${s}</span></div>`).join("");
+
+const sw=[["#2f5bff","Boarding blue · primary"],["#ff4f7b","Dating"],["#0e9f8e","Networking"],["#c98a12","Coffee"],["#14171c","Ink · night ground"]];
+$("swatches").innerHTML=sw.map(([c,n])=>`<div style="background:${c}">${n}</div>`).join("");
+
+const next=[["Test the copy and flow","Run 5–8 unmoderated tests of the wireframes with frequent flyers in your target airport; watch check-in and the empty state."],["Decide the Coffee intent","The spec lists solo travellers but only offers Dating and Networking. The wireframes assume a third, lighter Coffee mode."],["Build the design system","Turn the colours, type and components here into Figma tokens and a component library before high-fidelity screens."],["Write the empty-state plan","Pick the pilot airport, peak hours and what the screen says when fewer than three people are there."],["Run accessibility and safety review","Check contrast, Dynamic Type and screen-reader labels; walk through block, report and Share my meetup with a safety reviewer."]];
+$("nextSteps").innerHTML=`<div class="cols3">${next.map(([h,t],i)=>`<div class="card"><h3 style="margin-top:0">${i+1}. ${h}</h3><p style="margin:0">${t}</p></div>`).join("")}</div>`;
+
+/* ---------- wireframes ---------- */
+const sb=(dk)=>`<div class="isl"></div><div class="sb"><span>9:41</span><span>●●● 5G</span></div>`;
+const tabs=(on)=>`<div class="tab">${["Here","Likes","Chats","You"].map(t=>`<span class="${t==on?"on":""}"><i></i>${t}</span>`).join("")}</div>`;
+const trip=`<div class="timer" style="margin:0 14px 6px"><span>DEL T3 · Zone B airside</span><b>1h 05m</b></div>`;
+const S={
+intent:`${sb()}<div class="bd"><div style="height:10px"></div><div class="t1">What brings you here today?</div><div class="m">Pick one. You can add the others later without a new account.</div>
+<div class="box row"><span class="chip d">♥ Dating</span><span class="m" style="flex:1">Meet someone before you fly</span></div>
+<div class="box row" style="border-color:#2f5bff;background:#f4f7ff"><span class="chip n">◆ Networking</span><span class="m" style="flex:1">Useful introductions while you wait</span></div>
+<div class="box row"><span class="chip c">☕ Coffee</span><span class="m" style="flex:1">A quick chat with another traveller</span></div>
+<div style="flex:1"></div><div class="m" style="text-align:center">18+ only. Your Dating and Networking profiles never show in each other's mode.</div><div class="btn">Continue</div><div style="height:8px"></div></div>`,
+checkin:`${sb()}<div class="bd"><div class="m">Step 1 of 2 · Check in</div><div class="prog"><i style="width:50%"></i></div><div class="t1">You're at Delhi T3</div>
+<div class="box" style="background:#f4f7ff;border-color:#c9d6ff"><div class="row sp"><b>✓ Airport presence verified</b><span class="chip v">just now</span></div><div class="m">We checked your location once and didn't save it. We never show it to anyone.</div></div>
+<div class="t2">Which area are you in?</div>
+<div class="seg"><span class="on">After security</span><span>Before security</span></div>
+<div class="box row sp"><span>Terminal 3 · Domestic</span><span class="m">Change</span></div>
+<div class="box row sp"><span>Near gates 40–49</span><span class="m">Zone B</span></div>
+<div class="m">Only your zone is shown, never your gate.</div><div style="flex:1"></div><div class="btn">Confirm</div><div style="height:8px"></div></div>`,
+window:`${sb()}<div class="bd"><div class="m">Step 2 of 2 · Your time</div><div class="prog"><i style="width:100%"></i></div><div class="t1">How long are you free?</div>
+<div class="row"><div class="btn g" style="flex:1">Scan boarding pass</div><div class="btn g" style="flex:1">Enter flight</div></div>
+<div class="box"><div class="m">Boarding</div><div class="t2">14:35 · from 6E 2134</div><div class="m">Read on your phone. Image not kept.</div></div>
+<div class="box"><div class="row sp"><span class="m">Back at my gate by</span><b>14:20</b></div><div style="height:6px;border-radius:4px;background:#eef1f5;margin:8px 0"><div style="width:62%;height:100%;border-radius:4px;background:#2f5bff"></div></div><div class="m">Others see "free for about 1 hour", not your times.</div></div>
+<div style="flex:1"></div><div class="btn">See who's here</div><div style="height:8px"></div></div>`,
+here:`${sb()}<div class="bd" style="gap:7px"><div class="row sp"><div class="t1">Here now</div><span class="chip v">✓ 9 nearby</span></div>
+<div class="seg"><span>♥ Dating</span><span class="on">◆ Networking</span><span>☕ Coffee</span></div>
+<div class="ph-img c" style="height:200px"><div class="ov"><div class="row"><b style="font-size:16px">Ananya, 31</b><span class="chip v">✓</span></div><div style="font-size:12px">Product lead, fintech · Bengaluru</div></div></div>
+<div class="row" style="flex-wrap:wrap"><span class="chip">⏱ ~1 h free</span><span class="chip">Zone B · after security</span><span class="chip n">Looking for: founders</span></div>
+<div class="box" style="padding:8px"><div class="m">I can help with</div><b style="font-size:12.5px">Payments in India, hiring a first PM</b></div>
+<div class="row"><div class="btn o" style="flex:1">Pass</div><div class="btn" style="flex:2">Say hi</div></div></div>${trip}${tabs("Here")}`,
+like:`${sb()}<div class="bd"><div class="ph-img b" style="height:170px"><div class="ov"><b style="font-size:16px">Rohan, 29</b> <span class="chip v">✓</span><div style="font-size:12px">⏱ ~45 min free · Zone B</div></div></div>
+<div class="box"><div class="m">A perfect airport hour is</div><b>Bad coffee, good people-watching, zero emails</b></div>
+<div class="dim"></div><div class="sheet"><div class="m">Liking his prompt</div><b>Bad coffee, good people-watching, zero emails</b>
+<div class="box" style="color:#14171c">Same, but I know where the good coffee is in this terminal ☕</div><div class="m" style="text-align:right">58 / 140 · only Rohan sees this</div>
+<div class="btn" style="background:#ff4f7b">Send like</div></div></div>`,
+empty:`${sb()}<div class="bd"><div class="seg"><span class="on">♥ Dating</span><span>◆ Networking</span><span>☕ Coffee</span></div><div style="height:16px"></div>
+<div style="width:86px;height:86px;border-radius:50%;background:#e8eeff;align-self:center;display:grid;place-items:center;color:#2f5bff;font:800 28px 'Inter Tight'">0</div>
+<div class="t1" style="text-align:center">You've seen everyone in Zone B</div><div class="m" style="text-align:center">You're still visible. 14 more travellers check in here in the next 2 hours.</div>
+<div class="box row sp"><span>Notify me when someone fits</span><span class="chip v">On</span></div>
+<div class="box row sp"><span>Include all of Terminal 3</span><span class="chip">Off</span></div>
+<div class="box row sp"><span>Try Coffee mode · 6 here</span><span class="chip c">Open</span></div></div>${trip}${tabs("Here")}`,
+chat:`${sb()}<div class="row" style="padding:6px 14px"><span>‹</span><div class="av"></div><div style="flex:1"><b>Rohan</b> <span class="chip d">♥ Dating</span><div class="m">⏱ boards in about 45 min</div></div><span title="Safety" class="chip w">⚑</span></div>
+<div class="bd" style="gap:6px;border-top:1px solid #eef1f5"><div class="m" style="text-align:center">You matched over "good coffee". Messages stay after the trip.</div>
+<div class="bub r">Same, but I know where the good coffee is in this terminal ☕</div><div class="bub l">Prove it 😄 I'm near gate 44</div>
+<div class="box" style="border-color:#2f5bff;background:#f4f7ff"><div class="row sp"><b>Runway Café · Zone B</b><span class="chip v">4 min walk</span></div><div class="m">14:00–14:25 · fits both your times</div><div class="row" style="margin-top:6px"><div class="btn" style="flex:1;padding:8px">Accept</div><div class="btn g" style="flex:1;padding:8px">Other time</div></div></div>
+<div style="flex:1"></div><div class="row"><div class="box" style="flex:1;padding:8px" ><span class="m">Message</span></div><div class="btn" style="padding:8px 12px">↑</div></div></div>`,
+meet:`${sb()}<div class="bd"><div class="m" style="text-align:center">Meetup confirmed</div><div class="t1" style="text-align:center">Coffee with Rohan at 14:00</div>
+<div class="ph-img" style="height:120px;background:linear-gradient(160deg,#ffe7b8,#f0b44a 60%,#c9831a)"><div class="ov"><b>Runway Café</b><div style="font-size:12px">Zone B, opposite gate 46 · public seating</div></div></div>
+<div class="timer"><span>Starts in</span><b>18:42</b></div>
+<div class="box row sp"><span>Share my meetup with a friend</span><span class="chip v">Share</span></div>
+<div class="box row sp"><span>Check on me at 14:20</span><span class="chip">Off</span></div>
+<div class="row"><div class="btn g" style="flex:1">Running late</div><div class="btn o" style="flex:1">Cancel</div></div>
+<div class="m" style="text-align:center">Meet only in public areas. Safety tips</div></div>`,
+safety:`${sb()}<div class="row" style="padding:6px 14px"><span>‹</span><div class="av"></div><b style="flex:1">Rohan</b></div><div class="bd"><div class="bub l">…</div></div>
+<div class="dim"></div><div class="sheet"><div class="t2">Safety</div>
+<div class="box row sp"><span>Share my meetup</span><span class="m">›</span></div>
+<div class="box row sp"><span>Unmatch</span><span class="m">›</span></div>
+<div class="box row sp" style="color:#c0322a"><b>Block</b><span class="m">Stops all contact</span></div>
+<div class="box row sp" style="color:#c0322a"><b>Report</b><span class="m">Private, reviewed by people</span></div>
+<div class="box row sp"><span>Hide me from discovery now</span><span class="chip">Off</span></div>
+<div class="m">In danger? Call 112. Airport security: tell the nearest staff.</div></div>`,
+after:`${sb()}<div class="bd"><div class="t1">Chats</div><div class="m">Active now</div>
+<div class="box row"><div class="av n"></div><div style="flex:1"><b>Ananya</b> <span class="chip n">◆</span><div class="m">See you at the lounge?</div></div><span class="chip w">12 min</span></div>
+<div class="m" style="margin-top:6px">From past trips</div>
+<div class="box row"><div class="av"></div><div style="flex:1"><b>Rohan</b> <span class="chip d">♥</span><div class="m">Landed! That coffee was good</div></div><span class="m">BOM</span></div>
+<div class="box row"><div class="av n"></div><div style="flex:1"><b>Karan</b> <span class="chip n">◆</span><div class="m">Sending the deck tonight</div></div><span class="m">BLR</span></div>
+<div class="box" style="background:#f4f7ff;border-color:#c9d6ff"><b>Trip ended at Delhi T3</b><div class="m">You're no longer visible. Your chats are saved.</div></div></div>${tabs("Chats")}`
+};
+const list=[["intent","1 · Choose intent","Three clear modes, each with its own colour and name. Only the chosen mode's questions are asked."],["checkin","2 · Check in","Presence verified once, zone confirmed by the user. Clear about what is and isn't stored."],["window","3 · Set your window","Boarding pass or flight entry, then a personal back-at-gate time. Others see only a range."],["here","4 · Who's here","One card at a time with time-overlap chips and Networking's \"can help with\". Buttons, not just swipes."],["like","5 · Like with a note","Like a specific prompt or photo, Hinge-style, with a private note capped at 140 characters."],["empty","6 · Honest empty state","No fake profiles. Shows who's arriving soon and gives three useful next moves."],["chat","7 · Chat with a plan","Countdown and mode in the header, safety one tap away, a café suggestion that fits both times."],["meet","8 · Meetup confirmed","Public venue, countdown, Share my meetup and an optional check-in."],["safety","9 · Safety sheet","Block and report in plain language, plus \"Hide me now\" and the local emergency number."],["after","10 · After the trip","Discovery ends but chats stay, grouped by trip, with the mode on each."]];
+const phone=(k,t,c)=>`<figure><div class="ph"><div class="sc">${S[k]}</div></div><figcaption><b>${t}</b>${c}</figcaption></figure>`;
+$("allPhones").innerHTML=list.map(l=>phone(...l)).join("");
+$("heroPhones").innerHTML=[list[3],list[6],list[7]].map(l=>phone(...l)).join("");
+const slide=(el,d)=>el.scrollBy({left:d*282,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+$("hp").onclick=()=>slide($("heroPhones"),-1);$("hn").onclick=()=>slide($("heroPhones"),1);
+$("wp").onclick=()=>slide($("allPhones"),-1);$("wn").onclick=()=>slide($("allPhones"),1);
+for(const el of [$("heroPhones"),$("allPhones")]){el.tabIndex=0;el.addEventListener("keydown",e=>{if(e.key=="ArrowRight")slide(el,1);if(e.key=="ArrowLeft")slide(el,-1)})}
+}
+</script>
+</body>
+</html>

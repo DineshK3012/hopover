@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=390,user-scalable=no">
+<title>Photo crop</title>
+<script src="../../store.js"></script><script src="../../app.js"></script><script src="../../rt.js"></script>
+<link rel="stylesheet" href="../../css/dark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#000}
+.pc-rng{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:transparent;cursor:pointer;margin:0}
+.pc-rng::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,#fff 0 42%,rgba(255,255,255,.16) 42%)}
+.pc-rng::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.12),0 0 18px rgba(255,255,255,.45);transition:transform var(--t-fast) var(--ease-spring)}
+.pc-rng:hover::-webkit-slider-thumb{transform:scale(1.12)}
+.pc-rng:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
+.pc-grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.3% - .5px),rgba(255,255,255,.4) calc(33.3% - .5px) calc(33.3% + .5px),transparent 0,transparent calc(66.6% - .5px),rgba(255,255,255,.4) calc(66.6% - .5px) calc(66.6% + .5px),transparent 0),linear-gradient(180deg,transparent calc(33.3% - .5px),rgba(255,255,255,.4) calc(33.3% - .5px) calc(33.3% + .5px),transparent 0,transparent calc(66.6% - .5px),rgba(255,255,255,.4) calc(66.6% - .5px) calc(66.6% + .5px),transparent 0)}
+.pc-c{position:absolute;width:22px;height:22px;border:3px solid #fff;pointer-events:none}
+.pc-ph::after{display:none}
+.switch:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+<style data-photos>html .pt-1,html .pt-4{background-image:url(../../img/p1.jpg)}html .pt-2{background-image:url(../../img/p2.jpg)}html .pt-3{background-image:url(../../img/p3.jpg)}html .pt-5{background-image:url(../../img/p5.jpg)}html .pt-6{background-image:url(../../img/p6.jpg)}html .pt-7{background-image:url(../../img/p7.jpg)}html .pt-8{background-image:url(../../img/p8.jpg)}html .pt-9{background-image:url(../../img/p9.jpg)}html .pt-10{background-image:url(../../img/p10.jpg)}html .pt-11{background-image:url(../../img/p11.jpg)}html .pt-12{background-image:url(../../img/p12.jpg)}html .pt-13{background-image:url(../../img/p13.jpg)}html .pt-14{background-image:url(../../img/p14.jpg)}html .pt-15{background-image:url(../../img/p15.jpg)}html .lf-1{background-image:url(../../img/l1.jpg)}html .lf-2{background-image:url(../../img/l2.jpg)}html .lf-3{background-image:url(../../img/l3.jpg)}html .lf-4{background-image:url(../../img/l4.jpg)}html .lf-5{background-image:url(../../img/l5.jpg)}html .lf-6{background-image:url(../../img/l6.jpg)}</style>
+<link rel="stylesheet" href="../../proto.css"></helmet>
+<div class="lo scene" style="width:390px;height:844px;overflow:hidden;padding:54px 20px 34px;display:flex;flex-direction:column">
+
+<header style="display:flex;align-items:center;justify-content:space-between;gap:12px;height:44px;flex:none">
+<a class="icon-btn" href="Photos.html" aria-label="Back"><svg class="ico i-chev-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" pathLength="1"></path></svg></a>
+<span class="t-h3">Edit photo</span>
+<button type="button" class="btn btn-ghost btn-sm" style="min-height:44px;margin-right:-10px">Reset</button>
+</header>
+
+<div class="in-up" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:24px 0 20px">
+<div style="position:relative;height:100%;max-height:440px;aspect-ratio:3/4">
+<div aria-hidden="true" style="position:absolute;inset:-14%;border-radius:40px;background:radial-gradient(closest-side,rgba(255,255,255,.08),transparent 72%)"></div>
+<div class="photo pt-1 pc-ph" role="img" aria-label="Anastasia, crop preview" style="position:absolute;inset:0;border-radius:6px;background-size:150%;background-position:52% 28%;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 30px 70px rgba(0,0,0,.7)">
+<span class="pc-grid" style="z-index:2"></span>
+</div>
+<span class="pc-c" style="left:-3px;top:-3px;border-width:3px 0 0 3px;border-radius:6px 0 0 0"></span>
+<span class="pc-c" style="right:-3px;top:-3px;border-width:3px 3px 0 0;border-radius:0 6px 0 0"></span>
+<span class="pc-c" style="left:-3px;bottom:-3px;border-width:0 0 3px 3px;border-radius:0 0 0 6px"></span>
+<span class="pc-c" style="right:-3px;bottom:-3px;border-width:0 3px 3px 0;border-radius:0 0 6px 0"></span>
+<span class="chip glass-strong" style="position:absolute;left:50%;bottom:12px;translate:-50% 0;z-index:3;font-size:12px">Drag to reposition</span>
+</div>
+</div>
+
+<div class="in-up d2" style="display:flex;align-items:center;gap:12px;flex:none">
+<label for="pc-zoom" class="t-label" style="width:44px">Zoom</label>
+<input id="pc-zoom" class="pc-rng" type="range" min="100" max="300" value="150">
+<span class="t-mono t-label" style="width:44px;text-align:right;color:#fff">1.5×</span>
+</div>
+
+<div class="in-up d3" style="display:flex;align-items:center;gap:10px;margin-top:12px;flex:none">
+<button type="button" class="icon-btn" aria-label="Rotate left"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h5"></path><path d="M4.5 9A8 8 0 1 1 6 17.5"></path></svg></button>
+<button type="button" class="icon-btn" aria-label="Straighten"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"></path></svg></button>
+<div class="glass" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 16px;border-radius:var(--r-pill)">
+<span id="pc-main" style="flex:1;font:500 15px/1 var(--font)">Set as main</span>
+<button type="button" class="switch on" role="switch" aria-checked="true" aria-labelledby="pc-main"></button>
+</div>
+</div>
+
+<a class="btn btn-primary btn-block in-up d4" href="Photos.html" style="margin-top:20px;flex:none">Done</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

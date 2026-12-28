@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hopover prototype</title>
+<meta name="claude:search" content="A clickable phone prototype of Hopover, an app for meeting people at the airport for dating or networking while you wait for a flight. Tap through sign-up, check-in, people nearby, likes, chats, meetups, trip pass, settings and safety screens. Monochrome glass look with a light and dark theme switch and a screen list. Also called an app mock-up or interactive demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050506;--ink:#fff;--ink2:#a7abb3;--line:rgba(255,255,255,.12);--glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.12);--on:#fff;--onink:#0b0c0e;--bez:#16171a}
+:root[data-ui=light]{color-scheme:light;--bg:#e9e9e6;--ink:#0b0c0e;--ink2:#555a62;--line:rgba(11,12,14,.12);--glass:rgba(11,12,14,.05);--glass2:rgba(11,12,14,.1);--on:#0b0c0e;--onink:#fff;--bez:#fdfdfc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;transition:background .3s}
+button{font:inherit;color:inherit}
+.stage{height:100%;display:grid;grid-template-columns:auto minmax(0,380px);gap:56px;justify-content:center;align-items:center;padding:24px}
+.dev{position:relative;border-radius:56px;padding:11px;background:var(--bez);box-shadow:0 0 0 1px var(--line),0 40px 90px rgba(0,0,0,.35)}
+.scr{position:relative;overflow:hidden;border-radius:46px;background:#000}
+:root[data-ui=light] .scr{background:#f4f4f2}
+iframe{display:block;border:0;width:390px;height:844px;transform-origin:0 0;transition:opacity .22s}
+iframe.fade{opacity:0}
+.panel{max-height:calc(100vh - 48px);overflow:auto;scrollbar-width:none;padding:4px 2px}
+.brand{display:flex;align-items:flex-end;gap:12px;margin-bottom:6px}
+.tag{font:500 12px/1 "Geist Mono",monospace;color:var(--ink2);border:1px solid var(--line);border-radius:99px;padding:6px 9px;margin-bottom:4px}
+.lede{color:var(--ink2);margin:10px 0 22px;max-width:36em}
+h2{font:600 13px/1.3 Geist,sans-serif;color:var(--ink2);margin:22px 0 8px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:99px;background:var(--glass);border:1px solid var(--line)}
+.seg button{min-height:40px;border:0;border-radius:99px;background:transparent;cursor:pointer;font-weight:500;transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+.note{font-size:13px;color:var(--ink2);margin:8px 2px 0}
+.grp{display:flex;flex-wrap:wrap;gap:6px}
+.grp button{min-height:34px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13.5px;transition:background .2s}
+.grp button:hover{background:var(--glass2)}
+.grp button[aria-current=true]{background:var(--on);color:var(--onink);border-color:transparent}
+.row{display:flex;gap:8px;margin-top:22px}
+.btn{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--glass);cursor:pointer;font-weight:500}
+.btn.pri{background:var(--on);color:var(--onink);border-color:transparent}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fab,.scrim,.x{display:none}
+.small{font-size:12.5px;color:var(--ink2);margin-top:18px}
+/* phone: the app fills the screen, the controls live in a sheet */
+@media (max-width:860px){
+  body{background:#000}
+  :root[data-ui=light] body{background:#f4f4f2}
+  .stage{display:block;padding:0}
+  .dev{position:fixed;inset:0;border-radius:0;padding:0;background:none;box-shadow:none}
+  .scr{border-radius:0;width:100%;height:100%}
+  .fab{display:grid;place-items:center;position:fixed;z-index:5;top:calc(env(safe-area-inset-top) + 8px);right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);cursor:pointer}
+  .scrim{display:block;position:fixed;inset:0;z-index:6;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s}
+  .panel{position:fixed;z-index:7;left:0;right:0;bottom:0;max-height:82vh;background:var(--bg);border-radius:26px 26px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .35s cubic-bezier(.16,1,.3,1);box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+  body.open .panel{transform:none}
+  body.open .scrim{opacity:1;pointer-events:auto}
+  .x{display:grid;place-items:center;position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass);cursor:pointer}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.hh,.hw{--d:4.8s}
+.hh-stem,.hh-sh{stroke-dasharray:1;stroke-dashoffset:0}
+.hh-stem{animation:hStem var(--d) cubic-bezier(.16,1,.3,1) infinite}
+.hh-sh{animation:hSh var(--d) cubic-bezier(.16,1,.3,1) infinite}
+.hh-trail,.hh-land,.hh-rip,.hw-dot,.hw-land{transform-box:fill-box;transform-origin:center}
+.hh-land,.hw-land{transform-origin:50% 100%}
+.hh-trail{animation:hTrail var(--d) cubic-bezier(.34,1.56,.64,1) infinite}
+.hh-land{animation:hLand var(--d) linear infinite}
+.hh-rip{animation:hRip var(--d) ease-out infinite}
+.hh{animation:hFade var(--d) ease infinite}
+.hw-dot{animation:wDot var(--d) ease-out infinite}
+.hw-land{animation:hLand var(--d) .62s linear infinite}
+.hw-o1{transform-origin:50% 100%;animation:oLaunch var(--d) ease-out infinite}
+.hw-o2{transform-origin:50% 100%;animation:oDip var(--d) ease-out infinite}
+@keyframes hStem{0%{stroke-dashoffset:1}10%,100%{stroke-dashoffset:0}}
+@keyframes hSh{0%,9%{stroke-dashoffset:1}23%,100%{stroke-dashoffset:0}}
+@keyframes hTrail{0%,21%{transform:scale(0)}26%{transform:scale(1.5)}30%,100%{transform:scale(1)}}
+@keyframes hLand{0%,23%{transform:translateY(-34px);opacity:0;animation-timing-function:cubic-bezier(.5,0,1,.6)}24%{opacity:1}30%{transform:translateY(0) scale(1.32,.7);animation-timing-function:cubic-bezier(.2,.8,.4,1)}35%{transform:translateY(-7px) scale(.9,1.1)}40%{transform:translateY(0) scale(1.06,.95)}44%,100%{transform:none;opacity:1}}
+@keyframes hRip{0%,29%{transform:scale(1);opacity:0}31%{opacity:.7}52%,100%{transform:scale(2.8);opacity:0}}
+@keyframes hFade{0%,88%{opacity:1}97%,100%{opacity:0}}
+@keyframes wDot{0%{transform:scale(0);opacity:0}4%{transform:scale(1.5);opacity:1}8%{transform:scale(1)}74%{opacity:1;transform:scale(1)}84%,100%{opacity:0;transform:scale(.4)}}
+@keyframes oLaunch{0%{transform:none}2%{transform:translateY(.03em) scale(1.06,.92)}7%,100%{transform:none}}
+@keyframes oDip{0%,42%{transform:none}44%{transform:translateY(.05em) scale(1.05,.9)}50%{transform:translateY(-.015em) scale(.98,1.03)}55%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.hh,.hh *,.hw,.hw *{animation:none!important}}
+
+.hw-land{animation:wLand var(--d) linear infinite}
+.hw-o2{animation:oDip2 var(--d) ease-out infinite}
+@keyframes wLand{0%,18%{transform:translateY(-16px) scale(.4);opacity:0;animation-timing-function:cubic-bezier(.5,0,1,.6)}19%{opacity:1}23%{transform:translateY(0) scale(1.35,.7);animation-timing-function:cubic-bezier(.2,.8,.4,1)}27%{transform:translateY(-4px) scale(.92,1.08)}31%{transform:translateY(0) scale(1.05,.96)}35%,84%{transform:none;opacity:1}92%,100%{opacity:0}}
+@keyframes oDip2{0%,22%{transform:none}24%{transform:translateY(.05em) scale(1.05,.9)}29%{transform:translateY(-.015em) scale(.98,1.03)}34%,100%{transform:none}}
+.hw-dot,.hw-land,.hh-trail,.hh-land,.hh-rip{animation-fill-mode:both}
+
+.hw{--d:5.6s}
+.hw .hw-dot{animation:wDot2 var(--d) ease-out infinite both}
+.hw .pin{transform-box:fill-box;transform-origin:50% 100%}
+.hw .pin-a{animation:pinA var(--d) cubic-bezier(.34,1.56,.64,1) infinite both}
+.hw .pin-b{animation:pinB var(--d) linear infinite both}
+.hw .land-dot{transform-box:fill-box;transform-origin:center;animation:landDot var(--d) cubic-bezier(.34,1.56,.64,1) infinite both}
+.hw-o1,.hw-o2{animation:none}
+@keyframes wDot2{0%{transform:scale(0);opacity:0}3%{transform:scale(1.6);opacity:1}6%{transform:scale(1)}66%{opacity:1;transform:scale(1)}76%,100%{opacity:0;transform:scale(.3)}}
+@keyframes pinA{0%{transform:scale(1)}3%{transform:translateY(.03em) scale(1.06,.92)}7%{transform:translateY(-.02em) scale(.97,1.04)}11%,100%{transform:none}}
+@keyframes pinB{0%,36%{transform:none}38.5%{transform:translateY(.05em) scale(1.08,.88);animation-timing-function:cubic-bezier(.2,.8,.4,1)}43%{transform:translateY(-.06em) scale(.96,1.05)}48%{transform:translateY(0) scale(1.02,.98)}52%,100%{transform:none}}
+@keyframes landDot{0%,37%{transform:scale(0);opacity:0}41%{transform:scale(1.7);opacity:1}47%,82%{transform:scale(1);opacity:1}92%,100%{transform:scale(0);opacity:0}}
+.hh .hh-trail2{animation-name:hTrail2}
+@keyframes hTrail2{0%,23.5%{transform:scale(0)}28.5%{transform:scale(1.5)}32.5%,100%{transform:scale(1)}}
+
+.hw4 .hw-heart{transform-box:fill-box;transform-origin:center;animation:heartPop 6.4s cubic-bezier(.34,1.56,.64,1) infinite both}
+.hw4 .o-dot{transform-box:fill-box;transform-origin:center;animation:originPulse 6.4s ease-out infinite both}
+@keyframes heartPop{0%,52%{transform:scale(0)}56.5%{transform:scale(1.45)}61%,84%{transform:scale(1)}93%,100%{transform:scale(0)}}
+@keyframes originPulse{0%{transform:scale(1)}3%{transform:scale(1.45)}8%,100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hw4 *{animation:none!important}}
+
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="dev" id="dev"><div class="scr" id="scr"><iframe id="app" title="Hopover app" src="about:blank"></iframe></div></div>
+  <aside class="panel" id="panel" aria-label="Prototype controls">
+    <button class="x" id="close" type="button" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="brand"><span class="hw4" style="position:relative;display:inline-flex;align-items:baseline;font:600 34px/1 Geist,system-ui,sans-serif;letter-spacing:-.05em;padding-top:16px">h<span style="position:relative;display:inline-flex;align-items:baseline"><span style="position:relative;display:inline-block">o<svg viewBox="0 0 10 10" aria-hidden="true" style="position:absolute;left:calc(50% + .022em);top:var(--oc,.56em);width:.105em;height:.105em;margin:-.0525em 0 0 -.0525em;overflow:visible"><circle class="o-dot" cx="5" cy="5" r="5" fill="currentColor"></circle></svg></span>p<span style="position:relative;display:inline-block">o<svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;left:calc(50% + .022em);top:var(--oc,.565em);width:.17em;height:.17em;margin:-.085em 0 0 -.085em;overflow:visible"><path class="hw-heart" d="M50 86 C 50 86, 12 62, 12 37 C 12 22, 23 13, 35 13 C 42.5 13, 47.5 17.5, 50 24 C 52.5 17.5, 57.5 13, 65 13 C 77 13, 88 22, 88 37 C 88 62, 50 86, 50 86 Z" fill="currentColor"></path></svg></span><svg viewBox="0 0 100 40" aria-hidden="true" style="position:absolute;left:var(--ax,.28em);top:-.42em;width:var(--aw,1.15em);height:calc(var(--aw,1.15em) * .4);overflow:visible"><defs><mask id="hwm1" maskUnits="userSpaceOnUse" x="-10" y="-20" width="120" height="70"><path d="M0 40 C 20 8, 80 8, 100 40" fill="none" stroke="#fff" stroke-width="9" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" dur="6.4s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.055;0.523;1"></animate></path></mask></defs><g mask="url(#hwm1)"><path d="M0 40 C 20 8, 80 8, 100 40" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="5 5.6"></path><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.84;.93;1"></animate></g><g><path d="M9.4 0C9.4-.95 8.5-1.25 7.4-1.25H2.4L-3.4-8.2H-5.3L-2.4-1.25H-6.6L-8.5-3.6H-9.7L-8.7 0-9.7 3.6H-8.5L-6.6 1.25H-2.4L-5.3 8.2H-3.4L2.4 1.25H7.4C8.5 1.25 9.4.95 9.4 0Z" fill="currentColor" transform="scale(.8)"></path><animateMotion dur="6.4s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyTimes="0;0.055;0.523;1" keyPoints="0;0;1;1" path="M0 40 C 20 8, 80 8, 100 40"></animateMotion><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.84;.93;1"></animate></g></svg></span>ver</span><span class="tag">prototype</span></div>
+    <p class="lede">Tap through Hopover as it will work at the airport: sign up, check in, see who's here, match, chat and meet before boarding. Sample people and data.</p>
+    <h2 id="thl">Theme</h2>
+    <div class="seg" role="group" aria-labelledby="thl" id="theme">
+      <button type="button" data-p="system">System</button><button type="button" data-p="light">Light</button><button type="button" data-p="dark">Dark</button>
+    </div>
+    <p class="note" id="tnote"></p>
+    <h2>Start</h2><div class="grp"><button type="button" data-s="Splash">Splash</button><button type="button" data-s="Welcome">Welcome</button><button type="button" data-s="Welcome-back">Welcome back</button><button type="button" data-s="Sign-in">Sign in</button><button type="button" data-s="Verify-code">Verify code</button><button type="button" data-s="Account-recovery">Account recovery</button><button type="button" data-s="Age-blocked">Age blocked</button></div><h2>Profile set-up</h2><div class="grp"><button type="button" data-s="Name">Name</button><button type="button" data-s="Birthday">Birthday</button><button type="button" data-s="Intent">Intent</button><button type="button" data-s="Networking-details">Networking details</button><button type="button" data-s="Photos">Photos</button><button type="button" data-s="Photo-crop">Photo crop</button><button type="button" data-s="Photo-uploading">Photo uploading</button><button type="button" data-s="Prompts">Prompts</button><button type="button" data-s="Prompt-picker">Prompt picker</button><button type="button" data-s="Selfie-verify">Selfie verify</button><button type="button" data-s="Selfie-verified">Selfie verified</button><button type="button" data-s="House-rules">House rules</button><button type="button" data-s="Profile-ready">Profile ready</button></div><h2>Check in at the airport</h2><div class="grp"><button type="button" data-s="Location-permission">Location permission</button><button type="button" data-s="Location-denied">Location denied</button><button type="button" data-s="Notifications-permission">Notifications permission</button><button type="button" data-s="Boarding-pass-scan">Boarding pass scan</button><button type="button" data-s="Flight-manual">Flight manual</button><button type="button" data-s="Checkin-scan">Check-in scan</button><button type="button" data-s="Checkin-zone">Check-in zone</button><button type="button" data-s="Time-window">Time window</button><button type="button" data-s="Loading">Loading</button></div><h2>Here now</h2><div class="grp"><button type="button" data-s="Here">Here now</button><button type="button" data-s="Here-networking">Here networking</button><button type="button" data-s="Mode-switch">Mode switch</button><button type="button" data-s="Filters-sheet">Filters sheet</button><button type="button" data-s="Empty-here">Empty here</button><button type="button" data-s="Hide-me-active">Hide me active</button><button type="button" data-s="Profile-detail">Profile detail</button><button type="button" data-s="Profile-detail-networking">Profile detail networking</button><button type="button" data-s="Photo-viewer">Photo viewer</button><button type="button" data-s="Like-sheet">Like sheet</button><button type="button" data-s="Connect-sheet">Connect sheet</button><button type="button" data-s="Zone-change">Zone change</button><button type="button" data-s="Leaving-soon">Leaving soon</button></div><h2>Likes and matches</h2><div class="grp"><button type="button" data-s="Likes">Likes</button><button type="button" data-s="Likes-empty">Likes empty</button><button type="button" data-s="Match">Match</button><button type="button" data-s="Networking-match">Networking match</button></div><h2>Chats and meetups</h2><div class="grp"><button type="button" data-s="Chats">Chats</button><button type="button" data-s="Chats-empty">Chats empty</button><button type="button" data-s="Chat-new-match">Chat new match</button><button type="button" data-s="Chat-thread">Chat thread</button><button type="button" data-s="Meetup-propose">Meetup propose</button><button type="button" data-s="Meetup-confirmed">Meetup confirmed</button><button type="button" data-s="Meetup-checkin">Meetup check-in</button><button type="button" data-s="Share-meetup">Share meetup</button></div><h2>Trip</h2><div class="grp"><button type="button" data-s="Trip-pass">Trip pass</button><button type="button" data-s="Time-up">Time up</button><button type="button" data-s="Trip-ended">Trip ended</button></div><h2>You and settings</h2><div class="grp"><button type="button" data-s="You">You</button><button type="button" data-s="Edit-profile">Edit profile</button><button type="button" data-s="Profile-preview">Profile preview</button><button type="button" data-s="Settings">Settings</button><button type="button" data-s="Notifications">Notifications</button><button type="button" data-s="Language-region">Language and region</button><button type="button" data-s="Verification-status">Verification status</button><button type="button" data-s="Privacy-centre">Privacy centre</button><button type="button" data-s="Download-data">Download data</button><button type="button" data-s="Blocked-people">Blocked people</button><button type="button" data-s="Delete-account">Delete account</button><button type="button" data-s="Delete-confirm">Delete confirm</button><button type="button" data-s="Account-deleted">Account deleted</button><button type="button" data-s="Help-centre">Help centre</button></div><h2>Safety</h2><div class="grp"><button type="button" data-s="Safety-centre">Safety centre</button><button type="button" data-s="Safety-sheet">Safety sheet</button><button type="button" data-s="Emergency">Emergency</button><button type="button" data-s="Report">Report</button><button type="button" data-s="Report-sent">Report sent</button><button type="button" data-s="Block-confirm">Block confirm</button></div><h2>System states</h2><div class="grp"><button type="button" data-s="Offline-error">Offline error</button><button type="button" data-s="Toasts-dialogs">Toasts and dialogs</button></div>
+    <div class="row"><button class="btn pri" type="button" id="restart">Restart from splash</button><button class="btn" type="button" id="back">Back</button></div>
+    <p class="small">Theme also lives in the app: You → Settings → Appearance.</p>
+  </aside>
+</div>
+<button class="fab" id="fab" type="button" aria-label="Prototype menu">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h16"/><circle cx="18" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+</button>
+<div class="scrim" id="scrim"></div>
+<script>
+{
+  const app = document.getElementById('app'), scr = document.getElementById('scr'), root = document.documentElement;
+  const SCREENS = ["Splash", "Welcome", "Welcome-back", "Sign-in", "Verify-code", "Account-recovery", "Age-blocked", "Name", "Birthday", "Intent", "Networking-details", "Photos", "Photo-crop", "Photo-uploading", "Prompts", "Prompt-picker", "Selfie-verify", "Selfie-verified", "House-rules", "Profile-ready", "Location-permission", "Location-denied", "Notifications-permission", "Boarding-pass-scan", "Flight-manual", "Checkin-scan", "Checkin-zone", "Time-window", "Loading", "Here", "Here-networking", "Mode-switch", "Filters-sheet", "Empty-here", "Hide-me-active", "Profile-detail", "Profile-detail-networking", "Photo-viewer", "Like-sheet", "Connect-sheet", "Zone-change", "Leaving-soon", "Likes", "Likes-empty", "Match", "Networking-match", "Chats", "Chats-empty", "Chat-new-match", "Chat-thread", "Meetup-propose", "Meetup-confirmed", "Meetup-checkin", "Share-meetup", "Trip-pass", "Time-up", "Trip-ended", "You", "Edit-profile", "Profile-preview", "Settings", "Notifications", "Language-region", "Verification-status", "Privacy-centre", "Download-data", "Blocked-people", "Delete-account", "Delete-confirm", "Account-deleted", "Help-centre", "Safety-centre", "Safety-sheet", "Emergency", "Report", "Report-sent", "Block-confirm", "Offline-error", "Toasts-dialogs"];
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  let pref = 'system', cur = 'Splash', shown = '';
+  try { pref = localStorage.getItem('hop-theme') || 'system'; } catch (e) {}
+  const eff = () => pref === 'system' ? (mq.matches ? 'dark' : 'light') : pref;
+  const toHash = n => n === 'Settings' ? 'app-settings' : n;
+  const fromHash = h => h === 'app-settings' ? 'Settings' : h;
+  const NOTE = { system: 'Default. Follows this device, so it switches with your phone.', light: 'Always light.', dark: 'Always dark.' };
+
+  function paint() {
+    root.dataset.ui = eff();
+    document.querySelectorAll('#theme button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === pref));
+    document.getElementById('tnote').textContent = NOTE[pref];
+    document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-current', b.dataset.s === cur));
+  }
+  function go(name, fade) {
+    if (!SCREENS.includes(name)) name = 'Splash';
+    cur = name; shown = eff();
+    const url = 's/' + shown + '/' + name + '.html#' + pref;
+    if (fade) { app.classList.add('fade'); setTimeout(() => { app.src = url; }, 180); } else app.src = url;
+    paint();
+  }
+  function setPref(p) {
+    pref = p;
+    try { localStorage.setItem('hop-theme', p); } catch (e) {}
+    if (eff() !== shown) go(cur, true);
+    else { try { app.contentWindow.postMessage({ hop: 'pref', pref }, '*'); } catch (e) {} }
+    paint();
+  }
+  addEventListener('message', e => {
+    if (e.source !== app.contentWindow) return;
+    const d = e.data || {};
+    if (d.hop === 'at' && SCREENS.includes(d.screen)) {
+      cur = d.screen; shown = d.theme;
+      app.classList.remove('fade');
+      if (location.hash.slice(1) !== toHash(cur)) history.replaceState(null, '', '#' + toHash(cur));
+      if (shown !== eff()) go(cur, true);
+      paint();
+    }
+    if (d.hop === 'pref') setPref(d.pref);
+  });
+  mq.addEventListener('change', () => { if (pref === 'system') go(cur, true); });
+  addEventListener('hashchange', () => { const n = fromHash(location.hash.slice(1)); if (n && n !== cur && SCREENS.includes(n)) go(n, true); });
+
+  function fit() {
+    const phone = innerWidth <= 860;
+    let s, w = 390, h = 844;
+    if (phone) { s = Math.min(innerWidth / 390, 1.15); h = Math.round(innerHeight / s); }
+    else { s = Math.min(1, (innerHeight - 48 - 22) / 844); }
+    app.style.width = w + 'px'; app.style.height = h + 'px'; app.style.transform = 'scale(' + s + ')';
+    if (!phone) { scr.style.width = w * s + 'px'; scr.style.height = h * s + 'px'; }
+    else { scr.style.width = ''; scr.style.height = ''; }
+  }
+  const ro = new ResizeObserver(fit); ro.observe(document.body);
+  addEventListener('resize', fit);
+
+  const open = v => document.body.classList.toggle('open', v);
+  document.getElementById('fab').addEventListener('click', () => open(true));
+  document.getElementById('scrim').addEventListener('click', () => open(false));
+  document.getElementById('close').addEventListener('click', () => open(false));
+  document.getElementById('theme').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPref(b.dataset.p); });
+  document.getElementById('panel').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { go(b.dataset.s, true); open(false); } });
+  document.getElementById('restart').addEventListener('click', () => { go('Splash', true); open(false); });
+  document.getElementById('back').addEventListener('click', () => { try { app.contentWindow.history.back(); } catch (e) { history.back(); } open(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+
+  fit();
+  go(fromHash(location.hash.slice(1)) || 'Splash');
+}
+</script>
+</body>
+</html>
