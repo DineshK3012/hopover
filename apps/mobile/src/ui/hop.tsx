@@ -1,7 +1,7 @@
 // Minimal building blocks in the Hopover kit's look (dark, white primary, glass surfaces).
 // The full design-token package replaces this later (HOP-014).
-import type { ReactNode } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
+import type { ComponentRef, ReactNode, Ref } from 'react';
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export const C = {
@@ -15,12 +15,15 @@ export const C = {
   line3: 'rgba(255,255,255,0.28)',
 };
 
-export function Screen({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
+export function Screen({ children, footer, scroll, top, scrollRef }: { children: ReactNode; footer?: ReactNode; scroll?: boolean; top?: ReactNode; scrollRef?: Ref<ComponentRef<typeof ScrollView>> }) {
   return (
     <SafeAreaView style={s.screen} edges={['top', 'bottom']}>
       {/* Keeps the footer buttons above the keyboard. */}
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <View style={s.body}>{children}</View>
+        {top ? <View style={s.top}>{top}</View> : null}
+        {scroll
+          ? <ScrollView ref={scrollRef} keyboardDismissMode="interactive" automaticallyAdjustKeyboardInsets style={{ flex: 1 }} contentContainerStyle={[s.body, { flexGrow: 1, paddingBottom: 16 }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>{children}</ScrollView>
+          : <View style={s.body}>{children}</View>}
         {footer ? <View style={s.footer}>{footer}</View> : null}
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -51,7 +54,7 @@ export function Chip({ title, on, onPress, sub }: { title: string; on: boolean; 
   );
 }
 
-export function Field(props: TextInputProps & { label: string }) {
+export function Field(props: TextInputProps & { label: string; ref?: Ref<ComponentRef<typeof TextInput>> }) {
   const { label, style, ...rest } = props;
   return (
     <View style={{ gap: 8 }}>
@@ -67,6 +70,7 @@ export const ErrorText = ({ children }: { children: ReactNode }) => <Text access
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.bg },
   body: { flex: 1, paddingHorizontal: 20, paddingTop: 24, gap: 14 },
+  top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingTop: 4, minHeight: 44 },
   footer: { paddingHorizontal: 20, paddingBottom: 12, gap: 8 },
   h1: { color: C.text, fontSize: 32, lineHeight: 35, fontWeight: '600', letterSpacing: -0.9 },
   body2: { color: C.text2, fontSize: 16, lineHeight: 24 },
@@ -86,3 +90,18 @@ const s = StyleSheet.create({
   card: { borderRadius: 22, borderWidth: 1, borderColor: C.line2, backgroundColor: C.glass1, padding: 18, gap: 8 },
   error: { color: C.text, fontSize: 14, lineHeight: 20, borderLeftWidth: 2, borderLeftColor: '#fff', paddingLeft: 10 },
 });
+
+/** Back arrow plus "Step n of m", as on the kit's onboarding boards. */
+export function StepBar({ step, of, onBack }: { step: number; of: number; onBack?: () => void }) {
+  return (
+    <>
+      {onBack ? (
+        <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={onBack} hitSlop={8}
+          style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: C.glass1, borderWidth: 1, borderColor: C.line2 }}>
+          <Text style={{ color: C.text, fontSize: 22, marginTop: -2 }}>‹</Text>
+        </Pressable>
+      ) : <View style={{ width: 44 }} />}
+      <Text accessibilityLabel={`Step ${step} of ${of}`} style={{ color: C.text3, fontSize: 13, fontVariant: ['tabular-nums'], paddingRight: 8 }}>{step}/{of}</Text>
+    </>
+  );
+}
