@@ -1,7 +1,7 @@
 import { Stack } from 'expo-router';
 
-import { C } from '@/ui/hop';
+import { color } from '@hopover/design-tokens';
 
 export default function AuthLayout() {
-  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.bg } }} />;
+  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg } }} />;
 }

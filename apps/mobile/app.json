@@ -50,7 +50,8 @@
           "photosPermission": "Hopover lets you choose profile photos from your library. Only the photos you pick are uploaded.",
           "cameraPermission": false
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true,

@@ -1,20 +1,20 @@
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, View, useWindowDimensions } from 'react-native';
 
 import type { Intent } from '@/lib/api';
 import { myPhotos, removePhoto, uploadPhoto, type MyPhoto } from '@/lib/onboarding';
-import { C, ErrorText } from './hop';
+import { C, Chip, ErrorText, Icon } from './kit';
 
-/** Six photo slots for one profile. Tap an empty slot to add, tap a photo to replace or remove it. */
+/** Kit "Photos" grid: 3 columns, 3:4 tiles, main photo ringed; empty slots dashed with a glass plus. */
 export function PhotoGrid({ intent, slots = 6, onChange }: { intent: Intent; slots?: number; onChange?: (count: number) => void }) {
   const [photos, setPhotos] = useState<MyPhoto[]>([]);
   const [busyAt, setBusyAt] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // Three tiles per row inside the 20 px screen padding, 10 px apart, in the kit's 4:5 portrait shape.
   const { width } = useWindowDimensions();
   const tileW = Math.floor((width - 40 - 20) / 3);
+  const tileH = Math.round((tileW * 4) / 3);
 
   const load = useCallback(async () => {
     try {
@@ -27,7 +27,7 @@ export function PhotoGrid({ intent, slots = 6, onChange }: { intent: Intent; slo
 
   async function pick(position: number) {
     setError(null);
-    const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [4, 5], quality: 1, exif: false });
+    const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [3, 4], quality: 1, exif: false });
     if (res.canceled || !res.assets[0]) return;
     setBusyAt(position);
     try { await uploadPhoto(intent, res.assets[0].uri, position); await load(); } catch (e) { setError((e as Error).message); }
@@ -51,15 +51,25 @@ export function PhotoGrid({ intent, slots = 6, onChange }: { intent: Intent; slo
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
         {[...Array(slots).keys()].map((i) => {
           const photo = photos.find((p) => p.position === i);
+          const main = i === 0 && !!photo;
           const label = photo ? `Photo ${i + 1}${i === 0 ? ', main' : ''}. Tap to replace or remove.` : `Add photo ${i + 1}`;
           return (
             <Pressable key={i} accessibilityRole="button" accessibilityLabel={label} disabled={busyAt !== null || (!photo && i !== firstFree)}
               onPress={() => (photo ? edit(photo) : pick(i))}
-              style={{ width: tileW, height: Math.round(tileW * 1.25), borderRadius: 16, overflow: 'hidden', borderWidth: 1, borderStyle: photo ? 'solid' : 'dashed',
-                       borderColor: i === firstFree && !photo ? C.line3 : C.line2, backgroundColor: C.glass1, alignItems: 'center', justifyContent: 'center' }}>
-              {photo?.url ? <Image source={{ uri: photo.url }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} contentFit="cover" /> : null}
-              {busyAt === i ? <ActivityIndicator color="#fff" /> : !photo ? <Text style={{ color: i === firstFree ? C.text : C.text3, fontSize: 28 }}>+</Text> : null}
-              {i === 0 && photo ? <Text style={{ position: 'absolute', left: 8, bottom: 8, color: '#000', backgroundColor: '#fff', fontSize: 11, fontWeight: '600', paddingHorizontal: 7, paddingVertical: 2, borderRadius: 999, overflow: 'hidden' }}>Main</Text> : null}
+              style={({ pressed }) => [{
+                width: tileW, height: tileH, borderRadius: 18, overflow: 'hidden', alignItems: 'center', justifyContent: 'center',
+                backgroundColor: photo ? C.glass2 : C.glass1,
+                borderWidth: photo ? 1 : 1.5, borderStyle: photo ? 'solid' : 'dashed',
+                borderColor: main ? 'rgba(255,255,255,0.5)' : photo ? C.line2 : 'rgba(255,255,255,0.32)',
+                shadowColor: '#fff', shadowOpacity: main ? 0.14 : 0, shadowRadius: 14, shadowOffset: { width: 0, height: 0 },
+              }, pressed && { transform: [{ scale: 0.96 }] }]}>
+              {photo?.url ? <Image source={{ uri: photo.url }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} contentFit="cover" contentPosition="top" /> : null}
+              {busyAt === i ? <ActivityIndicator color="#fff" /> : !photo ? (
+                <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: C.glass2, borderWidth: 1, borderColor: C.line2, opacity: i === firstFree ? 1 : 0.6 }}>
+                  <Icon name="plus" size={18} />
+                </View>
+              ) : null}
+              {main ? <View style={{ position: 'absolute', left: 8, bottom: 8 }}><Chip title="Main" on h={24} /></View> : null}
             </Pressable>
           );
         })}
