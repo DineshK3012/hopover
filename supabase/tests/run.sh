@@ -8,7 +8,7 @@ docker run -d --rm --name "$NAME" -e POSTGRES_PASSWORD=postgres "$IMAGE" >/dev/n
 trap 'docker rm -f "$NAME" >/dev/null 2>&1 || true' EXIT
 for i in $(seq 1 60); do docker exec "$NAME" pg_isready -U postgres -q && break; sleep 1; done
 sleep 3
-for f in migrations/*.sql tests/scenario.sql; do
+for f in migrations/*.sql tests/*.sql; do
   echo "== $f"
   if ! out=$(docker exec -i "$NAME" psql -q -v ON_ERROR_STOP=1 -U supabase_admin -d postgres < "$f" 2>&1); then
     echo "$out"; echo "FAILED: $f"; exit 1

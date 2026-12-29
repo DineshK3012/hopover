@@ -11,7 +11,9 @@
     "test": "turbo run test",
     "lint": "turbo run lint",
     "check:agent": "turbo run typecheck test --output-logs=errors-only",
-    "db:test": "bash supabase/tests/run.sh"
+    "db:test": "bash supabase/tests/run.sh",
+    "test-airport": "node supabase/scripts/test-airport.mjs",
+    "db:reset": "supabase db reset"
   },
   "devDependencies": {
     "turbo": "^2",

@@ -37,7 +37,21 @@ pnpm db:test
 cd apps/mobile && npx @expo/agent-cli dev --ios
 ```
 
-`check:agent` runs type checks and unit tests in every package. `db:test` builds the schema in Docker and runs the scenario test.
+`check:agent` runs type checks and unit tests in every package. `db:test` builds the schema in a throwaway Docker database and runs every file in `supabase/tests`.
+
+## Try the app without going to an airport
+
+1. Start the local backend (Docker): `supabase start`. It loads the migrations and four test travellers.
+2. Make a test airport around any point. Use a neutral spot, or put your own in a git-ignored `.env.local` as `TEST_AIRPORT_LAT` / `TEST_AIRPORT_LNG`; never commit real coordinates:
+
+```bash
+pnpm test-airport --lat 28.6129 --lng 77.2295
+```
+
+3. Copy `apps/mobile/.env.example` to `apps/mobile/.env.local` and paste the publishable key from `supabase status`.
+4. Run the app on the simulator, set the simulator's location inside the test airport (Features → Location → Custom Location), and sign in with **+91 90000 00001** and code **123456** (also 0002 to 0004).
+
+The test airport is a 500 m square with zones A and B (domestic) and C and D (international), 12 gates and 5 cafés. Remove it with `pnpm test-airport --remove`. `bash supabase/scripts/api-smoke.sh <lat> <lng>` checks sign-in and check-in through the API without the app.
 
 ## Rules
 
