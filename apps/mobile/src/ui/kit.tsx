@@ -110,7 +110,7 @@ export function Title({ parts, size = 'h1', style }: { parts: Part[] | string; s
   const words: { w: string; silver: boolean; br?: boolean }[] = [];
   list.forEach((p) => {
     const silverPart = typeof p !== 'string';
-    const text = typeof p === 'string' ? p : p.silver;
+    const text = (typeof p === 'string' ? p : p.silver) ?? '';
     text.split('\n').forEach((line, li) => {
       if (li > 0) words.push({ w: '', silver: false, br: true });
       line.split(/(?<=\s)/).forEach((w) => w && words.push({ w, silver: silverPart }));

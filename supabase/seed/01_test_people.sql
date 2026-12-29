@@ -24,8 +24,8 @@ i as (
   from u returning user_id
 ),
 a as (
-  insert into core.accounts (id, state, birth_date, is_selfie_verified, house_rules_version, house_rules_accepted_at)
-  select ('00000000-0000-4000-8000-00000000000' || n)::uuid, 'active', birth, true, 1, now() from people
+  insert into core.accounts (id, state, first_name, birth_date, is_selfie_verified, house_rules_version, house_rules_accepted_at)
+  select ('00000000-0000-4000-8000-00000000000' || n)::uuid, 'active', first_name, birth, true, 1, now() from people
   returning id
 )
 insert into core.profiles (account_id, intent, first_name, gender, show_me, headline)

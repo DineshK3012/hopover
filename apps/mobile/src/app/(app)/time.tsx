@@ -1,10 +1,10 @@
 import { silver } from '@hopover/design-tokens';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { PanResponder, Text, View } from 'react-native';
+import { Alert, PanResponder, Text, View } from 'react-native';
 
-import { checkIn, type Intent } from '@/lib/api';
+import { boardingFor, checkIn, saveFlight, type Intent } from '@/lib/api';
 import { clearDraft, getDraft } from '@/lib/checkin-draft';
 import { useMe } from '@/lib/me';
 import { Btn, C, Chip, ErrorText, font, Glass, Icon, IconBtn, Label, Mono, Rise, Screen, SilverText, Small, Title } from '@/ui/kit';
@@ -19,38 +19,47 @@ export function bigTime(mins: number): { num: string; unit: string } {
   return { num: `~${Number.isInteger(h) ? h : h.toFixed(1)}`, unit: 'h' };
 }
 
-// Kit board "Time-window": how long you're free, then go live.
+// Kit board "Time-window": how long you're free, then go live. With a flight, free time ends by boarding.
 export default function TimeWindow() {
   const { me } = useMe();
-  const { fix, where, zone } = getDraft();
+  const { fix, where, zone, flight } = getDraft();
   const visible = me && me.has_account ? me.profiles.map((p) => p.intent) : [];
-  const [mins, setMins] = useState(45);
+  const [openedAt] = useState(() => Date.now());
+  const boarding = flight ? boardingFor(flight.departsAt) : null;
+  const max = boarding ? Math.min(MAX, Math.max(MIN, Math.floor((boarding.getTime() - openedAt) / 60_000 / STEP) * STEP)) : MAX;
+  const [mins, setMins] = useState(() => Math.min(45, max));
   const [intents, setIntents] = useState<Intent[]>(visible.includes('dating') ? ['dating'] : visible.slice(0, 1));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [width, setWidth] = useState(1);
-  const [openedAt] = useState(() => Date.now());
-  const clamp = (v: number) => Math.min(MAX, Math.max(MIN, Math.round(v / STEP) * STEP));
-  const pan = useMemo(() => PanResponder.create({
-    onStartShouldSetPanResponder: () => true,
-    onPanResponderGrant: (e) => setMins(clamp(MIN + (e.nativeEvent.locationX / width) * (MAX - MIN))),
-    onPanResponderMove: (e) => setMins(clamp(MIN + (e.nativeEvent.locationX / width) * (MAX - MIN))),
-  }), [width]);
+  const clamp = (v: number) => Math.min(max, Math.max(MIN, Math.round(v / STEP) * STEP));
+  const pan = useMemo(() => {
+    const at = (x: number) => Math.min(max, Math.max(MIN, Math.round((MIN + (x / width) * (max - MIN)) / STEP) * STEP));
+    return PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onPanResponderGrant: (e) => setMins(at(e.nativeEvent.locationX)),
+      onPanResponderMove: (e) => setMins(at(e.nativeEvent.locationX)),
+    });
+  }, [width, max]);
 
-  if (!where || !zone || !fix) { router.replace('/check-in' as never); return null; }
+  if (!where || !zone || !fix) return <Redirect href={'/check-in' as never} />;
   const t = bigTime(mins);
-  const pct = (mins - MIN) / (MAX - MIN);
+  const pct = max > MIN ? (mins - MIN) / (max - MIN) : 1;
   const flip = (i: Intent) => setIntents((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i]));
 
   async function goLive() {
     if (!fix || !zone) return;
     setBusy(true); setError(null);
     try {
-      await checkIn(fix, zone.id, new Date(Date.now() + mins * 60_000), intents);
+      await checkIn(fix, zone.id, minutesFromNow(mins), intents);
+      if (flight) {
+        try { await saveFlight(flight); } catch (e) { Alert.alert('Flight not saved', (e as Error).message); }
+      }
+      // Drop the location fix now. No state change follows, so this screen doesn't re-render
+      // (with the draft gone it would redirect to check-in).
       clearDraft();
       router.replace('/');
-    } catch (e) { setError((e as Error).message); }
-    setBusy(false);
+    } catch (e) { setError((e as Error).message); setBusy(false); }
   }
 
   return (
@@ -72,7 +81,7 @@ export default function TimeWindow() {
       </Rise>
       <Rise d={3} style={{ marginTop: 32, flexDirection: 'row', alignItems: 'center', gap: 14 }}>
         <IconBtn name="minus" label="Fifteen minutes less" onPress={() => setMins((m) => clamp(m - STEP))} />
-        <View accessibilityRole="adjustable" accessibilityLabel="Time free" accessibilityValue={{ min: MIN, max: MAX, now: mins }}
+        <View accessibilityRole="adjustable" accessibilityLabel="Time free" accessibilityValue={{ min: MIN, max, now: mins }}
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
           onAccessibilityAction={(e) => setMins((m) => clamp(m + (e.nativeEvent.actionName === 'increment' ? STEP : -STEP)))}
           onLayout={(e) => setWidth(Math.max(1, e.nativeEvent.layout.width))} {...pan.panHandlers}
@@ -86,22 +95,26 @@ export default function TimeWindow() {
         <IconBtn name="plus" label="Fifteen minutes more" onPress={() => setMins((m) => clamp(m + STEP))} />
       </Rise>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 58, paddingTop: 4 }}>
-        <Label style={{ fontFamily: font.mono }}>15 min</Label><Label style={{ fontFamily: font.mono }}>3 h</Label>
+        <Label style={{ fontFamily: font.mono }}>15 min</Label>
+        <Label style={{ fontFamily: font.mono }}>{max < MAX ? (max < 60 ? `${max} min` : `${+(max / 60).toFixed(2)} h`) : '3 h'}</Label>
       </View>
       <Rise d={3} style={{ marginTop: 20, flexDirection: 'row', gap: 8 }}>
-        {QUICK.map((q) => (
+        {QUICK.filter((q) => q <= max).map((q) => (
           <Chip key={q} title={q < 60 ? `${q}m` : `${q / 60}h`} mono h={44} on={mins === q} onPress={() => setMins(q)}
             style={{ flex: 1, justifyContent: 'center', alignSelf: 'auto' }} />
         ))}
       </Rise>
-      {/* Kit shows "Boarding around 15:10" from the flight; there's no flight step yet, so the card shows when the free time ends. */}
+      {/* Kit "Boarding around 15:10". Without a flight, the card shows when the free time ends instead. */}
       <Rise d={4}>
         <Glass rim r={20} style={{ marginTop: 18, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: 16 }}>
           <View style={{ width: 40, height: 40, borderRadius: 12, borderWidth: 1, borderStyle: 'dashed', borderColor: C.line3, alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="lock" size={18} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={{ fontFamily: font.semibold, fontSize: 15, color: '#fff' }}>Free until about <Mono style={{ fontSize: 15 }}>{hhmm(openedAt + mins * 60_000)}</Mono></Text>
+            <Text style={{ fontFamily: font.semibold, fontSize: 15, color: '#fff' }}>
+              {boarding ? <>Boarding around <Mono style={{ fontSize: 15 }}>{hhmm(boarding.getTime())}</Mono></>
+                : <>Free until about <Mono style={{ fontSize: 15 }}>{hhmm(openedAt + mins * 60_000)}</Mono></>}
+            </Text>
             <Small style={{ marginTop: 2 }}>Only you see this</Small>
           </View>
         </Glass>
@@ -122,3 +135,5 @@ function hhmm(ms: number) {
   const d = new Date(ms);
   return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
+
+const minutesFromNow = (m: number) => new Date(Date.now() + m * 60_000);

@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -17,7 +17,7 @@ export default function ZonePick() {
   const [zoneId, setZoneId] = useState<string | null>(shown.length === 1 ? shown[0]!.id : null);
   const zone = zones.find((z) => z.id === zoneId);
 
-  if (!where) { router.replace('/check-in' as never); return null; }
+  if (!where) return <Redirect href={'/check-in' as never} />;
 
   return (
     <Screen

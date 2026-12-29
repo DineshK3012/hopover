@@ -1,12 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
-import DateTimePicker from '@react-native-community/datetimepicker';
-import { Alert, Keyboard, Modal, Pressable, TextInput, View } from 'react-native';
+import { Alert, Keyboard, TextInput, View } from 'react-native';
 
 import { goToNext, stepOf } from '@/lib/flow';
 import { useMe } from '@/lib/me';
 import { startAccount } from '@/lib/onboarding';
 import { Body, Btn, Chip, ErrorText, Field, font, Glass, Halo, Label, Note, Rise, Screen, SilverText, Small, StepHeader, Title, Verified } from '@/ui/kit';
+import { PickerSheet } from '@/ui/picker-sheet';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -93,23 +93,13 @@ export default function BirthdayStep() {
         ) : null}
       </View>
       {error ? <ErrorText>{error}</ErrorText> : null}
-      <Modal visible={calendar} transparent animationType="fade" onRequestClose={() => setCalendar(false)}>
-        <Pressable accessibilityLabel="Close calendar" style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' }} onPress={() => setCalendar(false)}>
-          <Pressable onPress={() => undefined} style={{ margin: 12, marginBottom: 34 }}>
-            <Glass strong rim r={28} style={{ padding: 16, gap: 8 }}>
-              <Label>Your birthday</Label>
-              <DateTimePicker value={picked} mode="date" display="spinner" themeVariant="dark" textColor="#fff"
-                maximumDate={new Date()} minimumDate={new Date(Date.UTC(new Date().getUTCFullYear() - 100, 0, 1))}
-                onChange={(_e, date) => date && setPicked(date)} />
-              <Btn title="Use this date" onPress={() => {
-                setD(String(picked.getDate()).padStart(2, '0')); setM(String(picked.getMonth() + 1).padStart(2, '0')); setY(String(picked.getFullYear()));
-                setCalendar(false);
-              }} />
-              <Btn title="Cancel" kind="ghost" onPress={() => setCalendar(false)} />
-            </Glass>
-          </Pressable>
-        </Pressable>
-      </Modal>
+      <PickerSheet visible={calendar} title="Your birthday" mode="date" value={picked}
+        maximumDate={new Date()} minimumDate={new Date(Date.UTC(new Date().getUTCFullYear() - 100, 0, 1))}
+        onCancel={() => setCalendar(false)}
+        onDone={(d) => {
+          setPicked(d); setD(String(d.getDate()).padStart(2, '0')); setM(String(d.getMonth() + 1).padStart(2, '0')); setY(String(d.getFullYear()));
+          setCalendar(false);
+        }} />
     </Screen>
   );
 }

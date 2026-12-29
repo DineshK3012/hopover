@@ -32,6 +32,8 @@ function Gate() {
         <Stack.Screen name="check-in" />
         <Stack.Screen name="zone" />
         <Stack.Screen name="time" />
+        <Stack.Screen name="flight" />
+        <Stack.Screen name="trip-ended" />
       </Stack.Protected>
       <Stack.Protected guard={!active}>
         <Stack.Screen name="onboarding" />
