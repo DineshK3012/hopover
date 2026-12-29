@@ -272,6 +272,11 @@ max_frequency = "5s"
 919000000002 = "123456"
 919000000003 = "123456"
 919000000004 = "123456"
+# 0005–0008 have no account yet: use them to try sign-up from the start.
+919000000005 = "123456"
+919000000006 = "123456"
+919000000007 = "123456"
+919000000008 = "123456"
 
 # Configure logged in session timeouts.
 # [auth.sessions]

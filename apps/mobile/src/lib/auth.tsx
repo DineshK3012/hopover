@@ -31,5 +31,5 @@ export function toE164India(digits: string): string | null {
 }
 
 export function maskPhone(e164: string): string {
-  return e164.replace(/^(\+91)(\d{2})\d{4}(\d{4})$/, '$1 $2•••• $3');
+  return e164.replace(/^\+?(91)(\d{2})\d{4}(\d{4})$/, '+$1 $2•••• $3');
 }

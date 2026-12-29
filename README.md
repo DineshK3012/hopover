@@ -49,7 +49,7 @@ pnpm test-airport --lat 28.6129 --lng 77.2295
 ```
 
 3. Copy `apps/mobile/.env.example` to `apps/mobile/.env.local` and paste the publishable key from `supabase status`.
-4. Run the app on the simulator, set the simulator's location inside the test airport (Features → Location → Custom Location), and sign in with **+91 90000 00001** and code **123456** (also 0002 to 0004).
+4. Run the app on the simulator, set the simulator's location inside the test airport (Features → Location → Custom Location), and sign in with **+91 90000 00001** and code **123456** (also 0002 to 0004). These four are ready-made travellers; **0005 to 0008** have no account, so they go through sign-up from the start (name, birthday, intent, photos, prompts, networking, house rules).
 
 The test airport is a 500 m square with zones A and B (domestic) and C and D (international), 12 gates and 5 cafés. Remove it with `pnpm test-airport --remove`. `bash supabase/scripts/api-smoke.sh <lat> <lng>` checks sign-in and check-in through the API without the app.
 

@@ -1,7 +1,49 @@
-import { Stack } from 'expo-router';
+import { color } from '@hopover/design-tokens';
+import { router, Stack, useSegments } from 'expo-router';
+import { useEffect } from 'react';
+import { ActivityIndicator, View } from 'react-native';
 
-import { C } from '@/ui/hop';
+import { MeProvider, useMe } from '@/lib/me';
+import { supabase } from '@/lib/supabase';
+import { Btn, ErrorText, Scene, Screen } from '@/ui/kit';
+
+function Gate() {
+  const { me, error, refresh } = useMe();
+  const segments = useSegments();
+  const active = !!me && me.has_account && me.state === 'active';
+  const inOnboarding = segments.includes('onboarding' as never);
+  // The guards hide screens but don't move you, so send people to the right side of the app.
+  // Finishing sign-up lands on the kit's "You're ready" screen.
+  useEffect(() => {
+    if (!me) return;
+    if (!active && !inOnboarding) router.replace('/onboarding' as never);
+    if (active && inOnboarding) router.replace('/ready' as never);
+  }, [me, active, inOnboarding]);
+  if (!me) {
+    return error
+      ? <Screen footer={<><Btn title="Try again" onPress={() => void refresh()} /><Btn title="Sign out" kind="ghost" onPress={() => supabase.auth.signOut()} /></>}><View style={{ marginTop: 40 }}><ErrorText>{error}</ErrorText></View></Screen>
+      : <Scene><View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color="#fff" /></View></Scene>;
+  }
+  return (
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg }, animation: 'fade' }}>
+      <Stack.Protected guard={active}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="ready" />
+        <Stack.Screen name="check-in" />
+        <Stack.Screen name="zone" />
+        <Stack.Screen name="time" />
+      </Stack.Protected>
+      <Stack.Protected guard={!active}>
+        <Stack.Screen name="onboarding" />
+      </Stack.Protected>
+    </Stack>
+  );
+}
 
 export default function AppLayout() {
-  return <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.bg } }} />;
+  return (
+    <MeProvider>
+      <Gate />
+    </MeProvider>
+  );
 }
