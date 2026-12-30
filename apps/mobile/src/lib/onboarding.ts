@@ -2,6 +2,7 @@ import { SaveFormat, ImageManipulator } from 'expo-image-manipulator';
 
 import { explain, type Intent } from './api';
 import type { Gender } from './me';
+import { signPhotos } from './photos';
 import { supabase } from './supabase';
 
 const MESSAGES: Record<string, string> = {
@@ -48,8 +49,8 @@ export type MyPhoto = { id: string; storage_key: string; position: number; state
 export async function myPhotos(intent: Intent): Promise<MyPhoto[]> {
   const rows = await call<MyPhoto[]>('my_photos', { p_intent: intent });
   if (rows.length === 0) return rows;
-  const { data } = await supabase.storage.from('profile-photos').createSignedUrls(rows.map((r) => r.storage_key), 3600);
-  return rows.map((r, i) => ({ ...r, url: data?.[i]?.signedUrl ?? undefined }));
+  const urls = await signPhotos(rows.map((r) => r.storage_key));
+  return rows.map((r) => ({ ...r, url: urls.get(r.storage_key) }));
 }
 
 /**

@@ -34,6 +34,8 @@ export default function ProfileDetail() {
   }
 
   const net = card.intent === 'networking';
+  // Already matched (e.g. opened from a chat): nothing to like or pass.
+  const matched = card.matched;
   const [hero, ...rest] = card.photos;
   const sub = net ? [card.role_title, card.industry].filter(Boolean).join(' · ') : [card.headline, card.home_city].filter(Boolean).join(' · ');
   // Prompts and the other photos take turns, as in the kit.
@@ -48,8 +50,8 @@ export default function ProfileDetail() {
             <Label>{pr.label}</Label>
             <Text style={{ fontFamily: font.semibold, fontSize: 18, lineHeight: 24, color: '#fff', marginTop: 6 }}>{pr.answer}</Text>
           </View>
-          <IconBtn name="like" label={`Like ${card.first_name}’s answer`} size={38}
-            onPress={() => setLiking({ kind: 'prompt', id: pr.id, version: pr.version, label: pr.label, answer: pr.answer })} />
+          {matched ? null : <IconBtn name="like" label={`Like ${card.first_name}’s answer`} size={38}
+            onPress={() => setLiking({ kind: 'prompt', id: pr.id, version: pr.version, label: pr.label, answer: pr.answer })} />}
         </Glass>,
       );
     }
@@ -59,9 +61,11 @@ export default function ProfileDetail() {
         <View key={ph.id} style={{ borderRadius: 22, overflow: 'hidden', borderWidth: 1, borderColor: C.line2 }}>
           {ph.url ? <Image source={{ uri: ph.url }} style={{ width: '100%', height: (width - 32) * 1.1 }} contentFit="cover" accessibilityLabel={`${card.first_name}’s photo`} />
             : <View style={{ height: 200, backgroundColor: C.glass1 }} />}
-          <View style={{ position: 'absolute', right: 12, bottom: 12 }}>
-            <IconBtn name="like" label={`Like ${card.first_name}’s photo`} size={38} onPress={() => setLiking({ kind: 'photo', id: ph.id, version: ph.version, url: ph.url })} />
-          </View>
+          {matched ? null : (
+            <View style={{ position: 'absolute', right: 12, bottom: 12 }}>
+              <IconBtn name="like" label={`Like ${card.first_name}’s photo`} size={38} onPress={() => setLiking({ kind: 'photo', id: ph.id, version: ph.version, url: ph.url })} />
+            </View>
+          )}
         </View>,
       );
     }
@@ -113,17 +117,17 @@ export default function ProfileDetail() {
         </View>
       </ScrollView>
 
-      <Glass strong rim r={999} style={{ position: 'absolute', left: 12, right: 12, bottom: 28, flexDirection: 'row', alignItems: 'center', gap: 8, padding: 6 }}>
+      {matched ? null : <Glass strong rim r={999} style={{ position: 'absolute', left: 12, right: 12, bottom: 28, flexDirection: 'row', alignItems: 'center', gap: 8, padding: 6 }}>
         <IconBtn name="close" label={`Pass on ${card.first_name}`} size={46}
           onPress={() => { void pass(card.profile_id).catch(() => undefined); back(); }} />
         <Btn title={net ? `Connect with ${card.first_name}` : `Like ${card.first_name}`} icon={net ? 'send' : 'like'} style={{ flex: 1 }}
           onPress={() => setLiking({ kind: 'profile' })} />
-      </Glass>
+      </Glass>}
 
       <LikeSheet to={card.profile_id} name={card.first_name} intent={intent ?? card.intent} target={liking} onClose={() => setLiking(null)}
         onSent={(matchId) => {
           setLiking(null);
-          if (matchId) router.replace({ pathname: '/match' as never, params: { name: card.first_name, photo: hero?.url ?? '', intent: card.intent, zone: card.zone_code } });
+          if (matchId) router.replace({ pathname: '/match' as never, params: { match: matchId, name: card.first_name, photo: hero?.url ?? '', intent: card.intent, zone: card.zone_code } });
           else back();
         }} />
       <BlockSheet visible={blocking} profileId={card.profile_id} name={card.first_name} photo={hero?.url}

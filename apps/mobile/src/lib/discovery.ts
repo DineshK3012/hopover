@@ -2,8 +2,8 @@
 // which decide who you may see; photos are opened with short-lived signed links.
 import { randomUUID } from 'expo-crypto';
 
-import { explain, type Fix, type Intent } from './api';
-import { supabase } from './supabase';
+import { rpc, type Fix, type Intent } from './api';
+import { signPhotos } from './photos';
 
 export type DeckCard = {
   profile_id: string; first_name: string; age: number | null; headline: string | null; verified: boolean;
@@ -15,7 +15,9 @@ export type DeckCard = {
 };
 
 export type ProfileCard = {
-  profile_id: string; intent: Intent; first_name: string; age: number | null; headline: string | null; home_city: string | null;
+  profile_id: string; intent: Intent; first_name: string;
+  /** You're already matched with them (so there's nothing to like or pass). */
+  matched: boolean; age: number | null; headline: string | null; home_city: string | null;
   verified: boolean; zone_code: string; zone_label: string; side: 'landside' | 'airside'; free_label: string;
   role_title: string | null; industry: string | null; company: string | null; can_help_with: string[]; looking_for: string[];
   photos: { id: string; key: string; version: number; url?: string }[];
@@ -37,29 +39,17 @@ const MESSAGES: Record<string, string> = {
   location_inaccurate: 'Your location is too rough right now. Move near a window and try again.',
 };
 
-async function call<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
-  const { data, error } = await supabase.rpc(fn, args);
-  if (error) throw new Error(MESSAGES[error.message ?? ''] ?? explain(error));
-  return data as T;
-}
-
-async function sign(keys: string[]): Promise<Map<string, string>> {
-  const out = new Map<string, string>();
-  if (!keys.length) return out;
-  const { data } = await supabase.storage.from('profile-photos').createSignedUrls(keys, 3600);
-  data?.forEach((d, i) => { if (d.signedUrl) out.set(keys[i]!, d.signedUrl); });
-  return out;
-}
+const call = <T>(fn: string, args?: Record<string, unknown>) => rpc<T>(fn, args, MESSAGES);
 
 export async function discover(intent: Intent): Promise<DeckCard[]> {
   const rows = await call<DeckCard[]>('discover', { p_intent: intent });
-  const urls = await sign(rows.flatMap((r) => (r.main_photo ? [r.main_photo] : [])));
+  const urls = await signPhotos(rows.flatMap((r) => (r.main_photo ? [r.main_photo] : [])));
   return rows.map((r) => ({ ...r, photo: r.main_photo ? urls.get(r.main_photo) : undefined }));
 }
 
 export async function profileCard(id: string): Promise<ProfileCard> {
   const card = await call<ProfileCard>('profile_card', { p_profile: id });
-  const urls = await sign(card.photos.map((p) => p.key));
+  const urls = await signPhotos(card.photos.map((p) => p.key));
   return { ...card, photos: card.photos.map((p) => ({ ...p, url: urls.get(p.key) })) };
 }
 

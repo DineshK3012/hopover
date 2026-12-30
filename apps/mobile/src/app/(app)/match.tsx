@@ -1,4 +1,3 @@
-import { Image } from 'expo-image';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
@@ -6,12 +5,11 @@ import Svg, { Path } from 'react-native-svg';
 
 import type { Intent } from '@/lib/api';
 import { myPhotos } from '@/lib/onboarding';
-import { Body, Btn, C, Chip, Glass, Icon, Label, Note, Rise, Scene, Title } from '@/ui/kit';
+import { Avatar, Body, Btn, Chip, Label, Rise, Scene, Title } from '@/ui/kit';
 
-// Kit board "Match": both photos joined by a dashed arc. Chat (HOP-070) and meetups come next, so for
-// now the only way on is back to the deck.
+// Kit board "Match": both photos joined by a dashed arc, then straight into the new chat (HOP-063).
 export default function Match() {
-  const { name, photo, intent, zone } = useLocalSearchParams<{ name: string; photo?: string; intent: Intent; zone: string }>();
+  const { match, name, photo, intent, zone } = useLocalSearchParams<{ match: string; name: string; photo?: string; intent: Intent; zone: string }>();
   const [mine, setMine] = useState<string | undefined>();
   useEffect(() => { myPhotos(intent).then((p) => setMine(p[0]?.url)).catch(() => undefined); }, [intent]);
   const net = intent === 'networking';
@@ -34,10 +32,8 @@ export default function Match() {
           <Body style={{ marginTop: 8, textAlign: 'center' }}>You and {name} both said yes. {name} is in Zone {zone}.</Body>
         </Rise>
         <Rise d={2} style={{ marginTop: 20, gap: 10 }}>
-          <Glass r={18} style={{ padding: 14 }}>
-            <Note icon="chat">Chat opens in the next update. For now, the match is saved.</Note>
-          </Glass>
-          <Btn title="Keep exploring" onPress={() => router.replace('/')} />
+          <Btn title={`Say hi to ${name}`} icon="chat" onPress={() => router.replace({ pathname: '/chat/[id]' as never, params: { id: match } })} />
+          <Btn title="Keep exploring" kind="ghost" onPress={() => router.replace('/')} />
         </Rise>
       </View>
     </Scene>
@@ -47,10 +43,7 @@ export default function Match() {
 function Face({ uri, label }: { uri?: string; label: string }) {
   return (
     <View style={{ alignItems: 'center', gap: 8 }}>
-      <View style={{ width: 104, height: 104, borderRadius: 52, padding: 3, backgroundColor: 'rgba(255,255,255,0.85)' }}>
-        {uri ? <Image source={{ uri }} style={{ flex: 1, borderRadius: 50 }} contentFit="cover" accessibilityLabel={`${label}’s photo`} />
-          : <View style={{ flex: 1, borderRadius: 50, backgroundColor: C.glass2, alignItems: 'center', justifyContent: 'center' }}><Icon name="user" size={30} /></View>}
-      </View>
+      <Avatar uri={uri} size={104} label={label} />
       <Label>{label}</Label>
     </View>
   );

@@ -35,6 +35,24 @@ export function explain(error: { message?: string } | null | undefined): string 
   return MESSAGES[error.message] ?? 'Something went wrong. Try again.';
 }
 
+/**
+ * An error from an api function. `code` is what the function raised (e.g. 'chat_closed'); `server` is
+ * false when the request never got an answer (offline), which is the only case worth retrying.
+ */
+export class ApiError extends Error {
+  constructor(public code: string, message: string, public server: boolean) { super(message); }
+}
+
+/** Calls an api function. A module passes its own copy for its codes; everything else falls back to `explain`. */
+export async function rpc<T>(fn: string, args?: Record<string, unknown>, messages: Record<string, string> = {}): Promise<T> {
+  const { data, error } = await supabase.rpc(fn, args);
+  if (error) {
+    const code = error.message ?? '';
+    throw new ApiError(code, messages[code] ?? explain(error), !!error.code);   // PostgREST sets a code only when the database answered
+  }
+  return data as T;
+}
+
 export async function locate(fix: Fix): Promise<Located | null> {
   const { data, error } = await supabase.rpc('locate', { p_lat: fix.lat, p_lng: fix.lng, p_accuracy_m: fix.accuracy });
   if (error) throw new Error(explain(error));
