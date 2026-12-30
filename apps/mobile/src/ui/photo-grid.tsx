@@ -5,6 +5,7 @@ import { ActivityIndicator, Alert, Pressable, View, useWindowDimensions } from '
 
 import type { Intent } from '@/lib/api';
 import { myPhotos, removePhoto, uploadPhoto, type MyPhoto } from '@/lib/onboarding';
+import { reorderPhotos } from '@/lib/profile';
 import { C, Chip, ErrorText, Icon } from './kit';
 
 /** Kit "Photos" grid: 3 columns, 3:4 tiles, main photo ringed; empty slots dashed with a glass plus. */
@@ -34,10 +35,17 @@ export function PhotoGrid({ intent, slots = 6, onChange }: { intent: Intent; slo
     setBusyAt(null);
   }
 
+  async function run(job: () => Promise<unknown>) {
+    setError(null);
+    try { await job(); await load(); } catch (e) { setError((e as Error).message); }
+  }
+
   function edit(photo: MyPhoto) {
     Alert.alert('This photo', undefined, [
+      ...(photo.position > 0 ? [{ text: 'Make main photo', onPress: () => void run(() =>
+        reorderPhotos(intent, [photo.id, ...photos.filter((p) => p.id !== photo.id).map((p) => p.id)])) }] : []),
       { text: 'Replace', onPress: () => void pick(photo.position) },
-      { text: 'Remove', style: 'destructive', onPress: async () => { await removePhoto(photo.id); await load(); } },
+      { text: 'Remove', style: 'destructive', onPress: () => void run(() => removePhoto(photo.id)) },
       { text: 'Cancel', style: 'cancel' },
     ]);
   }
@@ -52,7 +60,7 @@ export function PhotoGrid({ intent, slots = 6, onChange }: { intent: Intent; slo
         {[...Array(slots).keys()].map((i) => {
           const photo = photos.find((p) => p.position === i);
           const main = i === 0 && !!photo;
-          const label = photo ? `Photo ${i + 1}${i === 0 ? ', main' : ''}. Tap to replace or remove.` : `Add photo ${i + 1}`;
+          const label = photo ? `Photo ${i + 1}${i === 0 ? ', main' : ''}. Tap to change, replace or remove.` : `Add photo ${i + 1}`;
           return (
             <Pressable key={i} accessibilityRole="button" accessibilityLabel={label} disabled={busyAt !== null || (!photo && i !== firstFree)}
               onPress={() => (photo ? edit(photo) : pick(i))}

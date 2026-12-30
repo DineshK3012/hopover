@@ -17,6 +17,7 @@ const MESSAGES: Record<string, string> = {
   bad_role: 'Add your role, up to 60 characters.',
   photo_not_uploaded: 'That photo didn’t finish uploading. Try again.',
   old_house_rules: 'The house rules changed. Please read them again.',
+  photo_minimum: 'A live Dating profile needs at least 3 photos, Networking 1. Add one before removing this.',
 };
 function fail(error: { message?: string }): never {
   const m = error.message ?? '';
