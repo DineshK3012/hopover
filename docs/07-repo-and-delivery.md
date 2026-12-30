@@ -46,6 +46,7 @@ Secrets per env in Supabase Vault / Vercel env; no prod credentials in preview b
 
 ## 3. CI/CD
 - **PR:** typecheck, lint, unit (Vitest), pgTAP on a fresh local DB, contract drift check, RN component tests, Playwright for partner/admin, build. Required to merge.
+  - Today (`.github/workflows/checks.yml`): `pnpm check:agent` (typecheck + unit), `pnpm lint`, and `supabase/tests/run.sh` (every migration and test file on the Supabase Postgres image). The rest is added as those parts exist.
 - **Main → dev:** migrations applied automatically; Edge Functions deployed; web previews promoted.
 - **Release → staging → prod:** manual approval; migrations first (backward compatible), then functions, then web; mobile via EAS Build + store review; JS-only fixes via EAS Update on the matching runtime version, staged rollout 10 % → 50 % → 100 %.
 - **Rollback:** web = Vercel instant rollback; functions = redeploy previous tag; DB = forward-fix (contract step only after two releases); mobile = EAS Update rollback.
