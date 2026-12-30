@@ -12,9 +12,9 @@ export const useStaff = () => use(MeContext);
 const NAV: { href: string; label: string; soon?: boolean }[] = [
   { href: '/', label: 'Overview' },
   { href: '/moderation', label: 'Moderation' },
-  { href: '#support', label: 'Support', soon: true },
-  { href: '#complaints', label: 'Complaints', soon: true },
-  { href: '#places', label: 'Airports and venues', soon: true },
+  { href: '/support', label: 'Support' },
+  { href: '/complaints', label: 'Complaints' },
+  { href: '/places', label: 'Airports and venues' },
 ];
 
 /**

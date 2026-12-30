@@ -1,4 +1,6 @@
 'use client';
+import { useState } from 'react';
+
 import { supabase } from './supabase';
 
 const MESSAGES: Record<string, string> = {
@@ -81,4 +83,76 @@ export function ago(iso: string, now: number): string {
   const m = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
   return m >= 60 ? `${Math.floor(m / 60)} h` : `${m} min`;
 }
+/** "30 Dec, 14:05", in a given time zone (an airport's) or the browser's. */
+export const when = (iso: string, tz?: string) =>
+  new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: tz });
 export const clock = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+// ---------------------------------------------------------------- support, complaints, places (PR 14)
+Object.assign(MESSAGES, {
+  lookup_too_short: 'Search by the full phone number or the short account id (like #8B7C).',
+  no_account: 'No such account, or it’s outside your airports.',
+  outcome_required: 'Write what you did and what you told the person.',
+  already_acknowledged: 'Already acknowledged.', already_resolved: 'Already resolved.',
+  bad_name: 'Give the venue a name (2 to 60 characters).', bad_walk: 'Walk time is 0 to 30 minutes.',
+  bad_min_age: 'Minimum age is 0, 18, 21 or 25.', bad_hours: 'Check the hours: days 0–6 (Sun–Sat), times like 07:00.',
+  bad_closure: 'Pick a closure that ends later than it starts, within 90 days.', closure_overlaps: 'That overlaps another closure.',
+  duplicate_hours: 'Two rows have the same day and opening time. Remove one.',
+  bad_label: 'Zone labels are 1 to 40 characters.', no_zone: 'That zone is outside your airports.',
+});
+
+export type Found = { account_id: string; ref: string; first_name: string; phone: string | null; state: string; joined: string };
+export type AccountView = {
+  account_id: string; ref: string; first_name: string; phone: string | null; state: string; on_hold: boolean; verified: boolean;
+  age: number; joined: string; deletion_requested_at: string | null; house_rules_version: number | null;
+  profiles: { intent: string; visible: boolean; completeness: number; photos: number }[];
+  trips: { airport: string; terminal: string; at: string; state: string }[];
+  matches: number; reports_about: number; reports_made: number;
+  actions: { at: string; kind: string; until: string | null; reason: string }[];
+  open_cases: string[]; requests: { kind: string; state: string; at: string }[];
+};
+export const lookup = (q: string) => call<Found[]>('lookup', { p_query: q });
+export const account = (id: string) => call<AccountView>('account', { p_account: id });
+
+export type GrievanceKind = 'intimate_or_impersonation' | 'unlawful_content' | 'other';
+export type GrievanceRow = {
+  id: string; kind: GrievanceKind; received_at: string; acknowledge_by: string; act_by: string;
+  acknowledged_at: string | null; resolved_at: string | null; outcome: string | null; account_ref: string | null; preview: string;
+};
+export type Grievance = GrievanceRow & { contact: string; details: string; account_id: string | null; trail: { at: string; what: string }[] };
+export const GRIEVANCE_KINDS: Record<GrievanceKind, string> = {
+  intimate_or_impersonation: 'Intimate images or impersonation · 2 h', unlawful_content: 'Unlawful content · 36 h', other: 'Other · 7 days',
+};
+export const grievances = (tab: string) => call<GrievanceRow[]>('grievances', { p_tab: tab });
+export const grievance = (id: string) => call<Grievance>('grievance', { p_id: id });
+export const acknowledgeGrievance = (id: string) => call<void>('acknowledge_grievance', { p_id: id });
+export const resolveGrievance = (id: string, outcome: string) => call<void>('resolve_grievance', { p_id: id, p_outcome: outcome });
+
+export type Hours = { dow: number; opens: string; closes: string };
+export type Venue = {
+  id: string; name: string; category: string; landmark: string | null; walk: number; min_age: number;
+  public: boolean; meetups: boolean; active: boolean; hours: Hours[]; closures: { from: string; to: string; reason: string | null }[];
+};
+export type Zone = { id: string; code: string; label: string; side: string; pax_area: string; venues: Venue[] };
+export type Airport = { id: string; iata: string; name: string; tz: string; is_test: boolean;
+  terminals: { id: string; code: string; name: string; zones: Zone[] }[] };
+export const places = () => call<Airport[]>('places');
+export const saveVenue = (v: Partial<Venue> & { zone_id: string }) => call<string>('save_venue', { p: v });
+export const saveHours = (venue: string, hours: Hours[]) => call<void>('save_hours', { p_venue: venue, p_hours: hours });
+/** from and to are the airport's local time, as a datetime-local field gives them ("2027-01-05T14:00"). */
+export const closeVenue = (venue: string, fromLocal: string, toLocal: string, reason: string) =>
+  call<void>('close_venue', { p_venue: venue, p_from_local: fromLocal, p_to_local: toLocal, p_reason: reason });
+export const saveZoneLabel = (zone: string, label: string) => call<void>('save_zone_label', { p_zone: zone, p_label: label });
+export const CATEGORIES = ['cafe', 'restaurant', 'bar', 'lounge', 'retail', 'wellness', 'service', 'landmark'] as const;
+export const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+/** Runs one action with busy and error state (the console's buttons). */
+export function useAction() {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const run = async (job: () => Promise<unknown>) => {
+    setBusy(true); setError(null);
+    try { await job(); return true; } catch (e) { setError((e as Error).message); return false; } finally { setBusy(false); }
+  };
+  return { busy, error, setError, run };
+}

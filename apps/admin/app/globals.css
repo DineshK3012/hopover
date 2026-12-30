@@ -30,7 +30,7 @@ h2 { font-size: 15px; font-weight: 600; margin: 0 0 10px; }
 .btn.sm { height: 30px; padding: 0 12px; font-size: 13px; }
 .btn:disabled { opacity: .45; cursor: default; }
 .btn:focus-visible, .nav:focus-visible, input:focus-visible, textarea:focus-visible, tr:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-input, textarea { width: 100%; background: var(--glass-1); border: 1px solid var(--line-2); border-radius: 12px; color: var(--text-1); font: 15px var(--font-geist); padding: 10px 12px; }
+input, textarea, select.input { width: 100%; background: var(--glass-1); border: 1px solid var(--line-2); border-radius: 12px; color: var(--text-1); font: 15px var(--font-geist); padding: 10px 12px; }
 textarea { min-height: 84px; resize: vertical; }
 label { display: block; font-size: 13px; color: var(--text-3); margin: 14px 0 6px; }
 
