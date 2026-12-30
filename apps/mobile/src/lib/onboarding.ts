@@ -10,6 +10,7 @@ const MESSAGES: Record<string, string> = {
   bad_birth_date: 'That date doesn’t look right.',
   already_started: 'You’ve already started. Continue where you left off.',
   age_blocked: 'Sign-up is closed for this number.',
+  banned: 'This number can’t be used on Hopover. If you think this is a mistake, contact Hopover support.',
   dating_needs_gender: 'For Dating, tell us who you are and who you’d like to meet.',
   no_intent: 'Choose Dating, Networking or both.',
   prompts_count: 'Answer 2 or 3 prompts.',

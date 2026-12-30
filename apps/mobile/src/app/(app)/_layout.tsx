@@ -7,10 +7,12 @@ import { MeProvider, useMe } from '@/lib/me';
 import { SettingsProvider } from '@/lib/settings';
 import { supabase } from '@/lib/supabase';
 import { useSafetyCheckin } from '@/lib/use-safety-checkin';
-import { ClosedAccount, PausedAccount } from '@/ui/account-states';
+import { ClosedAccount, PausedAccount, RestrictedAccount } from '@/ui/account-states';
 import { Btn, ErrorText, Scene, Screen } from '@/ui/kit';
 
-const LOCKED: Partial<Record<string, () => ReactElement>> = { paused: PausedAccount, deleting: ClosedAccount };
+const LOCKED: Partial<Record<string, () => ReactElement>> = {
+  paused: PausedAccount, deleting: ClosedAccount, suspended: RestrictedAccount, banned: RestrictedAccount,
+};
 
 function Gate() {
   const { me, error, refresh } = useMe();
