@@ -10,12 +10,13 @@ import { Radar } from './onboarding/location';
 
 type Line = { text: string; state: 'done' | 'busy' };
 
-// Kit board "Checkin-scan": radar while we find the terminal, then on to "Where are you?".
-// Adding a flight (the kit's "Add your flight" card) comes with boarding-pass scanning (HOP-043).
+// Kit board "Checkin-scan": radar while we find the terminal, then the "Add your flight" card.
+// Boarding-pass scanning (HOP-043) waits on its spike, so the card offers manual entry or skip.
 export default function CheckinScan() {
   const [lines, setLines] = useState<Line[]>([{ text: 'Finding your terminal…', state: 'busy' }]);
   const [problem, setProblem] = useState<null | 'denied' | 'outside' | string>(null);
   const [attempt, setAttempt] = useState(0);
+  const [found, setFound] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -37,25 +38,38 @@ export default function CheckinScan() {
           { text: `${where.terminal_name} · ${where.airport_iata}`, state: 'done' },
           { text: 'After security?', state: 'busy' },
         ]);
-        setTimeout(() => alive && router.push('/zone' as never), 900);
+        setTimeout(() => alive && setFound(true), 700);
       } catch (e) { if (alive) setProblem((e as Error).message); }
     })();
     return () => { alive = false; };
   }, [attempt]);
 
-  const retry = () => { setProblem(null); setLines([{ text: 'Finding your terminal…', state: 'busy' }]); setAttempt((a) => a + 1); };
+  const retry = () => { setProblem(null); setFound(false); setLines([{ text: 'Finding your terminal…', state: 'busy' }]); setAttempt((a) => a + 1); };
   const message = problem === 'denied' ? 'Location is off. Hopover needs it once, to check you’re inside the terminal. Turn it on in Settings.'
     : problem === 'outside' ? 'You’re not inside an airport terminal we know yet.' : problem;
 
   return (
     <Screen scroll={false}
-      header={<BackHeader onBack={() => router.replace('/')} right={<Chip title={problem ? 'Not found' : 'Locating'} live={!problem} />} />}
-      footer={problem ? <><Btn title="Try again" onPress={retry} /><Btn title="Back" kind="ghost" onPress={() => router.replace('/')} /></> : undefined}>
+      header={<BackHeader onBack={() => router.replace('/')} right={<Chip title={problem ? 'Not found' : found ? 'Found' : 'Locating'} live={!problem && !found} />} />}
+      footer={problem ? <><Btn title="Try again" onPress={retry} /><Btn title="Back" kind="ghost" onPress={() => router.replace('/')} /></>
+        : found ? (
+          <Rise>
+            <Glass strong rim r={26} style={{ padding: 16, gap: 10 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 2 }}>
+                <Text style={{ fontFamily: font.semibold, fontSize: 17, color: '#fff' }}>Add your flight</Text>
+                <Small>Step 2 of 3</Small>
+              </View>
+              <Btn title="Enter flight manually" icon="edit" onPress={() => router.push('/flight' as never)} />
+              <Btn title="Skip for now" kind="glass" onPress={() => router.push('/zone' as never)} />
+              <Note icon="lock">Your flight stays private. We only use it to know how long you’re here.</Note>
+            </Glass>
+          </Rise>
+        ) : undefined}>
       <Rise d={1} style={{ marginTop: 24 }}><Title parts={['Check in to\nyour ', { silver: 'airport' }]} /></Rise>
       <Rise d={2}><Small style={{ marginTop: 8 }}>Hopover only works once we know you’re really here.</Small></Rise>
       <View style={{ flex: 1, minHeight: 0, alignItems: 'center', justifyContent: 'center', gap: 16 }}>
         <Rise d={2} style={{ alignItems: 'center', justifyContent: 'center' }}>
-          <Radar size={236} />
+          <Radar size={236} dot={false} />
           <Glass rim r={28} style={{ position: 'absolute', width: 56, height: 56, alignItems: 'center', justifyContent: 'center' }}>
             <Icon name="plane" size={24} />
           </Glass>
@@ -71,10 +85,12 @@ export default function CheckinScan() {
           ))}
         </View>
       </View>
-      <View style={{ paddingBottom: 8 }}>
-        {message ? <ErrorText>{message}</ErrorText>
-          : <Note icon="lock">Your exact position is checked once and never stored. Others only see your zone.</Note>}
-      </View>
+      {found ? null : (
+        <View style={{ paddingBottom: 8 }}>
+          {message ? <ErrorText>{message}</ErrorText>
+            : <Note icon="lock">Your exact position is checked once and never stored. Others only see your zone.</Note>}
+        </View>
+      )}
     </Screen>
   );
 }

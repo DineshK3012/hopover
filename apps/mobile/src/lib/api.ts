@@ -3,11 +3,23 @@ import { supabase } from './supabase';
 export type Intent = 'dating' | 'networking';
 export type Zone = { id: string; code: string; label: string; side: 'landside' | 'airside'; pax_area: 'domestic' | 'international'; pier: string | null };
 export type Located = { terminal_id: string; airport_iata: string; airport_name: string; terminal_code: string; terminal_name: string; is_test: boolean; zones: Zone[] };
-export type MySession = { airport_iata: string; terminal_code: string; terminal_name: string; zone_code: string; zone_label: string; free_until: string; live_intents: Intent[]; is_test: boolean };
+export type MySession = {
+  airport_iata: string; terminal_code: string; terminal_name: string; zone_code: string; zone_label: string;
+  free_until: string; live_intents: Intent[]; is_test: boolean;
+  hidden: boolean; hidden_at: string | null; started_at: string;
+  /** Your own flight ("6E 2417") and estimated boarding; never shown to anyone else. */
+  flight: string | null; boarding_at: string | null;
+};
+export type Flight = { airline: string; number: string; date: string; departsAt: Date };
 export type Fix = { lat: number; lng: number; accuracy: number };
 
 /** Plain-language text for the error codes the api functions raise. */
 const MESSAGES: Record<string, string> = {
+  no_live_session: 'Your trip has ended. Check in again to carry on.',
+  bad_airline: 'Pick your airline.',
+  bad_flight_number: 'Flight numbers are up to four digits, like 2417.',
+  bad_flight_date: 'Pick a date from today to 30 days ahead.',
+  bad_departure: 'Check the departure time. It should be later today or within 30 days.',
   location_inaccurate: 'Your location is too rough right now. Move near a window and try again.',
   outside_airport: "You’re not inside an airport terminal we know yet.",
   zone_not_in_terminal: "That area isn’t part of this terminal today. Pick another.",
@@ -45,3 +57,20 @@ export async function endSession(): Promise<void> {
   const { error } = await supabase.rpc('end_session');
   if (error) throw new Error(explain(error));
 }
+
+/** Saves your flight to private travel data; returns the estimated boarding time. */
+export async function saveFlight(f: Flight): Promise<Date> {
+  const { data, error } = await supabase.rpc('save_flight', {
+    p_airline: f.airline, p_number: f.number, p_date: f.date, p_departs_at: f.departsAt.toISOString(),
+  });
+  if (error) throw new Error(explain(error));
+  return new Date(data as string);
+}
+
+export async function setHidden(hidden: boolean): Promise<void> {
+  const { error } = await supabase.rpc('set_hidden', { p_hidden: hidden });
+  if (error) throw new Error(explain(error));
+}
+
+/** Boarding is estimated at 30 minutes before departure until a schedule look-up exists (HOP-007). */
+export const boardingFor = (departsAt: Date) => new Date(departsAt.getTime() - 30 * 60_000);
