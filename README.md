@@ -51,7 +51,18 @@ pnpm test-airport --lat 28.6129 --lng 77.2295
 3. Copy `apps/mobile/.env.example` to `apps/mobile/.env.local` and paste the publishable key from `supabase status`.
 4. Run the app on the simulator, set the simulator's location inside the test airport (Features → Location → Custom Location), and sign in with **+91 90000 00001** and code **123456** (also 0002 to 0004). These four are ready-made travellers; **0005 to 0008** have no account, so they go through sign-up from the start (name, birthday, intent, photos, prompts, networking, house rules).
 
-The test airport is a 500 m square with zones A and B (domestic) and C and D (international), 12 gates and 5 cafés. Remove it with `pnpm test-airport --remove`. `bash supabase/scripts/api-smoke.sh <lat> <lng>` checks sign-in and check-in through the API without the app.
+The test airport is a 500 m square with zones A and B (domestic) and C and D (international), 12 gates and 5 cafés. Remove it with `pnpm test-airport --remove`.
+
+To have people in the discovery deck, put the four ready-made travellers live at the test airport, with photos and prompts:
+
+```bash
+pnpm test-people            # all four live (Mila, Ryan, Asha, Kabir)
+pnpm test-people --skip 1   # leave 0001 out, to sign in as Mila and check in yourself
+pnpm test-people --watch    # keep their location checks fresh (the deck needs one from the last 20 minutes)
+pnpm test-people --remove   # end their trips
+```
+
+Mila (0001) sees Ryan and Kabir in Dating, and Kabir and Asha in Networking. The photos are stock images from `prototype/app/img`. `bash supabase/scripts/api-smoke.sh <lat> <lng>` checks sign-in and check-in through the API without the app.
 
 ## Rules
 
