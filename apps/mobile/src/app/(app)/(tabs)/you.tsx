@@ -37,8 +37,13 @@ export default function You() {
         {trip ? <Btn title={`Trip pass · ${hmm(leftMs)} left`} icon="ticket" kind="glass" onPress={() => router.push('/trip' as never)} />
           : <Btn title="Check in at the airport" icon="plane" kind="glass" onPress={() => router.push('/check-in' as never)} />}
       </Rise>
-      <Rise d={3} style={{ marginTop: 22 }}>
-        <Note icon="info">Editing your profile, settings and safety tools come in a later update.</Note>
+      <Rise d={3} style={{ marginTop: 18, gap: 10 }}>
+        <Label>Safety</Label>
+        <Btn title="Blocked people" icon="block" kind="glass" onPress={() => router.push('/blocked' as never)} />
+        <Btn title="Your reports" icon="flag" kind="glass" onPress={() => router.push('/my-reports' as never)} />
+      </Rise>
+      <Rise d={4} style={{ marginTop: 22 }}>
+        <Note icon="info">Editing your profile and settings come in a later update.</Note>
       </Rise>
       <View style={{ flex: 1 }} />
       <Btn title="Sign out" kind="ghost" onPress={() => supabase.auth.signOut()} style={{ marginTop: 24 }} />

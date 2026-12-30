@@ -18,6 +18,7 @@ export type Fix = { lat: number; lng: number; accuracy: number };
 /** Plain-language text for the error codes the api functions raise. */
 const MESSAGES: Record<string, string> = {
   no_live_session: 'Your trip has ended. Check in again to carry on.',
+  on_hold: 'Your account is paused while our safety team takes a look. We’ll let you know.',
   bad_airline: 'Pick your airline.',
   bad_flight_number: 'Flight numbers are up to four digits, like 2417.',
   bad_flight_date: 'Pick a date from today to 30 days ahead.',

@@ -1,8 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { Keyboard, Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { useScrollToEndOnKeyboard } from '@/lib/keyboard';
 import { meetup as getMeetup, meetupCheckin, type Meetup, type Outcome } from '@/lib/meetups';
 import { Avatar, Btn, C, Chip, ErrorText, Field, font, Icon, IconBtn, Label, Loading, Note, Rise, Screen, Small, Title, type IconName } from '@/ui/kit';
 
@@ -24,6 +25,7 @@ export default function Checkin() {
   const [sent, setSent] = useState<Outcome | null>(null);
   const [openedAt] = useState(() => Date.now());
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
+  const keepNoteInView = useScrollToEndOnKeyboard(scroll);
 
   useEffect(() => {
     getMeetup(id).then(setM).catch((e: Error) => setError(e.message));
@@ -110,11 +112,7 @@ export default function Checkin() {
       <Rise d={3} style={{ marginTop: 22 }}>
         <Field label="Anything to add? (optional)" placeholder="Only our safety team sees this" value={note} onChangeText={setNote}
           multiline maxLength={1000} style={{ minHeight: 96, textAlignVertical: 'top' }}
-          onFocus={() => {
-            // the screen shrinks once the keyboard is up; then bring the note into view
-            const sub = Keyboard.addListener('keyboardDidShow', () => { sub.remove(); scroll.current?.scrollToEnd({ animated: true }); });
-            setTimeout(() => sub.remove(), 1500);
-          }} />
+          onFocus={keepNoteInView} />
       </Rise>
       {error ? <View style={{ marginTop: 12 }}><ErrorText>{error}</ErrorText></View> : null}
     </Screen>

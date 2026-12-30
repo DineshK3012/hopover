@@ -10,3 +10,6 @@ export const when = (iso: string, now = new Date()) => {
   const d = new Date(iso);
   return sameDay(d, now) ? hhmm(d) : dayLabel(d, now);
 };
+/** "3 Dec", or "3 Dec 2026" with the year. */
+export const shortDate = (d: Date, withYear = false) =>
+  d.toLocaleDateString('en-GB', withYear ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' });

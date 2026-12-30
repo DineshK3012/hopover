@@ -5,6 +5,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 
 import type { Intent } from '@/lib/api';
+import { openReport } from '@/lib/routes';
 import { pass, profileCard, type LikeTarget, type ProfileCard } from '@/lib/discovery';
 import { BlockSheet } from '@/ui/block-sheet';
 import { Btn, C, Chip, ErrorText, font, Glass, Icon, IconBtn, Label, LiveDot, Mono, Rise, Scene, Small, Verified } from '@/ui/kit';
@@ -110,10 +111,18 @@ export default function ProfileDetail() {
             </>
           ) : null}
           {blocks.map((b, i) => <Rise key={i} d={Math.min(i + 1, 4)}>{b}</Rise>)}
-          <Pressable accessibilityRole="button" onPress={() => setBlocking(true)} style={{ alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 8, padding: 14 }}>
-            <Icon name="block" size={15} color={C.text2} />
-            <Small style={{ color: C.text2 }}>Block {card.first_name}</Small>
-          </Pressable>
+          <View style={{ flexDirection: 'row', justifyContent: 'center', gap: 8 }}>
+            <Pressable accessibilityRole="button" onPress={() => setBlocking(true)} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 14 }}>
+              <Icon name="block" size={15} color={C.text2} />
+              <Small style={{ color: C.text2 }}>Block {card.first_name}</Small>
+            </Pressable>
+            <Pressable accessibilityRole="button"
+              onPress={() => openReport(card.profile_id, card.first_name)}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 14 }}>
+              <Icon name="flag" size={15} color={C.text2} />
+              <Small style={{ color: C.text2 }}>Report {card.first_name}</Small>
+            </Pressable>
+          </View>
         </View>
       </ScrollView>
 
