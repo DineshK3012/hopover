@@ -34,6 +34,9 @@ function Gate() {
         <Stack.Screen name="time" />
         <Stack.Screen name="flight" />
         <Stack.Screen name="trip-ended" />
+        <Stack.Screen name="trip" />
+        <Stack.Screen name="profile/[id]" />
+        <Stack.Screen name="match" options={{ animation: 'fade', gestureEnabled: false }} />
       </Stack.Protected>
       <Stack.Protected guard={!active}>
         <Stack.Screen name="onboarding" />

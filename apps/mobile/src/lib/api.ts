@@ -9,6 +9,8 @@ export type MySession = {
   hidden: boolean; hidden_at: string | null; started_at: string;
   /** Your own flight ("6E 2417") and estimated boarding; never shown to anyone else. */
   flight: string | null; boarding_at: string | null;
+  /** Last location check; the deck needs one from the last 20 minutes. */
+  verified_at: string;
 };
 export type Flight = { airline: string; number: string; date: string; departsAt: Date };
 export type Fix = { lat: number; lng: number; accuracy: number };

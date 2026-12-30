@@ -6,7 +6,7 @@ import { ActivityIndicator, Text, View } from 'react-native';
 import { locate } from '@/lib/api';
 import { clearDraft, setDraft } from '@/lib/checkin-draft';
 import { BackHeader, Btn, C, Chip, ErrorText, font, Glass, Icon, Note, Rise, Screen, Small, Title } from '@/ui/kit';
-import { Radar } from './onboarding/location';
+import { Radar } from '@/ui/radar';
 
 type Line = { text: string; state: 'done' | 'busy' };
 
