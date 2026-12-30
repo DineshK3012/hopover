@@ -2,6 +2,7 @@
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
+import { useAction } from '@/lib/staff';
 import { supabase } from '@/lib/supabase';
 
 type Step = 'email' | 'code' | 'enroll' | 'verify';
@@ -16,8 +17,7 @@ export default function Login() {
   const [factor, setFactor] = useState<string | null>(null);
   const [qr, setQr] = useState<string | null>(null);
   const [secret, setSecret] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { busy, error, setError, run: act } = useAction();
 
   // Already signed in with one factor (or a page sent you back here): go straight to the second.
   useEffect(() => { void supabase.auth.getSession().then(({ data }) => { if (data.session) void secondFactor(); }); }, []);  // eslint-disable-line react-hooks/exhaustive-deps
@@ -37,11 +37,7 @@ export default function Login() {
     setFactor(en.id); setQr(en.totp.qr_code); setSecret(en.totp.secret); setStep('enroll');
   }
 
-  async function run(job: () => Promise<void>) {
-    setBusy(true); setError(null);
-    try { await job(); } catch (e) { setError((e as Error).message); }
-    setBusy(false); setCode('');
-  }
+  const run = (job: () => Promise<void>) => act(job).then(() => setCode(''));
 
   const sendCode = () => run(async () => {
     const { error: e } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: false } });

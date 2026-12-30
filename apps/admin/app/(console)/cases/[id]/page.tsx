@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { use, useCallback, useEffect, useState } from 'react';
 
 import { useNow } from '@/components/useNow';
-import { caseDetail, casePhotos, clock, decide, dismiss, REASONS, takeCase, timeLeft, type CaseDetail, type Decision } from '@/lib/staff';
+import { caseDetail, casePhotos, clock, decide, dismiss, REASONS, takeCase, timeLeft, useAction, when, type CaseDetail, type Decision } from '@/lib/staff';
 
 const CHOICES: { v: Decision | 'dismiss'; l: string; s: string }[] = [
   { v: 'warn', l: 'Warn', s: 'A notice; nothing changes' },
@@ -24,21 +24,16 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
   const [choice, setChoice] = useState<Decision | 'dismiss' | null>(null);
   const [reason, setReason] = useState('');
   const [tell, setTell] = useState(true);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { busy, error, setError, run } = useAction();
 
-  const load = useCallback(() => caseDetail(id).then(setC).catch((e: Error) => setError(e.message)), [id]);
+  const load = useCallback(() => caseDetail(id).then(setC).catch((e: Error) => setError(e.message)), [id, setError]);
   useEffect(() => { void load(); }, [load]);
+  const step = (job: () => Promise<unknown>) => run(async () => { await job(); await load(); });
 
-  async function run(job: () => Promise<unknown>) {
-    setBusy(true); setError(null);
-    try { await job(); await load(); } catch (e) { setError((e as Error).message); }
-    setBusy(false);
-  }
   async function submit() {
     if (!choice) return;
     if (choice === 'ban' && !window.confirm('Ban this account and its phone number for good?')) return;
-    await run(() => (choice === 'dismiss' ? dismiss(id, reason) : decide(id, choice, reason, tell)));
+    await step(() => (choice === 'dismiss' ? dismiss(id, reason) : decide(id, choice, reason, tell)));
   }
 
   if (!c) return error ? <div className="error" role="alert">{error}</div> : <p className="muted">Loading…</p>;
@@ -55,7 +50,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
           <p className="muted">{first ? REASONS[first.reason] : ''} · {closed ? `closed ${c.closed_at ? clock(c.closed_at) : ''} (${c.state})`
             : now ? <>target <span className={left.late ? 'late' : ''}>{left.text}</span></> : null}</p>
         </div>
-        {!closed && !c.mine ? <button className="btn" disabled={busy} onClick={() => void run(() => takeCase(id))}>Take this case</button>
+        {!closed && !c.mine ? <button className="btn" disabled={busy} onClick={() => void step(() => takeCase(id))}>Take this case</button>
           : !closed ? <span className="pill on">Yours</span> : null}
       </div>
       {error ? <div className="error" role="alert">{error}</div> : null}
@@ -67,7 +62,7 @@ export default function CasePage({ params }: { params: Promise<{ id: string }> }
             {c.account ? (
               <p style={{ margin: 0 }}>
                 {c.account.profiles?.map((p) => [p.gender, p.intent].filter(Boolean).join(', ')).join(' · ')}, {c.account.age} ·{' '}
-                {c.account.verified ? 'selfie verified' : 'not selfie verified'} · joined {new Date(c.account.joined).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} ·{' '}
+                {c.account.verified ? 'selfie verified' : 'not selfie verified'} · joined {when(c.account.joined)} ·{' '}
                 {c.account.trips} trip{c.account.trips === 1 ? '' : 's'} · {c.account.prior_actions} prior action{c.account.prior_actions === 1 ? '' : 's'} · state <b>{c.account.state}</b>
                 {c.account.on_hold ? <span className="pill dash" style={{ marginLeft: 8 }}>hidden pending review</span> : null}
               </p>

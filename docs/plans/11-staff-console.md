@@ -1,6 +1,6 @@
 # Plan: the staff console (moderation first)
 
-Status: **approved** (separate apps/admin, email code + authenticator app, moderation first). PR #13 built. Two PRs:
+Status: **approved** (separate apps/admin, email code + authenticator app, moderation first). PR #13 merged; PR #14 built. Two PRs:
 - **PR #13** (`feat/staff-console`): staff sign-in with MFA, roles, audit, the Overview, the Moderation queue and the Case view.
 - **PR #14** (`feat/staff-support`): Support lookup, the Complaints queue with legal deadlines, and the Airports, zones and venues editor.
 
