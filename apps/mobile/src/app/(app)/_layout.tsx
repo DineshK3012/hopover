@@ -1,27 +1,33 @@
 import { color } from '@hopover/design-tokens';
 import { router, Stack, useSegments } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, type ReactElement } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 import { MeProvider, useMe } from '@/lib/me';
 import { SettingsProvider } from '@/lib/settings';
 import { supabase } from '@/lib/supabase';
 import { useSafetyCheckin } from '@/lib/use-safety-checkin';
+import { ClosedAccount, PausedAccount } from '@/ui/account-states';
 import { Btn, ErrorText, Scene, Screen } from '@/ui/kit';
+
+const LOCKED: Partial<Record<string, () => ReactElement>> = { paused: PausedAccount, deleting: ClosedAccount };
 
 function Gate() {
   const { me, error, refresh } = useMe();
   const segments = useSegments();
   const active = !!me && me.has_account && me.state === 'active';
+  // A paused or closed account sees only its own page (it can't use the rest of the app).
+  const Lock = me?.has_account ? LOCKED[me.state] : undefined;
   const inOnboarding = segments.includes('onboarding' as never);
   useSafetyCheckin(active);
   // The guards hide screens but don't move you, so send people to the right side of the app.
   // Finishing sign-up lands on the kit's "You're ready" screen.
   useEffect(() => {
-    if (!me) return;
+    if (!me || Lock) return;
     if (!active && !inOnboarding) router.replace('/onboarding' as never);
     if (active && inOnboarding) router.replace('/ready' as never);
-  }, [me, active, inOnboarding]);
+  }, [me, active, Lock, inOnboarding]);
+  if (Lock) return <Lock />;
   if (!me) {
     return error
       ? <Screen footer={<><Btn title="Try again" onPress={() => void refresh()} /><Btn title="Sign out" kind="ghost" onPress={() => supabase.auth.signOut()} /></>}><View style={{ marginTop: 40 }}><ErrorText>{error}</ErrorText></View></Screen>
@@ -53,6 +59,10 @@ function Gate() {
         <Stack.Screen name="edit-profile" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="edit-prompts" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="edit-networking" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="privacy" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="download-data" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="delete-account" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="help" options={{ animation: 'slide_from_right' }} />
       </Stack.Protected>
       <Stack.Protected guard={!active}>
         <Stack.Screen name="onboarding" />

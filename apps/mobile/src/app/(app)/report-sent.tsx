@@ -23,7 +23,7 @@ export default function ReportSent() {
           </View>
         </View>
       </View>
-      <Rise><Title parts={['Thanks, we’re ', { silver: 'on it' }]} /></Rise>
+      <Rise><Title parts={['Thanks, we’re ', 'on it']} /></Rise>
       <Rise d={1}><Body style={{ marginTop: 8 }}>Your report about {name} reached our safety team. You did the right thing.</Body></Rise>
       <Rise d={2} style={{ marginTop: 18, gap: 14 }}>
         {STEPS.map(([t, s], i) => (

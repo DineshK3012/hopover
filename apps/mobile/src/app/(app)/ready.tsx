@@ -30,7 +30,7 @@ export default function Ready() {
   return (
     <Screen scroll={false} header={<StepHeader step={9} label="Done" />}
       footer={<Btn title="Check in at the airport" onPress={() => router.replace('/check-in' as never)} />}>
-      <Rise style={{ marginTop: 24 }}><Title parts={['You’re ', { silver: 'ready' }, `, ${me.first_name}`]} /></Rise>
+      <Rise style={{ marginTop: 24 }}><Title parts={['You’re ', 'ready', `, ${me.first_name}`]} /></Rise>
       <Rise d={1} style={{ flex: 1, minHeight: 150, marginTop: 20, alignItems: 'center', justifyContent: 'center' }}>
         <Halo size={460} opacity={0.09} />
         <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, borderRadius: 28, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)', backgroundColor: C.glass1 }}>

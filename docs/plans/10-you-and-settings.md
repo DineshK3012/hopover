@@ -1,6 +1,6 @@
 # Plan: the full You tab, profile editing and settings
 
-Status: **approved** (dark only, English only, PR #11 first). PR #11 built. Two PRs, because this is a big area:
+Status: **approved** (dark only, English only, PR #11 first). PR #11 merged; PR #12 built. Two PRs, because this is a big area:
 - **PR #11** (`feat/you-and-profile`): the You tab, Edit profile, Profile preview, Settings.
 - **PR #12** (`feat/privacy-and-account`): Privacy centre, Download my data, Pause and Delete account, Help centre.
 

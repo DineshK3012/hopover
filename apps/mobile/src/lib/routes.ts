@@ -15,6 +15,10 @@ export const openEditNetworking = () => router.push('/edit-networking' as never)
 export const openMyReports = () => router.push('/my-reports' as never);
 export const openTrip = () => router.push('/trip' as never);
 export const openCheckIn = () => router.push('/check-in' as never);
+export const openPrivacy = () => router.push('/privacy' as never);
+export const openDownloadData = () => router.push('/download-data' as never);
+export const openDeleteAccount = () => router.push('/delete-account' as never);
+export const openHelp = () => router.push('/help' as never);
 export const openSettings = () => router.push('/settings' as never);
 export const openEditProfile = (intent: 'dating' | 'networking', tab: 'edit' | 'preview' = 'edit') =>
   router.push({ pathname: '/edit-profile' as never, params: { intent, tab } });

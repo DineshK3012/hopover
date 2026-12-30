@@ -6,12 +6,12 @@ import { Alert, View } from 'react-native';
 import type { Intent } from '@/lib/api';
 import { useMe } from '@/lib/me';
 import { setVerifiedOnly, setVisible } from '@/lib/profile';
-import { openBlocked, openEditProfile } from '@/lib/routes';
+import { openBlocked, openDeleteAccount, openDownloadData, openEditProfile, openHelp, openPrivacy } from '@/lib/routes';
 import { blockedPeople } from '@/lib/safety';
 import { useSettings, type NotifyKind } from '@/lib/settings';
 import { supabase } from '@/lib/supabase';
 import { clockText } from '@/lib/time';
-import { ActionRow, BackHeader, Btn, ErrorText, GlassList, Label, Note, Rise, Screen, Seg, Small, Toggle } from '@/ui/kit';
+import { ActionRow, BackHeader, Btn, C, ErrorText, GlassList, Label, Note, Rise, Screen, Seg, Small, Toggle } from '@/ui/kit';
 
 const KINDS: { k: NotifyKind; title: string; sub: string }[] = [
   { k: 'likes', title: 'Likes', sub: 'Someone liked you or your prompt' },
@@ -52,8 +52,8 @@ export default function SettingsScreen() {
           <Rise style={{ marginTop: 16, gap: 10 }}>
             <Label>Account</Label>
             <GlassList>
-              <ActionRow icon="user" title="Phone" sub={s.phone ?? 'Not set'} />
-              <ActionRow icon="shield-check" title="Verification" sub={s.selfie_verified ? 'Selfie and phone' : 'Phone · selfie check comes soon'} />
+              <ActionRow title="Phone" sub={s.phone ?? 'Not set'} />
+              <ActionRow title="Verification" sub={s.selfie_verified ? 'Selfie and phone' : 'Phone · selfie check comes soon'} />
             </GlassList>
           </Rise>
 
@@ -61,7 +61,7 @@ export default function SettingsScreen() {
             <Label>Discovery</Label>
             <GlassList>
               {s.profiles.map((p) => (
-                <ActionRow key={p.intent} icon={p.intent === 'dating' ? 'like' : 'briefcase'} title={`Show me in ${name(p.intent)}`}
+                <ActionRow key={p.intent} title={`Show me in ${name(p.intent)}`}
                   sub={p.visible ? 'People at your airport can find you' : 'Hidden from everyone'}
                   right={<Toggle value={p.visible} onChange={(v) => void visible(p.intent, v)} label={`Show me in ${name(p.intent)}`} />} />
               ))}
@@ -70,9 +70,9 @@ export default function SettingsScreen() {
                 <Seg label="Who can see me" value={s.verified_only ? 'verified' : 'all'} onChange={(v) => void verifiedOnly(v === 'verified')}
                   options={[{ value: 'all', label: 'Everyone in my zone' }, { value: 'verified', label: 'Verified only' }]} />
               </View>
-              <ActionRow icon="eye" title="Preview my profile" sub="Exactly what others see"
+              <ActionRow title="Preview my profile" sub="Exactly what others see"
                 onPress={() => s.profiles[0] && openEditProfile(s.profiles[0].intent, 'preview')} />
-              <ActionRow icon="block" title="Blocked people" sub={blocked === null ? ' ' : blocked === 0 ? 'No one' : `${blocked} blocked`} onPress={openBlocked} />
+              <ActionRow title="Blocked people" sub={blocked === null ? ' ' : blocked === 0 ? 'No one' : `${blocked} blocked`} onPress={openBlocked} />
             </GlassList>
           </Rise>
 
@@ -80,7 +80,7 @@ export default function SettingsScreen() {
             <Label>Notifications</Label>
             <GlassList>
               {KINDS.map(({ k, title, sub }) => (
-                <ActionRow key={k} icon="bell" title={title} sub={sub}
+                <ActionRow key={k} title={title} sub={sub}
                   right={<Toggle value={s.notify[k]} label={`${title} notifications`} onChange={(v) => void run(() => save({ notify: { [k]: v } }))} />} />
               ))}
             </GlassList>
@@ -90,7 +90,7 @@ export default function SettingsScreen() {
           <Rise d={3} style={{ marginTop: 22, gap: 10 }}>
             <Label>Appearance</Label>
             <GlassList>
-              <ActionRow icon="sliders" title="Reduced motion" sub="Fewer animations"
+              <ActionRow title="Reduced motion" sub="Fewer animations"
                 right={<Toggle value={s.reduced_motion} label="Reduced motion" onChange={(v) => void run(() => save({ reduced_motion: v }))} />} />
               <View style={{ paddingVertical: 12, gap: 10 }}>
                 <Small>Time format · boarding at {clockText(15, 10, s.time_format)}</Small>
@@ -102,13 +102,23 @@ export default function SettingsScreen() {
           </Rise>
 
           <Rise d={4} style={{ marginTop: 22, gap: 10 }}>
+            <Label>Privacy and your data</Label>
+            <GlassList>
+              <ActionRow title="Privacy centre" sub="What others see, and your consents" onPress={openPrivacy} />
+              <ActionRow title="Download my data" sub="A copy of everything we hold" onPress={openDownloadData} />
+            </GlassList>
+          </Rise>
+
+          <Rise d={5} style={{ marginTop: 22, gap: 10 }}>
             <Label>About</Label>
             <GlassList>
-              <ActionRow icon="info" title="Hopover" sub={`Version ${Constants.expoConfig?.version ?? '1.0.0'}`} />
+              <ActionRow title="Help centre" sub="Questions and support" onPress={openHelp} />
             </GlassList>
           </Rise>
 
           <Btn title="Log out" kind="ghost" onPress={logOut} style={{ marginTop: 24 }} />
+          <Btn title="Delete account" kind="ghost" onPress={openDeleteAccount} />
+          <Small style={{ textAlign: 'center', color: C.text3, marginTop: 12 }}>Hopover {Constants.expoConfig?.version ?? '1.0.0'}</Small>
         </>
       )}
     </Screen>

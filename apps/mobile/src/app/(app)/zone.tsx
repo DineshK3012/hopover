@@ -31,7 +31,7 @@ export default function ZonePick() {
       </>}
       footer={<Btn title={zone ? `Confirm Zone ${zone.code}` : 'Pick your zone'} iconRight={zone ? 'arrow-right' : undefined} disabled={!zone}
         onPress={() => { if (zone) { setDraft({ zone }); router.push('/time' as never); } }} />}>
-      <Rise d={1} style={{ marginTop: 24 }}><Title parts={['Where are ', { silver: 'you' }, '?']} /></Rise>
+      <Rise d={1} style={{ marginTop: 24 }}><Title parts={['Where are ', 'you', '?']} /></Rise>
       <Rise d={1}><Small style={{ marginTop: 8 }}>People only ever see your zone, never your gate.</Small></Rise>
       <Rise d={2}>
         <Glass rim r={22} style={{ marginTop: 20, padding: 14 }}>

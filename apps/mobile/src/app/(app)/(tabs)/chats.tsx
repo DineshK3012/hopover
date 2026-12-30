@@ -6,14 +6,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useAuth } from '@/lib/auth';
 import { cardLine, chats, listen, when, type ChatRow } from '@/lib/chat';
 import { useTabs } from '@/lib/tabs';
-import { Avatar, Btn, C, EmptyState, ErrorText, font, Glass, Icon, Label, Loading, Mono, Rise, Scene, Title } from '@/ui/kit';
+import { Avatar, Btn, C, EmptyState, ErrorText, font, Icon, Label, Loading, Mono, Rise, Scene, Title } from '@/ui/kit';
 import { GoButton } from '@/ui/go-button';
 import { useTabSpace } from '@/ui/tab-bar';
+import { hmm } from '@/ui/trip-bits';
 
 // Kit boards "Chats" and "Chats-empty" (HOP-071): this trip's chats first, then earlier trips,
 // which stay readable but locked.
 export default function Chats() {
-  const { trip } = useTabs();
+  const { trip, leftMs } = useTabs();
   const tabSpace = useTabSpace();
   const uid = useAuth().session?.user.id;
   const [rows, setRows] = useState<ChatRow[] | null>(null);
@@ -44,7 +45,7 @@ export default function Chats() {
             onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} />}>
           {error ? <View style={{ marginBottom: 12 }}><ErrorText>{error}</ErrorText></View> : null}
           {rows === null ? <Loading />
-            : rows.length === 0 ? <Empty live={!!trip} />
+            : rows.length === 0 ? <Empty live={!!trip} zone={trip?.zone_code} left={hmm(leftMs)} />
             : (
               <>
                 {now.length ? <Section title="This trip" right={trip ? `Zone ${trip.zone_code}` : undefined}>{now.map((r, i) => <Row key={r.match_id} row={r} d={i} />)}</Section> : null}
@@ -107,22 +108,11 @@ function Row({ row, d, earlier }: { row: ChatRow; d: number; earlier?: boolean }
   );
 }
 
-function Empty({ live }: { live: boolean }) {
+function Empty({ live, zone, left }: { live: boolean; zone?: string; left?: string }) {
   return (
-    <EmptyState title="Matches show up" accent="here" body="When you both like each other, you can chat until one of you boards."
-      art={(
-        <Glass r={18} style={{ width: 150, padding: 14, gap: 12 }}>
-          {[0, 1].map((i) => (
-            <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-              <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: C.glass3 }} />
-              <View style={{ flex: 1, gap: 5 }}>
-                <View style={{ height: 5, width: '80%', borderRadius: 3, backgroundColor: C.glass3 }} />
-                <View style={{ height: 5, width: '55%', borderRadius: 3, backgroundColor: C.glass2 }} />
-              </View>
-            </View>
-          ))}
-        </Glass>
-      )}>
+    <EmptyState inset={8} title={live ? 'No matches yet' : 'No chats on this trip'}
+      body={live ? `You have ${left} left in Zone ${zone}. When someone you like likes you back, you can chat here until one of you boards.`
+        : 'Check in at the airport. Chats from earlier trips show up here too, read-only.'}>
       <GoButton live={live} />
       {live ? <Btn title="Check your likes" kind="ghost" sm onPress={() => router.navigate('/likes' as never)} /> : null}
     </EmptyState>

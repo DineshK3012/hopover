@@ -97,7 +97,7 @@ export function BackHeader({ onBack, title, right }: { onBack?: () => void; titl
   return (
     <>
       {onBack ? <IconBtn name="chev-left" label="Back" plain onPress={onBack} /> : <View style={{ width: 40 }} />}
-      {title ? <Text style={[T.h3, { color: C.text1 }]}>{title}</Text> : <View style={{ flex: 1 }} />}
+      {title ? <Text numberOfLines={1} style={[T.h3, { color: C.text1, flex: right ? 1 : undefined }]}>{title}</Text> : <View style={{ flex: 1 }} />}
       {right ?? <View style={{ width: 40 }} />}
     </>
   );
@@ -396,11 +396,15 @@ export function SheetFrame({ onClose, children, style }: { onClose: () => void; 
 }
 
 /** A glass card of rows split by hairlines (blocked people, your reports). */
+/**
+ * A list of rows split by hairlines (settings, blocked people, your reports). Flat on purpose: lists
+ * carry content, so the glass and rim are kept for the one main card on a screen.
+ */
 export function GlassList({ children }: { children: ReactNode }) {
   return (
-    <Glass r={20} style={{ paddingHorizontal: 14 }}>
+    <View style={{ paddingHorizontal: 14, borderRadius: 18, backgroundColor: C.glass1, borderWidth: 1, borderColor: C.line1 }}>
       {Children.toArray(children).map((c, i) => <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: C.line1 }}>{c}</View>)}
-    </Glass>
+    </View>
   );
 }
 
@@ -418,16 +422,17 @@ export function ListRow({ lead, title, sub, right }: { lead?: ReactNode; title: 
   );
 }
 
-/** A tappable row with an icon tile, a title, a line under it and a chevron (safety tools, emergency). */
+/** A tappable row with an optional icon tile, a title, a line under it and a chevron (safety tools, emergency, settings). */
 export function ActionRow({ icon, title, sub, right, onPress, style }: {
-  icon: IconName; title: string; sub: string; right?: ReactNode; onPress?: () => void; style?: StyleProp<ViewStyle>;
+  /** Leave it out in settings-style lists, where a tile on every row only adds noise. */
+  icon?: IconName; title: string; sub: string; right?: ReactNode; onPress?: () => void; style?: StyleProp<ViewStyle>;
 }) {
   return (
     // Only a tappable row is one accessible element; otherwise its parts (like a switch) stay reachable.
     <Pressable accessible={!!onPress} accessibilityRole={onPress ? 'button' : undefined}
       accessibilityLabel={onPress ? `${title}. ${sub}` : undefined} disabled={!onPress} onPress={onPress}
       style={({ pressed }) => [style, pressed && { opacity: 0.7 }]}>
-      <ListRow lead={<Tile icon={icon} size={36} />} title={title} sub={<Text style={T.small}>{sub}</Text>}
+      <ListRow lead={icon ? <Tile icon={icon} size={36} /> : undefined} title={title} sub={<Text style={T.small}>{sub}</Text>}
         right={right ?? (onPress ? <Icon name="chev-right" size={18} color={C.text3} /> : null)} />
     </Pressable>
   );
@@ -448,15 +453,20 @@ export function Loading() {
 }
 
 /** Empty state: art, a title whose last word is serif italic, a line of text, then actions. */
-export function EmptyState({ art, title, accent, body, children }: { art: ReactNode; title: string; accent: string; body: string; children?: ReactNode }) {
+/**
+ * Nothing here yet: a plain statement of where you stand and what to do next, aligned with the
+ * screen's text (no stock illustration). Say something true about this moment, not a generic line.
+ */
+export function EmptyState({ title, body, children, inset = 0 }: {
+  title: string; body: string; children?: ReactNode;
+  /** Extra side padding, to line the text up with the screen title on lists with narrower padding. */
+  inset?: number;
+}) {
   return (
-    <Rise style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 16 }}>
-      {art}
-      <Text style={{ fontFamily: font.semibold, fontSize: 22, color: '#fff', marginTop: 8 }}>
-        {title} <Text style={{ fontFamily: font.serifItalic, fontSize: 24, color: C.text2 }}>{accent}</Text>
-      </Text>
-      <Text style={[T.body, { textAlign: 'center' }]}>{body}</Text>
-      {children}
+    <Rise style={{ flex: 1, justifyContent: 'center', gap: 10, paddingHorizontal: inset, paddingBottom: 40 }}>
+      <Text accessibilityRole="header" style={{ fontFamily: font.semibold, fontSize: 24, letterSpacing: -0.4, color: '#fff' }}>{title}</Text>
+      <Text style={T.body}>{body}</Text>
+      {children ? <View style={{ alignItems: 'flex-start', gap: 4, marginTop: 8 }}>{children}</View> : null}
     </Rise>
   );
 }

@@ -73,7 +73,7 @@ export default function TripPass() {
             <Glass r={16} style={{ flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: 16 }}>
               <Icon name="eye-off" size={20} />
               <View style={{ flex: 1 }}>
-                <Text style={{ fontFamily: font.semibold, fontSize: 17, color: '#fff' }}>You’re <Text style={{ fontFamily: font.serifItalic, fontSize: 19, color: C.text2 }}>hidden</Text></Text>
+                <Text style={{ fontFamily: font.semibold, fontSize: 17, color: '#fff' }}>You’re hidden</Text>
                 <Small style={{ marginTop: 2 }}>No one new can see you.{trip.hidden_at ? ` Hidden since ${hhmm(new Date(trip.hidden_at))}.` : ''}</Small>
               </View>
             </Glass>

@@ -51,7 +51,7 @@ export default function Checkin() {
         <Btn title="Done" onPress={close} />
       </>}>
         <Rise style={{ marginTop: 60, gap: 12 }}>
-          <Title parts={unsafe ? ['We’re ', { silver: 'on it' }] : ['Thanks for ', { silver: 'telling us' }]} />
+          <Title parts={unsafe ? ['We’re ', 'on it'] : ['Thanks for ', 'telling us']} />
           <Small>{unsafe
             ? 'Our safety team will look at this within the hour. If you’re in danger right now, call 112 or go to an airport help desk.'
             : 'It helps keep meetups safe for everyone.'}</Small>
@@ -75,7 +75,7 @@ export default function Checkin() {
         </View>
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: font.semibold, fontSize: 28, color: '#fff', letterSpacing: -0.5 }}>
-            How did it <Text style={{ fontFamily: font.serifItalic, fontSize: 30, color: C.text2 }}>go?</Text>
+            How did it go?
           </Text>
           <Small>{m.other.first_name} · {m.venue.name} · {ago} min ago</Small>
         </View>

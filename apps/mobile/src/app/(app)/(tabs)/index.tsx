@@ -23,7 +23,7 @@ export default function Home() {
         <View style={{ width: 40 }} />
       </>}
       footer={<Btn title="Check in at the airport" onPress={() => router.push('/check-in' as never)} />}>
-      <Rise style={{ marginTop: 40 }}><Title parts={['Hi ', { silver: (me && me.has_account && me.first_name) || 'there' }]} /></Rise>
+      <Rise style={{ marginTop: 40 }}><Title parts={['Hi ', (me && me.has_account && me.first_name) || 'there']} /></Rise>
       <Rise d={1}><Body style={{ marginTop: 10 }}>When you’re inside the terminal, check in to see who else is there.</Body></Rise>
       {error ? <View style={{ marginTop: 16 }}><ErrorText>{error}</ErrorText></View> : null}
     </Screen>

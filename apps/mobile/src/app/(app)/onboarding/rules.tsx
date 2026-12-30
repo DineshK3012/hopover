@@ -32,7 +32,7 @@ export default function RulesStep() {
   return (
     <Screen header={<StepHeader step={stepOf('rules')} onBack={router.canGoBack() ? () => router.back() : undefined} />}
       footer={<Btn title="I agree" onPress={agree} busy={busy} disabled={!agreed} />}>
-      <Rise style={{ marginTop: 32 }}><Title parts={['Before you ', { silver: 'check in' }]} /></Rise>
+      <Rise style={{ marginTop: 32 }}><Title parts={['Before you ', 'check in']} /></Rise>
       <Rise d={1}><Body style={{ marginTop: 10 }}>Four things everyone on Hopover agrees to.</Body></Rise>
       <View style={{ marginTop: 20 }}>
         {RULES.map(([icon, title, text], i) => (
