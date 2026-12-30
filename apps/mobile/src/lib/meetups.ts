@@ -7,6 +7,8 @@ export type Meetup = {
   meetup_id: string; match_id: string; state: MeetupState; version: number; starts_at: string; ends_by: string;
   /** You suggested it. */
   mine: boolean; intent: Intent;
+  /** The airport's time zone: meetup times are shown in it. */
+  tz: string;
   /** Your own walk there. */
   walk_min: number;
   venue: { name: string; category: string; landmark: string | null; zone_code: string };
@@ -27,6 +29,7 @@ const MESSAGES: Record<string, string> = {
   not_allowed: 'You suggested this one, so the other person accepts it.',
   not_a_member: 'This meetup isn’t available.',
   chat_closed: 'This chat has ended.',
+  not_shareable: 'You can share a meetup once it’s confirmed.',
   too_early: 'You can check in once the meetup has started.',
 };
 const call = <T>(fn: string, args?: Record<string, unknown>) => rpc<T>(fn, args, MESSAGES);
@@ -51,3 +54,12 @@ export const nextMeetup = async () => withFaces(await call<Meetup | null>('next_
 export const pendingCheckin = () => call<Meetup | null>('pending_checkin');
 export const meetupCheckin = (id: string, outcome: Outcome, rating: number | null, note: string) =>
   call<void>('meetup_checkin', { p_meetup: id, p_outcome: outcome, p_rating: rating, p_note: note.trim() || null });
+
+// ---------------------------------------------------------------- sharing with a trusted contact (HOP-082)
+const WEB_URL = (process.env.EXPO_PUBLIC_WEB_URL ?? '').replace(/\/$/, '');
+const link = (token: string) => `${WEB_URL}/m/${token}`;
+/** Turns your link on (a new one after you'd stopped) and returns it; the page needs no app or sign-in. */
+export const shareMeetup = async (id: string) => link(await call<string>('share_meetup', { p_meetup: id }));
+/** Your link if it's on, without turning anything on. */
+export const myShare = async (id: string) => { const t = await call<string | null>('my_share', { p_meetup: id }); return t ? link(t) : null; };
+export const stopSharing = (id: string) => call<void>('stop_sharing', { p_meetup: id });

@@ -12,3 +12,8 @@ android/
 supabase/.temp/
 supabase/.branches/
 coverage/
+
+# Next.js (apps/web)
+.next/
+next-env.d.ts
+*.tsbuildinfo

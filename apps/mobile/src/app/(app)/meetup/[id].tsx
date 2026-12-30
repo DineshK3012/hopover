@@ -4,9 +4,11 @@ import { Alert, Text, View } from 'react-native';
 
 import { listen } from '@/lib/chat';
 import { acceptMeetup, cancelMeetup, meetup as getMeetup, type Meetup, type MeetupState } from '@/lib/meetups';
+import { useMe } from '@/lib/me';
 import { openChat } from '@/lib/routes';
 import { hhmm } from '@/lib/time';
 import { Avatar, BackHeader, Btn, C, Chip, ErrorText, font, Glass, Icon, Loading, Mono, Rise, Screen, Small } from '@/ui/kit';
+import { ShareSheet } from '@/ui/share-sheet';
 import { Flap } from '@/ui/tab-bar';
 import { hmm, mmss, Ring } from '@/ui/trip-bits';
 
@@ -18,6 +20,9 @@ export default function MeetupScreen() {
   const [m, setM] = useState<Meetup | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<null | 'accept' | 'cancel'>(null);
+  const [sharing, setSharing] = useState(false);
+  const { me } = useMe();
+  const myName = me && me.has_account ? me.first_name : 'I';
 
   const load = useCallback(() => { getMeetup(id).then((x) => { setM(x); setError(null); }).catch((e: Error) => setError(e.message)); }, [id]);
   useFocusEffect(useCallback(() => { Promise.resolve().then(load); }, [load]));
@@ -52,7 +57,10 @@ export default function MeetupScreen() {
     <Screen header={<BackHeader onBack={back} title={m.state === 'proposed' ? 'Meetup suggested' : m.state === 'confirmed' ? 'Meetup set' : 'Meetup'} />}
       footer={<>
         {m.state === 'confirmed' ? (
-          <View style={{ alignSelf: 'center', marginBottom: 6 }}><Chip title="We’ll check in on you after 30 min" icon="bell" mono /></View>
+          <>
+            <View style={{ alignSelf: 'center', marginBottom: 6 }}><Chip title="We’ll check in on you after 30 min" icon="bell" mono /></View>
+            <Btn title="Share my meetup" icon="share" onPress={() => setSharing(true)} />
+          </>
         ) : null}
         {m.state === 'proposed' && !m.mine ? <Btn title={`Accept · ${hhmm(new Date(m.starts_at))}`} onPress={accept} busy={busy === 'accept'} /> : null}
         <View style={{ flexDirection: 'row', gap: 10 }}>
@@ -88,6 +96,7 @@ export default function MeetupScreen() {
         </Glass>
       </Rise>
       {error ? <View style={{ marginTop: 12 }}><ErrorText>{error}</ErrorText></View> : null}
+      <ShareSheet visible={sharing} meetup={m} myName={myName} onClose={() => setSharing(false)} />
     </Screen>
   );
 }
