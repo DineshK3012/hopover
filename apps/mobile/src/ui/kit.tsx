@@ -1,6 +1,7 @@
 // Hopover "Obsidian Glass" components, ported from the design kit (layover.css). Screens use only these.
 import { color as C, font, radius, silver, silverSoft, type as T } from '@hopover/design-tokens';
 import MaskedView from '@react-native-masked-view/masked-view';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useState, type ComponentRef, type ComponentType, type ReactElement, type ReactNode, type Ref } from 'react';
 import {
@@ -43,13 +44,15 @@ export function Scene({ children }: { children: ReactNode }) {
 }
 
 /** A screen: safe area, 20 px sides, optional header row, scrolling body and a pinned footer. */
-export function Screen({ header, footer, children, scroll = true, scrollRef }: {
+export function Screen({ header, footer, children, scroll = true, scrollRef, bottomSpace }: {
   header?: ReactNode; footer?: ReactNode; children: ReactNode; scroll?: boolean;
   scrollRef?: Ref<ComponentRef<typeof ScrollView>>;
+  /** Room to keep clear at the bottom, e.g. for the tab bar (replaces the bottom safe area). */
+  bottomSpace?: number;
 }) {
   return (
     <Scene>
-      <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
+      <SafeAreaView style={{ flex: 1, paddingBottom: bottomSpace ?? 0 }} edges={bottomSpace ? ['top'] : ['top', 'bottom']}>
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           {header ? <View style={s.header}>{header}</View> : null}
           {scroll ? (
@@ -361,6 +364,35 @@ export function Toggle({ value, onChange, label, disabled }: { value: boolean; o
         borderColor: value ? '#fff' : C.line2, alignItems: value ? 'flex-end' : 'flex-start', opacity: disabled ? 0.4 : 1 }}>
       <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: value ? '#000' : 'rgba(255,255,255,0.55)' }} />
     </Pressable>
+  );
+}
+
+/** Round photo in a white ring, with a person icon when there's no photo (match, chats, chat header). */
+export function Avatar({ uri, size, label, ring = true }: { uri?: string; size: number; label?: string; ring?: boolean }) {
+  return (
+    <View style={{ width: size, height: size, borderRadius: size / 2, padding: ring ? Math.max(2, size * 0.03) : 0, backgroundColor: ring ? 'rgba(255,255,255,0.85)' : 'transparent' }}>
+      {uri ? <Image source={{ uri }} style={{ flex: 1, borderRadius: size / 2 }} contentFit="cover" accessibilityLabel={label ? `${label}’s photo` : undefined} />
+        : <View style={{ flex: 1, borderRadius: size / 2, backgroundColor: C.glass2, alignItems: 'center', justifyContent: 'center' }}><Icon name="user" size={size * 0.4} /></View>}
+    </View>
+  );
+}
+
+/** Centred spinner for a screen or panel that's still loading. */
+export function Loading() {
+  return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color="#fff" /></View>;
+}
+
+/** Empty state: art, a title whose last word is serif italic, a line of text, then actions. */
+export function EmptyState({ art, title, accent, body, children }: { art: ReactNode; title: string; accent: string; body: string; children?: ReactNode }) {
+  return (
+    <Rise style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 16 }}>
+      {art}
+      <Text style={{ fontFamily: font.semibold, fontSize: 22, color: '#fff', marginTop: 8 }}>
+        {title} <Text style={{ fontFamily: font.serifItalic, fontSize: 24, color: C.text2 }}>{accent}</Text>
+      </Text>
+      <Text style={[T.body, { textAlign: 'center' }]}>{body}</Text>
+      {children}
+    </Rise>
   );
 }
 

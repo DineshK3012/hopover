@@ -27,7 +27,7 @@ function Gate() {
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg }, animation: 'fade' }}>
       <Stack.Protected guard={active}>
-        <Stack.Screen name="index" />
+        <Stack.Screen name="(tabs)" />
         <Stack.Screen name="ready" />
         <Stack.Screen name="check-in" />
         <Stack.Screen name="zone" />
@@ -37,6 +37,7 @@ function Gate() {
         <Stack.Screen name="trip" />
         <Stack.Screen name="profile/[id]" />
         <Stack.Screen name="match" options={{ animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="chat/[id]" options={{ animation: 'slide_from_right' }} />
       </Stack.Protected>
       <Stack.Protected guard={!active}>
         <Stack.Screen name="onboarding" />

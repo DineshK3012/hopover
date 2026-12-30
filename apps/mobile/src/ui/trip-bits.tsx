@@ -4,7 +4,9 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { font, Glass, Mono, Rise, Small } from './kit';
 
-export const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+import { hhmm } from '@/lib/time';
+
+export { hhmm };
 export const mmss = (ms: number) => {
   const sec = Math.max(0, Math.ceil(ms / 1000));
   return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;

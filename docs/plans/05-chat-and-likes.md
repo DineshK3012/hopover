@@ -1,6 +1,6 @@
 # Plan: chat, chats list, likes inbox and tab bar
 
-Status: **draft, waiting for review**. Branch `feat/chat`. This becomes PR #5.
+Status: **approved and built**. Branch `feat/chat`. CI went first as PR #5; this is PR #6.
 
 ## 1. Requirements (from the backlog)
 

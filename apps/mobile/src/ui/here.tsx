@@ -11,6 +11,7 @@ import { discover, pass, reverify, type DeckCard, type LikeTarget } from '@/lib/
 import { Body, Btn, C, Chip, ErrorText, font, Glass, Icon, IconBtn, Label, Mono, Rise, Scene, Seg, Small, Verified } from './kit';
 import { LikeSheet } from './like-sheet';
 import { Radar } from './radar';
+import { useTabSpace } from './tab-bar';
 import { hmm, LeavingSoon } from './trip-bits';
 
 const STALE_MS = 12 * 60_000;   // re-check location well before the deck's 20-minute limit
@@ -22,6 +23,7 @@ const STALE_MS = 12 * 60_000;   // re-check location well before the deck's 20-m
 export function Here({ trip, leftMs, onHide, onEnd, busy }: {
   trip: MySession; leftMs: number; onHide: (hidden: boolean) => void; onEnd: () => void; busy: boolean;
 }) {
+  const tabSpace = useTabSpace();
   const [intent, setIntent] = useState<Intent>(trip.live_intents.includes('dating') ? 'dating' : 'networking');
   const [cards, setCards] = useState<DeckCard[] | null>(null);
   const [total, setTotal] = useState(0);
@@ -61,7 +63,7 @@ export function Here({ trip, leftMs, onHide, onEnd, busy }: {
 
   return (
     <Scene>
-      <View style={{ flex: 1, paddingTop: 56, paddingHorizontal: 12, paddingBottom: 30, gap: 10 }}>
+      <View style={{ flex: 1, paddingTop: 56, paddingHorizontal: 12, paddingBottom: tabSpace, gap: 10 }}>
         <TripBar trip={trip} leftMs={leftMs} onHide={() => onHide(!trip.hidden)} busy={busy} />
         <LeavingSoon leftMs={leftMs} until={new Date(trip.free_until)} />
         {trip.live_intents.length > 1 ? (
@@ -96,7 +98,7 @@ export function Here({ trip, leftMs, onHide, onEnd, busy }: {
         <LikeSheet to={card.profile_id} name={card.first_name} intent={intent} target={liking} onClose={() => setLiking(null)}
           onSent={(matchId) => {
             setLiking(null); next();
-            if (matchId) router.push({ pathname: '/match' as never, params: { name: card.first_name, photo: card.photo ?? '', intent, zone: card.zone_code } });
+            if (matchId) router.push({ pathname: '/match' as never, params: { match: matchId, name: card.first_name, photo: card.photo ?? '', intent, zone: card.zone_code } });
           }} />
       ) : null}
     </Scene>
