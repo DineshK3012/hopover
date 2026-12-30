@@ -10,7 +10,7 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "lint": "turbo run lint",
-    "check:agent": "turbo run typecheck test --output-logs=errors-only",
+    "check:agent": "turbo run typecheck test lint --output-logs=errors-only",
     "db:test": "bash supabase/tests/run.sh",
     "test-airport": "node supabase/scripts/test-airport.mjs",
     "test-people": "node supabase/scripts/test-people.mjs",

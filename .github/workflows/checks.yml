@@ -27,7 +27,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:agent
-      - run: pnpm lint --output-logs=errors-only
 
   database:
     name: Database tests

@@ -13,3 +13,6 @@ export const when = (iso: string, now = new Date()) => {
 /** "3 Dec", or "3 Dec 2026" with the year. */
 export const shortDate = (d: Date, withYear = false) =>
   d.toLocaleDateString('en-GB', withYear ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' });
+/** "14:02" at a given time zone (an airport's), whatever the phone is set to. */
+export const clockAt = (iso: string, tz?: string) =>
+  new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz });
