@@ -1,14 +1,14 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 
 import { goToNext, stepOf } from '@/lib/flow';
 import { profileOf, useMe } from '@/lib/me';
 import { setIntents } from '@/lib/onboarding';
-import { Btn, StepHeader } from '@/ui/kit';
+import { Btn, StepHeader, useBack } from '@/ui/kit';
 import { NetworkingEditor } from '@/ui/networking-editor';
 
 // Step 6 · kit board "Networking-details".
 export default function NetworkingStep() {
+  const back = useBack();
   const { me, refresh } = useMe();
   const dating = profileOf(me, 'dating');
   const [busy, setBusy] = useState(false);
@@ -21,7 +21,7 @@ export default function NetworkingStep() {
   }
   return (
     <NetworkingEditor saveTitle="Continue" onSaved={async () => goToNext(await refresh(), 'networking')}
-      header={<StepHeader step={stepOf('networking')} onBack={router.canGoBack() ? () => router.back() : undefined} />}
+      header={<StepHeader step={stepOf('networking')} onBack={back} />}
       extra={dating ? <Btn title="Do this later" kind="ghost" onPress={later} disabled={busy} /> : null} />
   );
 }

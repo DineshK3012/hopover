@@ -10,6 +10,8 @@ export type MyProfile = {
   can_help_with: string[]; looking_for: string[]; photos: number; prompts: number;
   /** "Profile 80%"; whether "Show me" is on; the main photo's storage key. */
   completeness: number; visible: boolean; main_photo: string | null;
+  /** Complete enough to go live (photos, prompts or role). */
+  ready: boolean;
 };
 
 /** "Who you'd like to meet" choices (sign-up and Edit profile). */
@@ -20,7 +22,9 @@ export const sameGenders = (a: Gender[] | null | undefined, b: Gender[]) => !!a 
 export type Me =
   | { has_account: false; age_blocked: boolean }
   | { has_account: true; state: 'onboarding' | 'active' | 'paused' | 'suspended' | 'banned' | 'deleting' | 'deleted';
-      first_name: string; age: number; house_rules_version: number | null; profiles: MyProfile[] };
+      first_name: string; age: number; house_rules_version: number | null;
+      /** The house rules reminder is due (last shown over 90 days ago). */
+      rules_due: boolean; profiles: MyProfile[] };
 
 type MeState = { me: Me | null; error: string | null; refresh: () => Promise<Me | null> };
 const MeContext = createContext<MeState>({ me: null, error: null, refresh: async () => null });

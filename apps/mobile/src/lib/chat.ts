@@ -130,7 +130,13 @@ export function openers(h: ChatHeader): string[] {
     : ['Where are you flying to?', 'Coffee before we board?'];
   return answer ? [`“${short(answer)}”, tell me more`, ...plain] : plain;
 }
-const short = (s: string) => (s.length > 28 ? `${s.slice(0, 26).trimEnd()}…` : s);
+// Cut at a word, never inside one ("Someone who reads the…", not "…the safe…").
+const short = (s: string) => {
+  if (s.length <= 28) return s;
+  const cut = s.slice(0, 27);
+  const at = cut.lastIndexOf(' ');
+  return `${(at > 10 ? cut.slice(0, at) : cut).replace(/[\s,.;:!?-]+$/, '')}…`;
+};
 
 /** A meetup card's line: the server sends a phrase without its subject ("suggested meeting at …"). */
 export const cardLine = (who: string, phrase: string | null) => `${who} ${phrase ?? 'sent a meetup card'}`;

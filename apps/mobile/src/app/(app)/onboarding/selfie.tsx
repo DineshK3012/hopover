@@ -2,13 +2,14 @@ import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import { stepOf } from '@/lib/flow';
-import { Body, Btn, C, Glass, Halo, Icon, Rise, Screen, Small, StepHeader, Title, Verified } from '@/ui/kit';
+import { Body, Btn, C, Glass, Halo, Icon, Rise, Screen, Small, StepHeader, Title, useBack, Verified } from '@/ui/kit';
 
 // Step 7 · kit board "Selfie-verify". The liveness check needs the vendor (HOP-028), so this test build
 // explains the step and lets people carry on; the badge stays off until the check exists.
 export default function SelfieStep() {
+  const back = useBack();
   return (
-    <Screen header={<StepHeader step={stepOf('selfie')} onBack={router.canGoBack() ? () => router.back() : undefined} />}
+    <Screen header={<StepHeader step={stepOf('selfie')} onBack={back} />}
       footer={<>
         <Btn title="Start check" disabled label="Start check, not available in this test build" />
         <Btn title="Do this later" kind="ghost" onPress={() => router.replace('/onboarding/location' as never)} />

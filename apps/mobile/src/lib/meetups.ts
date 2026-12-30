@@ -42,6 +42,9 @@ async function withFaces(m: Meetup | null): Promise<Meetup | null> {
 }
 
 export const meetupOptions = (match: string) => call<Place[]>('meetup_options', { p_match: match });
+/** For an empty sheet: whether anything is open now, and when the next place opens (airport time). */
+export const nextOpening = (match: string) =>
+  call<{ open_now: boolean | null; opens_at: string | null; tz: string } | null>('next_opening', { p_match: match });
 /** `inMinutes`: one of the place's slots (0, 15, 30). */
 export const proposeMeetup = (match: string, venue: string, inMinutes: number) =>
   call<Meetup>('propose_meetup', { p_match: match, p_venue: venue, p_starts_at: new Date(Date.now() + inMinutes * 60_000).toISOString() });

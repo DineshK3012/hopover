@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
@@ -6,7 +5,7 @@ import type { Intent } from '@/lib/api';
 import { goToNext, stepOf } from '@/lib/flow';
 import { profileOf, sameGenders, SHOW_ME, useMe, type Gender } from '@/lib/me';
 import { setIntents } from '@/lib/onboarding';
-import { Body, Btn, Check, Chip, ErrorText, font, Glass, Label, Note, Rise, Screen, Small, StepHeader, Tile, Title, type IconName } from '@/ui/kit';
+import { Body, Btn, Check, Chip, ErrorText, font, Glass, type IconName, Label, Note, Rise, Screen, Small, StepHeader, Tile, Title, useBack } from '@/ui/kit';
 
 const I_AM: { g: Gender; label: string }[] = [{ g: 'woman', label: 'Woman' }, { g: 'man', label: 'Man' }, { g: 'nonbinary', label: 'Non-binary' }];
 const OPTIONS: { intent: Intent; title: string; text: string; icon: IconName }[] = [
@@ -17,6 +16,7 @@ const OPTIONS: { intent: Intent; title: string; text: string; icon: IconName }[]
 // Step 3 · kit board "Intent". Dating also asks who you are and who you'd like to meet (matching needs it;
 // not on the kit board yet, styled with the kit's chips).
 export default function IntentStep() {
+  const back = useBack();
   const { me, refresh } = useMe();
   const dating = profileOf(me, 'dating');
   const [intents, setIntentsState] = useState<Intent[]>(() =>
@@ -40,7 +40,7 @@ export default function IntentStep() {
   }
 
   return (
-    <Screen header={<StepHeader step={stepOf('intent')} onBack={router.canGoBack() ? () => router.back() : undefined} />}
+    <Screen header={<StepHeader step={stepOf('intent')} onBack={back} />}
       footer={<Btn title="Continue" onPress={save} busy={busy} disabled={!ok} />}>
       <Rise style={{ marginTop: 32 }}><Title parts="What brings you here?" /></Rise>
       <Rise d={1}><Body style={{ marginTop: 10 }}>Pick one or both.</Body></Rise>

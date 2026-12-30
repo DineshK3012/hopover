@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, View } from 'react-native';
 
-import { meetupOptions, proposeMeetup, type Meetup, type Place } from '@/lib/meetups';
+import { meetupOptions, nextOpening, proposeMeetup, type Meetup, type Place } from '@/lib/meetups';
+import { clockAt } from '@/lib/time';
 
 import { Btn, C, Check, ErrorText, font, IconBtn, Label, Note, SheetFrame, Small, Tile, type IconName } from './kit';
 
@@ -22,16 +23,25 @@ export function MeetupSheet({ visible, match, onClose, onSent }: {
   );
 }
 
+function noPlaceReason(o: Awaited<ReturnType<typeof nextOpening>>): string | null {
+  if (!o) return null;
+  if (o.open_now) return 'Some places are open, but none fits both of your trips. For example, the meetup has to end 10 minutes before the first of you leaves.';
+  return o.opens_at ? `Places here are closed now. The first opens at ${clockAt(o.opens_at, o.tz)}.` : 'Places here are closed now.';
+}
+
 function Sheet({ match, onClose, onSent }: { match: string; onClose: () => void; onSent: (m: Meetup) => void }) {
   const [places, setPlaces] = useState<Place[] | null>(null);
   const [pick, setPick] = useState<string | null>(null);
   const [when, setWhen] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [why, setWhy] = useState<string | null>(null);
 
   useEffect(() => {
     meetupOptions(match).then((list) => {
       setPlaces(list);
+      // Nothing fits: say whether it's opening hours or the trips' time that rules places out.
+      if (!list.length) nextOpening(match).then((o) => setWhy(noPlaceReason(o))).catch(() => undefined);
       const first = list[0];
       if (first) { setPick(first.venue_id); setWhen(first.slots.includes(15) ? 15 : first.slots[0] ?? null); }
     }).catch((e: Error) => { setError(e.message); setPlaces([]); });
@@ -60,7 +70,7 @@ function Sheet({ match, onClose, onSent }: { match: string; onClose: () => void;
 
         {places === null ? <ActivityIndicator color="#fff" style={{ marginVertical: 30 }} />
           : places.length === 0 ? (
-            <Note icon="clock">No place fits both of your trips right now. Places must be open, and the meetup has to end 10 minutes before the first of you leaves.</Note>
+            <Note icon="clock">{why ?? 'No place fits both of your trips right now. Places must be open, and the meetup has to end 10 minutes before the first of you leaves.'}</Note>
           ) : (
             <>
               <Label>Where</Label>

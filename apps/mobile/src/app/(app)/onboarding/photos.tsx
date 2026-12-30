@@ -1,18 +1,18 @@
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
 import { goToNext, stepOf } from '@/lib/flow';
 import { useMe } from '@/lib/me';
-import { Body, Btn, Chip, Glass, Label, Mono, Note, Rise, Screen, StepHeader, Title } from '@/ui/kit';
+import { Body, Btn, Chip, Glass, Label, Mono, Note, Rise, Screen, StepHeader, Title, useBack } from '@/ui/kit';
 import { PhotoGrid } from '@/ui/photo-grid';
 
 // Step 4 · kit board "Photos": at least 3, up to 6; the first is the main photo.
 export default function PhotosStep() {
+  const back = useBack();
   const { refresh } = useMe();
   const [count, setCount] = useState(0);
   return (
-    <Screen header={<StepHeader step={stepOf('photos')} onBack={router.canGoBack() ? () => router.back() : undefined} />}
+    <Screen header={<StepHeader step={stepOf('photos')} onBack={back} />}
       footer={<Btn title="Continue" disabled={count < 3} onPress={async () => goToNext(await refresh(), 'photos')} />}>
       <Rise style={{ marginTop: 32 }}><Title parts="Add your photos" /></Rise>
       <Rise d={1} style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 12, marginTop: 10 }}>

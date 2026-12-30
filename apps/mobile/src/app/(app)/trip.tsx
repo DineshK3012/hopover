@@ -2,13 +2,12 @@ import { Redirect, router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 
+import { INTENT } from '@/lib/intents';
 import { nextMeetup, type Meetup } from '@/lib/meetups';
 import { openMeetup } from '@/lib/routes';
 import { useTrip } from '@/lib/use-trip';
 import { BackHeader, Btn, C, Chip, ErrorText, font, Glass, Icon, Label, Mono, Rise, Scene, Screen, Small, Title } from '@/ui/kit';
 import { hhmm, LeavingSoon, Ring } from '@/ui/trip-bits';
-
-const INTENT = { dating: { title: 'Dating', icon: 'like' }, networking: { title: 'Networking', icon: 'briefcase' } } as const;
 
 // Kit boards "Trip-pass", "Hide-me-active" (the hidden state) and "Leaving-soon" (the banner).
 export default function TripPass() {

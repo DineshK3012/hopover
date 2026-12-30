@@ -7,10 +7,11 @@ import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
 
 import type { Intent, MySession } from '@/lib/api';
 import { discover, pass, reverify, type DeckCard, type LikeTarget } from '@/lib/discovery';
+import { INTENT, INTENTS } from '@/lib/intents';
 
-import { Body, Btn, C, Chip, ErrorText, font, Glass, Icon, IconBtn, Label, Mono, Rise, Scene, Seg, Small, Verified } from './kit';
+import { Btn, C, Chip, EmptyState, ErrorText, font, Glass, Icon, IconBtn, Label, Mono, Rise, Scene, Seg, Small, Toast, Verified } from './kit';
 import { LikeSheet } from './like-sheet';
-import { Radar } from './radar';
+import { ModeSheet } from './mode-sheet';
 import { useTabSpace } from './tab-bar';
 import { hmm, LeavingSoon } from './trip-bits';
 
@@ -20,8 +21,8 @@ const STALE_MS = 12 * 60_000;   // re-check location well before the deck's 20-m
  * Kit board "Here" (and "Here-networking", "Empty-here", "Hide-me-active"): one traveller at a time,
  * pass or like. Tapping the card opens the full profile.
  */
-export function Here({ trip, leftMs, onHide, onEnd, busy }: {
-  trip: MySession; leftMs: number; onHide: (hidden: boolean) => void; onEnd: () => void; busy: boolean;
+export function Here({ trip, leftMs, onHide, onEnd, onReload, busy }: {
+  trip: MySession; leftMs: number; onHide: (hidden: boolean) => void; onEnd: () => void; onReload: () => void; busy: boolean;
 }) {
   const tabSpace = useTabSpace();
   const [picked, setIntent] = useState<Intent>(trip.live_intents.includes('dating') ? 'dating' : 'networking');
@@ -31,6 +32,9 @@ export function Here({ trip, leftMs, onHide, onEnd, busy }: {
   const [total, setTotal] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [liking, setLiking] = useState<LikeTarget | null>(null);
+  const [modes, setModes] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const hideToast = useCallback(() => setToast(null), []);
 
   // Refs, so the deck loads on focus or a mode change only (onEnd is a new function every render).
   const endRef = useRef(onEnd);
@@ -56,6 +60,7 @@ export function Here({ trip, leftMs, onHide, onEnd, busy }: {
   const card = cards?.[0];
   const next = () => setCards((c) => (c ? c.slice(1) : c));
   const other: Intent = intent === 'dating' ? 'networking' : 'dating';
+  const switchTo = (i: Intent) => { setCards(null); setIntent(i); };
 
   async function onPass() {
     if (!card) return;
@@ -66,19 +71,20 @@ export function Here({ trip, leftMs, onHide, onEnd, busy }: {
   return (
     <Scene>
       <View style={{ flex: 1, paddingTop: 56, paddingHorizontal: 12, paddingBottom: tabSpace, gap: 10 }}>
-        <TripBar trip={trip} leftMs={leftMs} onHide={() => onHide(!trip.hidden)} busy={busy} />
+        <TripBar trip={trip} leftMs={leftMs} onHide={() => onHide(!trip.hidden)} onModes={() => setModes(true)} busy={busy} />
         <LeavingSoon leftMs={leftMs} until={new Date(trip.free_until)} />
         {trip.live_intents.length > 1 ? (
-          <Seg label="Mode" value={intent} onChange={(v) => { setCards(null); setIntent(v); }}
-            options={[{ value: 'dating', label: 'Dating' }, { value: 'networking', label: 'Networking' }]} />
+          <Seg label="Mode" value={intent} onChange={switchTo}
+            options={INTENTS.map((i) => ({ value: i, label: INTENT[i].title }))} />
         ) : null}
 
         <View style={{ flex: 1, minHeight: 0 }}>
           {trip.hidden ? <Hidden onShow={() => onHide(false)} busy={busy} />
             : cards === null ? <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color="#fff" /></View>
             : card ? <Card key={card.profile_id} card={card} intent={intent} index={total - cards.length + 1} total={total} />
-            : <Empty zone={trip.zone_code} leftMs={leftMs} otherLive={trip.live_intents.includes(other)} other={other}
-                onOther={() => { setCards(null); setIntent(other); }} onRefresh={() => { setCards(null); void load(intent); }} />}
+            : <Empty zone={trip.zone_code} leftMs={leftMs} other={other}
+                onOther={() => (trip.live_intents.includes(other) ? switchTo(other) : setModes(true))}
+                onRefresh={() => { setCards(null); void load(intent); }} />}
         </View>
         {error && !trip.hidden ? <ErrorText>{error}</ErrorText> : null}
 
@@ -100,9 +106,18 @@ export function Here({ trip, leftMs, onHide, onEnd, busy }: {
         <LikeSheet to={card.profile_id} name={card.first_name} intent={intent} target={liking} onClose={() => setLiking(null)}
           onSent={(matchId) => {
             setLiking(null); next();
+            if (!matchId) setToast(intent === 'networking' ? 'Request sent' : 'Like sent');
             if (matchId) router.push({ pathname: '/match' as never, params: { match: matchId, name: card.first_name, photo: card.photo ?? '', intent, zone: card.zone_code } });
           }} />
       ) : null}
+      <ModeSheet visible={modes} live={trip.live_intents} onClose={() => setModes(false)}
+        onChanged={(live) => {
+          setModes(false); onReload();
+          // A mode just turned on is the one you wanted to see; a paused one falls back by itself.
+          const added = live.find((i) => !trip.live_intents.includes(i));
+          if (added) switchTo(added);
+        }} />
+      {toast ? <Toast text={toast} onHide={hideToast} /> : null}
     </Scene>
   );
 }
@@ -121,7 +136,7 @@ async function keepFresh(onEnd: () => void) {
   }
 }
 
-function TripBar({ trip, leftMs, onHide, busy }: { trip: MySession; leftMs: number; onHide: () => void; busy: boolean }) {
+function TripBar({ trip, leftMs, onHide, onModes, busy }: { trip: MySession; leftMs: number; onHide: () => void; onModes: () => void; busy: boolean }) {
   return (
     <Glass strong rim r={999} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, padding: 6, paddingLeft: 6 }}>
       <Pressable accessibilityRole="button" accessibilityLabel={`Trip pass, ${hmm(leftMs)} left`} onPress={() => router.push('/trip' as never)}
@@ -134,6 +149,7 @@ function TripBar({ trip, leftMs, onHide, busy }: { trip: MySession; leftMs: numb
           <Mono style={{ fontSize: 12, color: C.text2 }}>{trip.hidden ? 'hidden · ' : ''}{hmm(leftMs)} left</Mono>
         </View>
       </Pressable>
+      <IconBtn name="sliders" label={`Modes on this trip: ${trip.live_intents.map((i) => INTENT[i].title).join(' and ')}`} size={36} onPress={onModes} />
       <IconBtn name={trip.hidden ? 'eye' : 'eye-off'} label={busy ? 'Working' : trip.hidden ? 'Appear again' : 'Hide me'} size={36} onPress={onHide} />
     </Glass>
   );
@@ -184,18 +200,16 @@ function Stat({ k, v }: { k: string; v: string }) {
   );
 }
 
-function Empty({ zone, leftMs, otherLive, other, onOther, onRefresh }: {
-  zone: string; leftMs: number; otherLive: boolean; other: Intent; onOther: () => void; onRefresh: () => void;
+// Kit board "Empty-here": where you stand, then the two things you can do about it.
+function Empty({ zone, leftMs, other, onOther, onRefresh }: {
+  zone: string; leftMs: number; other: Intent; onOther: () => void; onRefresh: () => void;
 }) {
   return (
-    <Rise style={{ flex: 1, justifyContent: 'flex-end', gap: 10 }}>
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><Radar size={180} /></View>
-      <Text style={{ fontFamily: font.semibold, fontSize: 22, color: '#fff', textAlign: 'center' }}>You’ve seen everyone{'\n'}around Zone {zone}</Text>
-      <Body style={{ textAlign: 'center' }}>New travellers check in all the time. Look again in a few minutes.</Body>
-      <Small style={{ textAlign: 'center' }}>Your time left <Mono style={{ fontSize: 14 }}>{hmm(leftMs)}</Mono></Small>
-      <Btn title="Look again" icon="refresh" onPress={onRefresh} style={{ marginTop: 8 }} />
-      {otherLive ? <Btn title={`Try ${other === 'dating' ? 'Dating' : 'Networking'}`} icon={other === 'dating' ? 'like' : 'briefcase'} kind="glass" onPress={onOther} /> : null}
-    </Rise>
+    <EmptyState title={`You’ve seen everyone around Zone ${zone}`}
+      body={`New travellers check in all the time. You have ${hmm(leftMs)} left, so look again in a few minutes.`}>
+      <Btn title="Look again" icon="refresh" sm onPress={onRefresh} />
+      <Btn title={`Try ${INTENT[other].title}`} icon={INTENT[other].icon} kind="glass" sm onPress={onOther} />
+    </EmptyState>
   );
 }
 

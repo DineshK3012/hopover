@@ -28,6 +28,7 @@ const MESSAGES: Record<string, string> = {
   zone_not_in_terminal: "That area isn’t part of this terminal today. Pick another.",
   bad_free_window: 'Free time must end between 10 minutes and 6 hours from now.',
   no_intent: 'Choose Dating, Networking or both.',
+  profile_incomplete: 'Finish that profile first: photos, and prompts for Dating or your role for Networking.',
   account_not_active: 'Finish setting up your profile first.',
   not_authenticated: 'Please sign in again.',
 };
@@ -92,6 +93,12 @@ export async function setHidden(hidden: boolean): Promise<void> {
   const { error } = await supabase.rpc('set_hidden', { p_hidden: hidden });
   if (error) throw new Error(explain(error));
 }
+
+/** Which modes this trip is live in (the mode switch). Returns the modes now live. */
+export const setLiveIntents = (intents: Intent[]) => rpc<Intent[]>('set_live_intents', { p_intents: intents });
+
+/** "Got it" on the three-monthly house rules reminder. */
+export const ackRulesReminder = () => rpc<void>('ack_rules_reminder');
 
 /** Boarding is estimated at 30 minutes before departure until a schedule look-up exists (HOP-007). */
 export const boardingFor = (departsAt: Date) => new Date(departsAt.getTime() - 30 * 60_000);

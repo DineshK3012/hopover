@@ -2,19 +2,14 @@ import { router } from 'expo-router';
 import { Image } from 'expo-image';
 import { Text, View } from 'react-native';
 
-import { Body, Btn, C, font, Glass, Halo, Label, LiveDot, Mono, Rise, Screen, Title, Verified } from '@/ui/kit';
+import { Body, Btn, C, font, Glass, Halo, Label, LiveDot, Logo, Mono, Rise, Screen, Title, Verified } from '@/ui/kit';
 import { Flap } from '@/ui/tab-bar';
 
 // Kit board "Welcome": a trip pass with one traveller on it, the headline, two buttons, the legal line.
 export default function Welcome() {
   return (
     <Screen scroll={false}
-      header={<View style={{ flex: 1, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8 }}>
-        <View style={{ width: 22, height: 22, borderRadius: 7, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ fontFamily: font.semibold, fontSize: 14, color: '#000' }}>h</Text>
-        </View>
-        <Text style={{ fontFamily: font.semibold, fontSize: 16, letterSpacing: -0.3, color: '#fff' }}>hopover</Text>
-      </View>}
+      header={<View style={{ flex: 1, alignItems: 'center' }}><Logo size={22} /></View>}
       footer={<>
         <Btn title="Create account" onPress={() => router.push('/sign-in')} />
         <Btn title="I have an account" kind="glass" onPress={() => router.push('/sign-in')} />

@@ -31,10 +31,10 @@ export default function CheckinScan() {
         const fix = { lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: Math.round(pos.coords.accuracy ?? 999) };
         const where = await locate(fix);
         if (!alive) return;
-        if (!where) { setLines([{ text: 'Finding your terminal…', state: 'done' }]); setProblem('outside'); return; }
+        if (!where) { setLines([{ text: 'Location checked', state: 'done' }]); setProblem('outside'); return; }
         setDraft({ fix, where });
         setLines([
-          { text: 'Finding your terminal…', state: 'done' },
+          { text: 'Location found', state: 'done' },
           { text: `${where.terminal_name} · ${where.airport_iata}`, state: 'done' },
           { text: 'After security?', state: 'busy' },
         ]);
