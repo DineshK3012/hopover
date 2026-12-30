@@ -42,6 +42,10 @@ function Gate() {
         <Stack.Screen name="chat/[id]" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="meetup/[id]" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="checkin/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
+        <Stack.Screen name="report/[id]" options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="report-sent" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="blocked" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="my-reports" options={{ animation: 'slide_from_right' }} />
       </Stack.Protected>
       <Stack.Protected guard={!active}>
         <Stack.Screen name="onboarding" />

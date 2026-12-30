@@ -7,10 +7,10 @@ import { likeThing, openers, type ChatHeader, type Message } from '@/lib/chat';
 import { dayLabel, hhmm } from '@/lib/time';
 import { myPhotos } from '@/lib/onboarding';
 import { useThread, type Pending } from '@/lib/use-thread';
-import { BlockSheet } from '@/ui/block-sheet';
 import { openMeetup } from '@/lib/routes';
 import { MeetupBar, MeetupCard } from '@/ui/meetup-card';
 import { MeetupSheet } from '@/ui/meetup-sheet';
+import { SafetySheet } from '@/ui/safety-sheet';
 import { Avatar, C, Chip, ErrorText, font, Glass, Icon, IconBtn, Label, Loading, Mono, Note, Rise, Scene, Small, Verified } from '@/ui/kit';
 
 // Kit boards "Chat-thread" and "Chat-new-match" (HOP-070, part of HOP-063).
@@ -18,7 +18,7 @@ export default function Chat() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { header, messages, pending, theirRead, error, write, retry, meetup, refreshMeetup, showMeetup } = useThread(id);
   const [text, setText] = useState('');
-  const [blocking, setBlocking] = useState(false);
+  const [safety, setSafety] = useState(false);
   const [suggesting, setSuggesting] = useState(false);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const back = () => (router.canGoBack() ? router.back() : router.replace('/chats' as never));
@@ -44,7 +44,7 @@ export default function Chat() {
     <Scene>
       <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          <Top header={header} onBack={back} onSafety={() => setBlocking(true)}
+          <Top header={header} onBack={back} onSafety={() => setSafety(true)}
             onMeetup={header.open ? () => (meetup?.state === 'confirmed' ? openMeetup(meetup.meetup_id) : setSuggesting(true)) : undefined} />
           {empty ? <NewMatch header={header} onPick={setText} />
             : (
@@ -72,8 +72,8 @@ export default function Chat() {
       </SafeAreaView>
       <MeetupSheet visible={suggesting} match={id} onClose={() => setSuggesting(false)}
         onSent={(m) => { setSuggesting(false); showMeetup(m); }} />
-      <BlockSheet visible={blocking} profileId={header.profile_id} name={header.first_name} photo={header.photoUrl}
-        onClose={() => setBlocking(false)} onBlocked={() => { setBlocking(false); router.replace('/chats' as never); }} />
+      <SafetySheet visible={safety} onClose={() => setSafety(false)} matchId={id} profileId={header.profile_id}
+        name={header.first_name} photo={header.photoUrl} />
     </Scene>
   );
 }
@@ -99,7 +99,7 @@ function Top({ header, onBack, onSafety, onMeetup }: { header: ChatHeader; onBac
         </View>
       </Pressable>
       {onMeetup ? <IconBtn name="coffee" label="Meetup" onPress={onMeetup} /> : null}
-      <IconBtn name="shield" label={`Safety: block ${header.first_name}`} onPress={onSafety} />
+      <IconBtn name="shield" label="Safety" onPress={onSafety} />
     </View>
   );
 }

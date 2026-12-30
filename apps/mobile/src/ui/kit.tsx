@@ -3,7 +3,7 @@ import { color as C, font, radius, silver, silverSoft, type as T } from '@hopove
 import MaskedView from '@react-native-masked-view/masked-view';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useState, type ComponentRef, type ComponentType, type ReactElement, type ReactNode, type Ref } from 'react';
+import { Children, useState, type ComponentRef, type ComponentType, type ReactElement, type ReactNode, type Ref } from 'react';
 import {
   ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
   type StyleProp, type TextInputProps, type TextStyle, type ViewStyle,
@@ -390,6 +390,38 @@ export function SheetFrame({ onClose, children, style }: { onClose: () => void; 
         {children}
       </Glass>
     </KeyboardAvoidingView>
+  );
+}
+
+/** A glass card of rows split by hairlines (blocked people, your reports). */
+export function GlassList({ children }: { children: ReactNode }) {
+  return (
+    <Glass r={20} style={{ paddingHorizontal: 14 }}>
+      {Children.toArray(children).map((c, i) => <View key={i} style={{ borderTopWidth: i ? 1 : 0, borderColor: C.line1 }}>{c}</View>)}
+    </Glass>
+  );
+}
+
+/** One list row: optional lead (avatar, icon), a title, a line under it, and something on the right. */
+export function ListRow({ lead, title, sub, right }: { lead?: ReactNode; title: string; sub?: ReactNode; right?: ReactNode }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 }}>
+      {lead}
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontFamily: font.semibold, fontSize: 15, color: '#fff' }}>{title}</Text>
+        {typeof sub === 'string' ? <Text style={{ fontFamily: font.mono, fontSize: 12, color: C.text3 }}>{sub}</Text> : sub}
+      </View>
+      {right}
+    </View>
+  );
+}
+
+/** A round glass disc with an icon, for empty states. */
+export function CircleIcon({ name, size = 56 }: { name: IconName; size?: number }) {
+  return (
+    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: C.glass2, alignItems: 'center', justifyContent: 'center' }}>
+      <Icon name={name} size={size * 0.43} />
+    </View>
   );
 }
 
