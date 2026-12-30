@@ -55,3 +55,20 @@ export function ClosedAccount() {
     </Screen>
   );
 }
+
+/** A suspended or banned account sees only this. Suspensions end on their own after 7 days. */
+export function RestrictedAccount() {
+  const { me } = useMe();
+  const banned = me && me.has_account && me.state === 'banned';
+  return (
+    <Screen footer={<Btn title="Sign out" kind="glass" onPress={() => void supabase.auth.signOut()} />}>
+      <Rise style={{ marginTop: 60, gap: 14 }}>
+        <Tile icon="shield-alert" size={64} />
+        <Title parts={banned ? 'This account is closed' : 'Your account is on hold'} />
+        <Body>{banned
+          ? 'It broke Hopover’s house rules, so it can’t be used again. If you think this is a mistake, contact Hopover support.'
+          : 'Our safety team suspended it for 7 days after a report. It turns back on by itself when the time is up.'}</Body>
+      </Rise>
+    </Screen>
+  );
+}

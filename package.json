@@ -14,7 +14,8 @@
     "db:test": "bash supabase/tests/run.sh",
     "test-airport": "node supabase/scripts/test-airport.mjs",
     "test-people": "node supabase/scripts/test-people.mjs",
-    "db:reset": "supabase db reset"
+    "db:reset": "supabase db reset",
+    "add-staff": "node supabase/scripts/add-staff.mjs"
   },
   "devDependencies": {
     "turbo": "^2",
