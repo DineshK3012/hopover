@@ -65,7 +65,7 @@ export default function CheckinScan() {
             </Glass>
           </Rise>
         ) : undefined}>
-      <Rise d={1} style={{ marginTop: 24 }}><Title parts={['Check in to\nyour ', { silver: 'airport' }]} /></Rise>
+      <Rise d={1} style={{ marginTop: 24 }}><Title parts={['Check in to\nyour ', 'airport']} /></Rise>
       <Rise d={2}><Small style={{ marginTop: 8 }}>Hopover only works once we know you’re really here.</Small></Rise>
       <View style={{ flex: 1, minHeight: 0, alignItems: 'center', justifyContent: 'center', gap: 16 }}>
         <Rise d={2} style={{ alignItems: 'center', justifyContent: 'center' }}>

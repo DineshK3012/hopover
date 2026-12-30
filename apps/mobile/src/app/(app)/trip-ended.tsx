@@ -42,7 +42,7 @@ export default function TripEnded() {
             </View>
           </Rise>
         ) : null}
-        <Rise d={1} style={{ marginTop: 28 }}><Title parts={[{ silver: 'Trip ended' }]} size="display" /></Rise>
+        <Rise d={1} style={{ marginTop: 28 }}><Title parts={['Trip ended']} size="display" /></Rise>
         <Rise d={2}>
           <Body style={{ marginTop: 8 }}>{trip ? `${trip.terminal_name} · thanks for travelling kindly.` : 'Thanks for travelling kindly.'}</Body>
         </Rise>

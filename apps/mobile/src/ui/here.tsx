@@ -205,7 +205,7 @@ function Hidden({ onShow, busy }: { onShow: () => void; busy: boolean }) {
       <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: C.glass2, alignItems: 'center', justifyContent: 'center' }}>
         <Icon name="eye-off" size={24} />
       </View>
-      <Text style={{ fontFamily: font.semibold, fontSize: 24, color: '#fff' }}>You’re <Text style={{ fontFamily: font.serifItalic, fontSize: 26, color: C.text2 }}>hidden</Text></Text>
+      <Text style={{ fontFamily: font.semibold, fontSize: 24, color: '#fff' }}>You’re hidden</Text>
       <Small style={{ textAlign: 'center' }}>No one new can see you, and you can’t browse while hidden.</Small>
       <Btn title="Appear again" icon="eye" onPress={onShow} busy={busy} sm style={{ marginTop: 6 }} />
     </Glass>

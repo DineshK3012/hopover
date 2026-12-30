@@ -3,7 +3,7 @@ import { Text, View } from 'react-native';
 
 import { useMe, type MyProfile } from '@/lib/me';
 import { signPhotos } from '@/lib/photos';
-import { openCheckIn, openEditProfile, openMyReports, openSafety, openSettings, openTrip } from '@/lib/routes';
+import { openCheckIn, openEditProfile, openHelp, openMyReports, openPrivacy, openSafety, openSettings, openTrip } from '@/lib/routes';
 import { useSettings } from '@/lib/settings';
 import { useTabs } from '@/lib/tabs';
 import { ActionRow, Avatar, Btn, Chip, font, Glass, GlassList, Label, Rise, Screen, Small, Tile, Verified } from '@/ui/kit';
@@ -76,11 +76,11 @@ export default function You() {
 
       <Rise d={3} style={{ marginTop: 20 }}>
         <GlassList>
-          <ActionRow icon="lock" title="Privacy centre" sub="Coming soon: what others see, and your consents" />
+          <ActionRow icon="lock" title="Privacy centre" sub="What others see, and your consents" onPress={openPrivacy} />
           <ActionRow icon="shield-check" title="Safety centre" sub="Tips, Hide me, emergency" onPress={openSafety} />
           <ActionRow icon="flag" title="Your reports" sub="What happened to reports you made" onPress={openMyReports} />
           <ActionRow icon="settings" title="Settings" sub="Discovery, notifications, account" onPress={openSettings} />
-          <ActionRow icon="help" title="Help" sub="Coming soon: questions and support" />
+          <ActionRow icon="help" title="Help" sub="Questions and support" onPress={openHelp} />
         </GlassList>
       </Rise>
     </Screen>

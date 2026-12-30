@@ -36,9 +36,12 @@ export default function EditProfile() {
   }, [intent, tab]);
   useFocusEffect(load);
 
-  const switcher = mine.length > 1 ? (
-    <Seg label="Which profile" value={intent} onChange={(v) => { setP(null); setCard(null); setIntent(v); }}
-      options={[{ value: 'dating', label: 'Dating' }, { value: 'networking', label: 'Networking' }]} />
+  // Which profile is a title-level choice (the header), so the one segmented control is Edit / Preview.
+  const other: Intent = intent === 'dating' ? 'networking' : 'dating';
+  const label = (i: Intent) => (i === 'dating' ? 'Dating' : 'Networking');
+  const switcher = mine.includes(other) ? (
+    <Chip title={label(other)} icon={other === 'dating' ? 'like' : 'briefcase'} h={34}
+      onPress={() => { setP(null); setCard(null); setIntent(other); }} />
   ) : null;
   const tabs = <Seg label="Edit or preview" value={tab} onChange={setTab}
     options={[{ value: 'edit', label: 'Edit' }, { value: 'preview', label: 'Preview' }]} />;
@@ -53,11 +56,12 @@ export default function EditProfile() {
             <Note icon="lock">Gate, seat and flight are never shown.</Note>
           </ProfileView>
         ) : error ? <View style={{ flex: 1, justifyContent: 'center', padding: 24 }}><ErrorText>{error}</ErrorText></View> : <Loading />}
-        <SafeAreaView edges={['top']} style={{ position: 'absolute', left: 0, right: 0, top: 0, paddingHorizontal: 16, gap: 10 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 6 }}>
+        {/* A solid bar, so the controls stay readable over any photo. */}
+        <SafeAreaView edges={['top']} style={{ position: 'absolute', left: 0, right: 0, top: 0, paddingHorizontal: 12 }}>
+          <Glass strong r={999} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, padding: 6, marginTop: 6 }}>
             <IconBtn name="chev-left" label="Back" size={40} onPress={() => router.back()} />
             <View style={{ flex: 1 }}>{tabs}</View>
-          </View>
+          </Glass>
         </SafeAreaView>
       </Scene>
     );
@@ -65,14 +69,14 @@ export default function EditProfile() {
 
   const net = intent === 'networking';
   return (
-    <Screen header={<BackHeader onBack={() => router.back()} title="Edit profile" />}>
-      <Rise style={{ marginTop: 12, gap: 10 }}>{tabs}{switcher}</Rise>
+    <Screen header={<BackHeader onBack={() => router.back()} title={`${label(intent)} profile`} right={switcher ?? undefined} />}>
+      <Rise style={{ marginTop: 12 }}>{tabs}</Rise>
       {error ? <View style={{ marginTop: 16 }}><ErrorText>{error}</ErrorText></View> : null}
       {!p ? <View style={{ marginTop: 40 }}><Loading /></View> : (
         <>
           <Rise d={1} style={{ marginTop: 24 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 }}>
-              <Label>Photos · tap one to change it</Label><Mono style={{ fontSize: 13 }}>{photoCount}/{net ? 3 : 6}</Mono>
+              <Label>Photos</Label><Mono style={{ fontSize: 13 }}>{photoCount}/{net ? 3 : 6}</Mono>
             </View>
             <PhotoGrid key={intent} intent={intent} slots={net ? 3 : 6} onChange={() => void refresh()} />
           </Rise>

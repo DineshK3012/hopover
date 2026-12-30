@@ -195,7 +195,7 @@ function NewMatch({ header, onPick }: { header: ChatHeader; onPick: (t: string) 
           <View style={{ marginLeft: -12 }}><Avatar uri={header.photoUrl} size={52} /></View>
         </View>
         <Text style={{ fontFamily: font.semibold, fontSize: 22, color: '#fff' }}>
-          You and {header.first_name} <Text style={{ fontFamily: font.serifItalic, fontSize: 24, color: C.text2 }}>{header.intent === 'networking' ? 'connected' : 'matched'}</Text>
+          You and {header.first_name} {header.intent === 'networking' ? 'connected' : 'matched'}
         </Text>
         {header.together_min != null && header.zone_code
           ? <Chip title={`~${Math.max(5, Math.round(header.together_min / 5) * 5)} min together in Zone ${header.zone_code}`} icon="clock" mono style={{ alignSelf: 'center' }} /> : null}

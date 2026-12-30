@@ -59,7 +59,7 @@ export default function SafetyCentre() {
         <Tile icon="shield-check" size={52} />
         <View style={{ flex: 1 }}>
           <Text style={{ fontFamily: font.semibold, fontSize: 24, letterSpacing: -0.5, color: '#fff' }}>
-            Meet <Text style={{ fontFamily: font.serifItalic, fontSize: 26, color: C.text2 }}>safely</Text>, every trip
+            Meet safely, every trip
           </Text>
           <Small>Public places inside security. Help is one tap away.</Small>
         </View>

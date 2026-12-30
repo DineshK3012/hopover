@@ -39,7 +39,7 @@ export default function Verify() {
 
   return (
     <Screen header={<BackHeader onBack={() => router.back()} />} footer={<Btn title="Verify" onPress={() => verify(code)} busy={busy} disabled={code.length !== 6} />}>
-      <Rise d={1} style={{ marginTop: 32 }}><Title parts={['Enter the ', { silver: '6-digit' }, ' code']} /></Rise>
+      <Rise d={1} style={{ marginTop: 32 }}><Title parts={['Enter the ', '6-digit', ' code']} /></Rise>
       <Rise d={2} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10, flexWrap: 'wrap' }}>
         <Body>Sent to</Body><Mono style={{ fontSize: 16 }}>{phone ? maskPhone(phone) : ''}</Mono>
         <Btn title="Change" kind="ghost" sm onPress={() => router.back()} style={{ marginLeft: -4 }} />

@@ -56,7 +56,7 @@ export default function Likes() {
             onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} />}>
           {error ? <View style={{ marginBottom: 12 }}><ErrorText>{error}</ErrorText></View> : null}
           {rows === null ? <Loading />
-            : list.length === 0 ? <Empty tab={tab} live={!!trip} />
+            : list.length === 0 ? <Empty tab={tab} live={!!trip} zone={trip?.zone_code} />
             : (
               <>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
@@ -111,19 +111,12 @@ function Card({ row, mine, d }: { row: Row; mine: boolean; d: number }) {
   );
 }
 
-function Empty({ tab, live }: { tab: 'in' | 'out'; live: boolean }) {
+function Empty({ tab, live, zone }: { tab: 'in' | 'out'; live: boolean; zone?: string }) {
   return (
-    <EmptyState title={tab === 'in' ? 'No likes' : 'Nothing sent'} accent="yet"
-      body={!live ? 'Check in at the airport to see who likes you on this trip.'
-        : tab === 'in' ? 'Nobody has liked you on this trip so far. That’s normal in the first few minutes after check-in.'
-        : 'People you like on this trip show up here until they like you back or one of you leaves.'}
-      art={(
-        <View style={{ width: 84, height: 84, borderRadius: 42, borderWidth: 1, borderColor: C.line2, alignItems: 'center', justifyContent: 'center' }}>
-          <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: C.glass2, alignItems: 'center', justifyContent: 'center' }}>
-            <Icon name="like" size={22} />
-          </View>
-        </View>
-      )}>
+    <EmptyState inset={8} title={!live ? 'No likes on this trip' : tab === 'in' ? 'No likes yet' : 'You haven’t liked anyone yet'}
+      body={!live ? 'Check in at the airport to see who likes you while you’re there.'
+        : tab === 'in' ? `Nobody in Zone ${zone} has liked you so far. That’s normal in the first minutes after check-in; liking someone first often helps.`
+        : 'People you like show up here until they like you back or one of you leaves.'}>
       <GoButton live={live} />
     </EmptyState>
   );

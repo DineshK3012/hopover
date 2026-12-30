@@ -78,6 +78,13 @@ export function PhotoGrid({ intent, slots = 6, onChange }: { intent: Intent; slo
                 </View>
               ) : null}
               {main ? <View style={{ position: 'absolute', left: 8, bottom: 8 }}><Chip title="Main" on h={24} /></View> : null}
+              {photo && busyAt !== i ? (
+                // a visible cue that the photo can be changed (the actions are behind a tap)
+                <View pointerEvents="none" style={{ position: 'absolute', right: 8, top: 8, width: 28, height: 28, borderRadius: 14,
+                  alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: C.line2 }}>
+                  <Icon name="edit" size={14} />
+                </View>
+              ) : null}
             </Pressable>
           );
         })}

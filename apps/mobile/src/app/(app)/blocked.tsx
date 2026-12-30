@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 
 import { blockedPeople, unblock, type Blocked } from '@/lib/safety';
 import { shortDate } from '@/lib/time';
-import { BackHeader, Btn, C, CircleIcon, EmptyState, ErrorText, font, GlassList, ListRow, Loading, Rise, Screen, Small, Title } from '@/ui/kit';
+import { BackHeader, Btn, C, EmptyState, ErrorText, font, GlassList, ListRow, Loading, Rise, Screen, Small, Title } from '@/ui/kit';
 
 // Kit board "Blocked people" (HOP-090). Photos stay closed after a block, so rows show initials.
 export default function BlockedPeople() {
@@ -26,8 +26,7 @@ export default function BlockedPeople() {
       <Rise d={1}><Small style={{ marginTop: 6 }}>They can’t see you on any trip, in either mode. Unblocking doesn’t notify them.</Small></Rise>
       {error ? <View style={{ marginTop: 12 }}><ErrorText>{error}</ErrorText></View> : null}
       {rows === null ? <Loading /> : rows.length === 0 ? (
-        <EmptyState title="No one" accent="blocked" body="Block someone from their profile or a chat and they’ll show up here."
-          art={<CircleIcon name="block" />} />
+        <EmptyState title="You haven’t blocked anyone" body="Block someone from their profile or a chat. They can’t see you or message you, and they’ll show up here." />
       ) : (
         <Rise d={2} style={{ marginTop: 18 }}>
           <GlassList>
