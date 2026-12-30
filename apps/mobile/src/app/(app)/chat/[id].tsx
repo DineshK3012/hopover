@@ -8,14 +8,18 @@ import { dayLabel, hhmm } from '@/lib/time';
 import { myPhotos } from '@/lib/onboarding';
 import { useThread, type Pending } from '@/lib/use-thread';
 import { BlockSheet } from '@/ui/block-sheet';
+import { openMeetup } from '@/lib/routes';
+import { MeetupBar, MeetupCard } from '@/ui/meetup-card';
+import { MeetupSheet } from '@/ui/meetup-sheet';
 import { Avatar, C, Chip, ErrorText, font, Glass, Icon, IconBtn, Label, Loading, Mono, Note, Rise, Scene, Small, Verified } from '@/ui/kit';
 
 // Kit boards "Chat-thread" and "Chat-new-match" (HOP-070, part of HOP-063).
 export default function Chat() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { header, messages, pending, theirRead, error, write, retry } = useThread(id);
+  const { header, messages, pending, theirRead, error, write, retry, meetup, refreshMeetup, showMeetup } = useThread(id);
   const [text, setText] = useState('');
   const [blocking, setBlocking] = useState(false);
+  const [suggesting, setSuggesting] = useState(false);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const back = () => (router.canGoBack() ? router.back() : router.replace('/chats' as never));
 
@@ -40,21 +44,24 @@ export default function Chat() {
     <Scene>
       <SafeAreaView style={{ flex: 1 }} edges={['top', 'bottom']}>
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          <Top header={header} onBack={back} onSafety={() => setBlocking(true)} />
+          <Top header={header} onBack={back} onSafety={() => setBlocking(true)}
+            onMeetup={header.open ? () => (meetup?.state === 'confirmed' ? openMeetup(meetup.meetup_id) : setSuggesting(true)) : undefined} />
           {empty ? <NewMatch header={header} onPick={setText} />
             : (
               <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 12, paddingVertical: 12, gap: 6 }}
                 onContentSizeChange={() => scroll.current?.scrollToEnd({ animated: false })} keyboardDismissMode="interactive">
                 <MatchedOn header={header} />
                 <Day iso={messages[0]?.created_at ?? pending[0]!.created_at} />
-                {messages.map((m, i) => (
-                  <Bubble key={m.seq} m={m} stamp={stampAfter(messages, i)}
-                    seen={m === lastMine && pending.length === 0 ? (theirRead >= m.seq ? 'Seen' : 'Sent') : null} />
+                {messages.map((m, i) => (m.kind === 'meetup_card'
+                  ? <MeetupCard key={m.seq} m={m} current={meetup} name={header.first_name} onChange={() => setSuggesting(true)} onRefresh={refreshMeetup} />
+                  : <Bubble key={m.seq} m={m} stamp={stampAfter(messages, i)}
+                      seen={m === lastMine && pending.length === 0 ? (theirRead >= m.seq ? 'Seen' : 'Sent') : null} />
                 ))}
                 {pending.map((p) => <PendingBubble key={p.client_id} p={p} onRetry={header.open ? () => void retry(p) : undefined} />)}
               </ScrollView>
             )}
           {error ? <View style={{ paddingHorizontal: 12, paddingBottom: 6 }}><ErrorText>{error}</ErrorText></View> : null}
+          {header.open && !empty ? <MeetupBar current={meetup} onSuggest={() => setSuggesting(true)} /> : null}
           {header.open ? <Composer value={text} onChange={setText} onSend={send} name={empty ? header.first_name : undefined} />
             : (
               <Glass r={20} style={{ marginHorizontal: 12, marginBottom: 8, padding: 14 }}>
@@ -63,13 +70,15 @@ export default function Chat() {
             )}
         </KeyboardAvoidingView>
       </SafeAreaView>
+      <MeetupSheet visible={suggesting} match={id} onClose={() => setSuggesting(false)}
+        onSent={(m) => { setSuggesting(false); showMeetup(m); }} />
       <BlockSheet visible={blocking} profileId={header.profile_id} name={header.first_name} photo={header.photoUrl}
         onClose={() => setBlocking(false)} onBlocked={() => { setBlocking(false); router.replace('/chats' as never); }} />
     </Scene>
   );
 }
 
-function Top({ header, onBack, onSafety }: { header: ChatHeader; onBack: () => void; onSafety: () => void }) {
+function Top({ header, onBack, onSafety, onMeetup }: { header: ChatHeader; onBack: () => void; onSafety: () => void; onMeetup?: () => void }) {
   const net = header.intent === 'networking';
   const sub = [net ? 'Networking' : 'Dating', header.open ? (header.free_label ? `${header.free_label} left` : null) : 'ended'].filter(Boolean).join(' · ');
   return (
@@ -89,6 +98,7 @@ function Top({ header, onBack, onSafety }: { header: ChatHeader; onBack: () => v
           </View>
         </View>
       </Pressable>
+      {onMeetup ? <IconBtn name="coffee" label="Meetup" onPress={onMeetup} /> : null}
       <IconBtn name="shield" label={`Safety: block ${header.first_name}`} onPress={onSafety} />
     </View>
   );
@@ -134,7 +144,7 @@ function stampAfter(list: Message[], i: number): string | null {
 }
 
 function Bubble({ m, stamp, seen }: { m: Message; stamp: string | null; seen: 'Seen' | 'Sent' | null }) {
-  const body = m.kind === 'text' ? m.body : 'Sent a card. Cards arrive in a later update.';
+  const body = m.body ?? '';
   return (
     <View style={{ alignItems: m.mine ? 'flex-end' : 'flex-start' }}>
       <View accessible accessibilityLabel={`${m.mine ? 'You' : 'They'}: ${body}`}

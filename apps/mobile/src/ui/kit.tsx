@@ -377,6 +377,22 @@ export function Avatar({ uri, size, label, ring = true }: { uri?: string; size: 
   );
 }
 
+/**
+ * The bottom sheet's frame (like, connect, meetup): dimmed backdrop that closes it, a solid glass panel
+ * with a grabber, lifted above the keyboard. Put it inside a <Modal transparent animationType="slide">.
+ */
+export function SheetFrame({ onClose, children, style }: { onClose: () => void; children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  return (
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'flex-end' }}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.6)' }]} onPress={onClose} />
+      <Glass strong rim r={30} style={[{ margin: 10, marginBottom: 28, padding: 18, gap: 14, backgroundColor: C.bg }, style]}>
+        <View style={{ alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: C.line3, marginTop: -6 }} />
+        {children}
+      </Glass>
+    </KeyboardAvoidingView>
+  );
+}
+
 /** Centred spinner for a screen or panel that's still loading. */
 export function Loading() {
   return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color="#fff" /></View>;

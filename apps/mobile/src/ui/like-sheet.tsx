@@ -1,11 +1,11 @@
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Modal, Text, View } from 'react-native';
 
 import type { Intent } from '@/lib/api';
 import { sendLike, type LikeTarget } from '@/lib/discovery';
 
-import { Btn, C, Chip, ErrorText, Field, font, Glass, IconBtn, Label, Mono, Note, Small } from './kit';
+import { Btn, C, Chip, ErrorText, Field, font, Glass, IconBtn, Label, Mono, Note, SheetFrame, Small } from './kit';
 
 const PURPOSES = [
   { value: 'advice', label: 'Advice' },
@@ -49,10 +49,7 @@ function Sheet({ to, name, intent, target, onClose, onSent }: {
 
   const what = target.kind === 'prompt' ? 'prompt' : target.kind === 'photo' ? 'photo' : 'profile';
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'flex-end' }}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.6)' }]} onPress={onClose} />
-      <Glass strong rim r={30} style={{ margin: 10, marginBottom: 28, padding: 18, gap: 14, backgroundColor: C.bg }}>
-        <View style={{ alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: C.line3, marginTop: -6 }} />
+    <SheetFrame onClose={onClose}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <Text accessibilityRole="header" style={{ fontFamily: font.semibold, fontSize: 18, color: '#fff' }}>
             {net ? `Connect with ${name}` : `Like ${name}’s ${what}`}
@@ -95,7 +92,6 @@ function Sheet({ to, name, intent, target, onClose, onSent }: {
         {error ? <ErrorText>{error}</ErrorText> : null}
         <Btn title={net ? 'Send request' : 'Send like'} icon={net ? 'send' : 'like'} onPress={() => send(true)} busy={busy === 'note'} disabled={!!busy || !note.trim()} />
         <Btn title={net ? 'Send without a note' : 'Like without a note'} kind="ghost" onPress={() => send(false)} busy={busy === 'plain'} disabled={!!busy} />
-      </Glass>
-    </KeyboardAvoidingView>
+    </SheetFrame>
   );
 }

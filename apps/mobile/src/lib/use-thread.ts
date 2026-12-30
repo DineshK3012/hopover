@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
 import { chatHeader, isClosed, isFinal, listen, markRead, sendMessage, thread, type ChatHeader, type Message } from './chat';
+import { currentMeetup, type Meetup } from './meetups';
 
 const POLL_MS = 15_000;   // fallback while the chat is in front, if a Realtime hint is lost (docs/05 §3)
 
@@ -24,6 +25,9 @@ export function useThread(matchId: string) {
   const [pending, setPending] = useState<Pending[]>([]);
   const [theirRead, setTheirRead] = useState(0);
   const [error, setError] = useState<string | null>(null);
+  /** The chat's open meetup (suggested or confirmed), refreshed whenever a meetup card arrives. */
+  const [meetup, setMeetup] = useState<Meetup | null>(null);
+  const refreshMeetup = useCallback(() => { currentMeetup(matchId).then(setMeetup).catch(() => undefined); }, [matchId]);
   const lastSeq = useRef(0);
   const myRead = useRef(0);
   const side = useRef<'lo' | 'hi' | null>(null);
@@ -33,6 +37,7 @@ export function useThread(matchId: string) {
 
   const merge = useCallback((rows: Message[]) => {
     if (!rows.length) return;
+    if (rows.some((r) => r.kind === 'meetup_card')) refreshMeetup();
     lastSeq.current = Math.max(lastSeq.current, ...rows.map((r) => r.seq));
     const confirmed = new Set(rows.flatMap((r) => (r.client_id ? [r.client_id] : [])));
     setMessages((cur) => {
@@ -43,7 +48,7 @@ export function useThread(matchId: string) {
     // Sending moves the sender's read cursor (api.send_message), so a reply means they've seen up to it.
     const theirs = rows.filter((r) => !r.mine).map((r) => r.seq);
     if (theirs.length) setTheirRead((r) => Math.max(r, ...theirs));
-  }, []);
+  }, [refreshMeetup]);
 
   // Marks what's on screen as read, only while the chat is in front.
   const readUpTo = useCallback(() => {
@@ -63,7 +68,7 @@ export function useThread(matchId: string) {
       // filled by the next fetch.
       const r = await sendMessage(matchId, p.client_id, p.body);
       const before = lastSeq.current;
-      merge([{ seq: r.seq, mine: true, kind: 'text', body: p.body, created_at: r.created_at, client_id: p.client_id }]);
+      merge([{ seq: r.seq, mine: true, kind: 'text', body: p.body, created_at: r.created_at, client_id: p.client_id, payload: null }]);
       if (r.seq > before + 1) merge(await thread(matchId, before));
     } catch (e) {
       mark(p.client_id, isFinal(e) ? 'failed' : 'offline');
@@ -115,5 +120,5 @@ export function useThread(matchId: string) {
     void send(p);
   }, [send]);
 
-  return { header, messages, pending, theirRead, error, write, retry: send };
+  return { header, messages, pending, theirRead, error, write, retry: send, meetup, refreshMeetup, showMeetup: setMeetup };
 }
