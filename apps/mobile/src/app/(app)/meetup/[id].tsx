@@ -4,7 +4,6 @@ import { Alert, Text, View } from 'react-native';
 
 import { listen } from '@/lib/chat';
 import { acceptMeetup, cancelMeetup, meetup as getMeetup, type Meetup, type MeetupState } from '@/lib/meetups';
-import { useMe } from '@/lib/me';
 import { openChat } from '@/lib/routes';
 import { hhmm } from '@/lib/time';
 import { Avatar, BackHeader, Btn, C, Chip, ErrorText, font, Glass, Icon, Loading, Mono, Rise, Screen, Small } from '@/ui/kit';
@@ -21,8 +20,6 @@ export default function MeetupScreen() {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<null | 'accept' | 'cancel'>(null);
   const [sharing, setSharing] = useState(false);
-  const { me } = useMe();
-  const myName = me && me.has_account ? me.first_name : 'I';
 
   const load = useCallback(() => { getMeetup(id).then((x) => { setM(x); setError(null); }).catch((e: Error) => setError(e.message)); }, [id]);
   useFocusEffect(useCallback(() => { Promise.resolve().then(load); }, [load]));
@@ -96,7 +93,7 @@ export default function MeetupScreen() {
         </Glass>
       </Rise>
       {error ? <View style={{ marginTop: 12 }}><ErrorText>{error}</ErrorText></View> : null}
-      <ShareSheet visible={sharing} meetup={m} myName={myName} onClose={() => setSharing(false)} />
+      <ShareSheet visible={sharing} meetup={m} onClose={() => setSharing(false)} />
     </Screen>
   );
 }

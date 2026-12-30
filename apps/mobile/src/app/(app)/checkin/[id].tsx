@@ -1,9 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
-import { Linking, Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { useScrollToEndOnKeyboard } from '@/lib/keyboard';
+import { openEmergency } from '@/lib/routes';
 import { meetup as getMeetup, meetupCheckin, type Meetup, type Outcome } from '@/lib/meetups';
 import { Avatar, Btn, C, Chip, ErrorText, Field, font, Icon, IconBtn, Label, Loading, Note, Rise, Screen, Small, Title, type IconName } from '@/ui/kit';
 
@@ -46,7 +47,7 @@ export default function Checkin() {
     const unsafe = sent === 'unsafe';
     return (
       <Screen footer={<>
-        {unsafe ? <Btn title="Call 112" icon="alert-circle" kind="danger" onPress={() => Linking.openURL('tel:112')} /> : null}
+        {unsafe ? <Btn title="Emergency 112" icon="alert-circle" kind="danger" onPress={openEmergency} /> : null}
         <Btn title="Done" onPress={close} />
       </>}>
         <Rise style={{ marginTop: 60, gap: 12 }}>

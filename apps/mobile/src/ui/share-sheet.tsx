@@ -2,6 +2,7 @@ import * as Clipboard from 'expo-clipboard';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Modal, Share, Text, View } from 'react-native';
 
+import { useMe } from '@/lib/me';
 import { myShare, shareMeetup, stopSharing, type Meetup } from '@/lib/meetups';
 import { clockAt } from '@/lib/time';
 
@@ -11,15 +12,17 @@ import { Avatar, Btn, C, Chip, ErrorText, font, Glass, IconBtn, Label, LiveDot, 
  * Kit board "Share-meetup" (HOP-082): a link for someone you trust. It goes out through the phone's own
  * share sheet (WhatsApp, Messages…), so the app needs no access to contacts.
  */
-export function ShareSheet({ visible, meetup, myName, onClose }: { visible: boolean; meetup: Meetup; myName: string; onClose: () => void }) {
+export function ShareSheet({ visible, meetup, onClose }: { visible: boolean; meetup: Meetup; onClose: () => void }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      {visible ? <Sheet meetup={meetup} myName={myName} onClose={onClose} /> : null}
+      {visible ? <Sheet meetup={meetup} onClose={onClose} /> : null}
     </Modal>
   );
 }
 
-function Sheet({ meetup: m, myName, onClose }: { meetup: Meetup; myName: string; onClose: () => void }) {
+function Sheet({ meetup: m, onClose }: { meetup: Meetup; onClose: () => void }) {
+  const { me } = useMe();
+  const myName = me && me.has_account ? me.first_name : 'I';
   // undefined while loading; null when no link is on. Opening the sheet only looks: a link is turned on by
   // Copy or Share, never by opening it.
   const [url, setUrl] = useState<string | null | undefined>(undefined);
