@@ -12,6 +12,7 @@ import Animated, { FadeInUp } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Defs, Ellipse, LinearGradient as SvgLinear, RadialGradient, Rect, Stop } from 'react-native-svg';
 
+import { useReducedMotion } from '@/lib/settings';
 import { Icon, type IconName } from './icon';
 
 export { C, font, radius };
@@ -70,7 +71,8 @@ export function Screen({ header, footer, children, scroll = true, scrollRef, bot
 
 /** Staggered fade-up entrance (.in-up .d1–.d5). */
 export function Rise({ d = 0, children, style }: { d?: number; children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  return <Animated.View entering={FadeInUp.duration(520).delay(d * 70)} style={style}>{children}</Animated.View>;
+  const still = useReducedMotion();
+  return <Animated.View entering={still ? undefined : FadeInUp.duration(520).delay(d * 70)} style={style}>{children}</Animated.View>;
 }
 
 // ---------------------------------------------------------------- headers
@@ -281,7 +283,7 @@ export function Field(props: TextInputProps & { label?: string; hint?: ReactNode
   return (
     <View style={{ gap: 8 }}>
       {label ? <Text style={T.label}>{label}</Text> : null}
-      <TextInput placeholderTextColor={C.text3} selectionColor="#fff" {...rest}
+      <TextInput placeholderTextColor={C.text3} selectionColor="#fff" accessibilityLabel={label} {...rest}
         onFocus={(e) => { setFocus(true); rest.onFocus?.(e); }} onBlur={(e) => { setFocus(false); rest.onBlur?.(e); }}
         style={[s.input, big && s.inputBig, mono && { fontFamily: font.mono, fontSize: 20 }, center && { textAlign: 'center' }, focus && { backgroundColor: C.glass2 }, style]} />
       {hint}

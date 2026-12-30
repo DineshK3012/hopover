@@ -18,7 +18,8 @@ export type ProfileCard = {
   profile_id: string; intent: Intent; first_name: string;
   /** You're already matched with them (so there's nothing to like or pass). */
   matched: boolean; age: number | null; headline: string | null; home_city: string | null;
-  verified: boolean; zone_code: string; zone_label: string; side: 'landside' | 'airside'; free_label: string;
+  /** Where they are now; null on your own preview when you're not checked in. */
+  verified: boolean; zone_code: string | null; zone_label: string | null; side: 'landside' | 'airside' | null; free_label: string | null;
   role_title: string | null; industry: string | null; company: string | null; can_help_with: string[]; looking_for: string[];
   photos: { id: string; key: string; version: number; url?: string }[];
   prompts: { id: string; version: number; label: string; answer: string }[];
@@ -32,7 +33,8 @@ export type LikeTarget =
 
 const MESSAGES: Record<string, string> = {
   no_live_session: 'Your trip has ended. Check in again to see who’s here.',
-  intent_not_live: 'That mode isn’t on for this trip.',
+  intent_not_live: 'That mode isn’t on for this trip. If you hid it, turn on “Show me” in Settings.',
+  profile_hidden: 'Your profile for this mode is hidden. Turn on “Show me” in Settings to send likes.',
   no_profile_for_intent: 'Set up that profile first.',
   not_available: 'They’re no longer around.',
   daily_like_cap: 'That’s a lot of likes for one day. Try again tomorrow.',
@@ -47,11 +49,13 @@ export async function discover(intent: Intent): Promise<DeckCard[]> {
   return rows.map((r) => ({ ...r, photo: r.main_photo ? urls.get(r.main_photo) : undefined }));
 }
 
-export async function profileCard(id: string): Promise<ProfileCard> {
-  const card = await call<ProfileCard>('profile_card', { p_profile: id });
+/** Adds signed links to a card's photos (someone's card, or your own preview). */
+export async function signCard(card: ProfileCard): Promise<ProfileCard> {
   const urls = await signPhotos(card.photos.map((p) => p.key));
   return { ...card, photos: card.photos.map((p) => ({ ...p, url: urls.get(p.key) })) };
 }
+
+export const profileCard = (id: string) => call<ProfileCard>('profile_card', { p_profile: id }).then(signCard);
 
 /** Returns the match id when they had already liked you back. */
 export async function sendLike(to: string, target: LikeTarget, note: string, purpose?: string): Promise<string | null> {

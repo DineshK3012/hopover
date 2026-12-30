@@ -4,14 +4,11 @@ import { Pressable, Text, View } from 'react-native';
 
 import type { Intent } from '@/lib/api';
 import { goToNext, stepOf } from '@/lib/flow';
-import { profileOf, useMe, type Gender } from '@/lib/me';
+import { profileOf, sameGenders, SHOW_ME, useMe, type Gender } from '@/lib/me';
 import { setIntents } from '@/lib/onboarding';
 import { Body, Btn, Check, Chip, ErrorText, font, Glass, Label, Note, Rise, Screen, Small, StepHeader, Tile, Title, type IconName } from '@/ui/kit';
 
 const I_AM: { g: Gender; label: string }[] = [{ g: 'woman', label: 'Woman' }, { g: 'man', label: 'Man' }, { g: 'nonbinary', label: 'Non-binary' }];
-const SHOW_ME: { v: Gender[]; label: string }[] = [
-  { v: ['woman'], label: 'Women' }, { v: ['man'], label: 'Men' }, { v: ['woman', 'man', 'nonbinary', 'other'], label: 'Everyone' },
-];
 const OPTIONS: { intent: Intent; title: string; text: string; icon: IconName }[] = [
   { intent: 'dating', title: 'Dating', text: 'Meet someone for a coffee, a chat, or more.', icon: 'like' },
   { intent: 'networking', title: 'Networking', text: 'Swap ideas with people in your field.', icon: 'briefcase' },
@@ -78,7 +75,7 @@ export default function IntentStep() {
           </View>
           <Label style={{ marginTop: 10 }}>Show me</Label>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-            {SHOW_ME.map((o) => <Chip key={o.label} title={o.label} h={38} on={JSON.stringify(showMe) === JSON.stringify(o.v)} onPress={() => setShowMe(o.v)} />)}
+            {SHOW_ME.map((o) => <Chip key={o.label} title={o.label} h={38} on={sameGenders(showMe, o.v)} onPress={() => setShowMe(o.v)} />)}
           </View>
           <Note icon="lock" style={{ marginTop: 4 }}>Used only to match you. Never shown on your profile.</Note>
         </Rise>

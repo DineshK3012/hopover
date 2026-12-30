@@ -24,7 +24,9 @@ export function Here({ trip, leftMs, onHide, onEnd, busy }: {
   trip: MySession; leftMs: number; onHide: (hidden: boolean) => void; onEnd: () => void; busy: boolean;
 }) {
   const tabSpace = useTabSpace();
-  const [intent, setIntent] = useState<Intent>(trip.live_intents.includes('dating') ? 'dating' : 'networking');
+  const [picked, setIntent] = useState<Intent>(trip.live_intents.includes('dating') ? 'dating' : 'networking');
+  // A mode can leave the trip (Show me turned off in Settings), so fall back to one that's still live.
+  const intent: Intent = trip.live_intents.includes(picked) ? picked : (trip.live_intents[0] ?? picked);
   const [cards, setCards] = useState<DeckCard[] | null>(null);
   const [total, setTotal] = useState(0);
   const [error, setError] = useState<string | null>(null);

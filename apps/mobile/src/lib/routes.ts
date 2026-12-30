@@ -10,3 +10,11 @@ export const leaveToChats = () => { router.dismissAll(); router.navigate('/chats
 export const openEmergency = () => router.push('/emergency' as never);
 export const openSafety = () => router.push('/safety' as never);
 export const openBlocked = () => router.push('/blocked' as never);
+export const openEditPrompts = (intent: 'dating' | 'networking') => router.push({ pathname: '/edit-prompts' as never, params: { intent } });
+export const openEditNetworking = () => router.push('/edit-networking' as never);
+export const openMyReports = () => router.push('/my-reports' as never);
+export const openTrip = () => router.push('/trip' as never);
+export const openCheckIn = () => router.push('/check-in' as never);
+export const openSettings = () => router.push('/settings' as never);
+export const openEditProfile = (intent: 'dating' | 'networking', tab: 'edit' | 'preview' = 'edit') =>
+  router.push({ pathname: '/edit-profile' as never, params: { intent, tab } });

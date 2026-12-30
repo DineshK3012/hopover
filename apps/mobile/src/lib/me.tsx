@@ -8,7 +8,15 @@ export type MyProfile = {
   intent: Intent; gender: Gender | null; show_me: Gender[] | null;
   role_title: string | null; industry: string | null; company_name: string | null; show_company: boolean;
   can_help_with: string[]; looking_for: string[]; photos: number; prompts: number;
+  /** "Profile 80%"; whether "Show me" is on; the main photo's storage key. */
+  completeness: number; visible: boolean; main_photo: string | null;
 };
+
+/** "Who you'd like to meet" choices (sign-up and Edit profile). */
+export const SHOW_ME: { v: Gender[]; label: string }[] = [
+  { v: ['woman'], label: 'Women' }, { v: ['man'], label: 'Men' }, { v: ['woman', 'man', 'nonbinary', 'other'], label: 'Everyone' },
+];
+export const sameGenders = (a: Gender[] | null | undefined, b: Gender[]) => !!a && a.length === b.length && b.every((g) => a.includes(g));
 export type Me =
   | { has_account: false; age_blocked: boolean }
   | { has_account: true; state: 'onboarding' | 'active' | 'paused' | 'suspended' | 'banned' | 'deleting' | 'deleted';

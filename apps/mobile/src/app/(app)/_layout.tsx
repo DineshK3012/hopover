@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
 import { MeProvider, useMe } from '@/lib/me';
+import { SettingsProvider } from '@/lib/settings';
 import { supabase } from '@/lib/supabase';
 import { useSafetyCheckin } from '@/lib/use-safety-checkin';
 import { Btn, ErrorText, Scene, Screen } from '@/ui/kit';
@@ -48,6 +49,10 @@ function Gate() {
         <Stack.Screen name="my-reports" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="emergency" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="safety" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="settings" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="edit-profile" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="edit-prompts" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="edit-networking" options={{ animation: 'slide_from_right' }} />
       </Stack.Protected>
       <Stack.Protected guard={!active}>
         <Stack.Screen name="onboarding" />
@@ -59,7 +64,9 @@ function Gate() {
 export default function AppLayout() {
   return (
     <MeProvider>
-      <Gate />
+      <SettingsProvider>
+        <Gate />
+      </SettingsProvider>
     </MeProvider>
   );
 }
