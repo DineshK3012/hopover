@@ -5,6 +5,7 @@ import { ActivityIndicator, View } from 'react-native';
 
 import { MeProvider, useMe } from '@/lib/me';
 import { supabase } from '@/lib/supabase';
+import { useSafetyCheckin } from '@/lib/use-safety-checkin';
 import { Btn, ErrorText, Scene, Screen } from '@/ui/kit';
 
 function Gate() {
@@ -12,6 +13,7 @@ function Gate() {
   const segments = useSegments();
   const active = !!me && me.has_account && me.state === 'active';
   const inOnboarding = segments.includes('onboarding' as never);
+  useSafetyCheckin(active);
   // The guards hide screens but don't move you, so send people to the right side of the app.
   // Finishing sign-up lands on the kit's "You're ready" screen.
   useEffect(() => {
@@ -38,6 +40,8 @@ function Gate() {
         <Stack.Screen name="profile/[id]" />
         <Stack.Screen name="match" options={{ animation: 'fade', gestureEnabled: false }} />
         <Stack.Screen name="chat/[id]" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="meetup/[id]" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="checkin/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
       </Stack.Protected>
       <Stack.Protected guard={!active}>
         <Stack.Screen name="onboarding" />

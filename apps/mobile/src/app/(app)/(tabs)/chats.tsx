@@ -4,7 +4,7 @@ import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useAuth } from '@/lib/auth';
-import { chats, listen, when, type ChatRow } from '@/lib/chat';
+import { cardLine, chats, listen, when, type ChatRow } from '@/lib/chat';
 import { useTabs } from '@/lib/tabs';
 import { Avatar, Btn, C, EmptyState, ErrorText, font, Glass, Icon, Label, Loading, Mono, Rise, Scene, Title } from '@/ui/kit';
 import { GoButton } from '@/ui/go-button';
@@ -71,7 +71,9 @@ function Section({ title, right, children }: { title: string; right?: string; ch
 
 function Row({ row, d, earlier }: { row: ChatRow; d: number; earlier?: boolean }) {
   const preview = row.last_body
-    ? `${row.last_mine ? 'You: ' : ''}${row.last_kind === 'text' ? row.last_body : 'Sent a card'}`
+    ? row.last_kind === 'text'
+      ? `${row.last_mine ? 'You: ' : ''}${row.last_body}`
+      : cardLine(row.last_mine ? 'You' : row.first_name, row.last_body)
     : row.open ? `New match. Say hi to ${row.first_name}` : 'No messages';
   const right = earlier ? `${row.airport ?? ''} · ${when(row.last_at)}` : !row.open ? 'Ended' : row.free_label ?? when(row.last_at);
   const unread = row.unread > 0;

@@ -31,7 +31,11 @@ export type ChatHeader = {
   photoUrl?: string;
 };
 
-export type Message = { seq: number; mine: boolean; kind: string; body: string | null; created_at: string; client_id: string | null };
+export type Message = {
+  seq: number; mine: boolean; kind: 'text' | 'meetup_card' | string; body: string | null; created_at: string; client_id: string | null;
+  /** Cards: which meetup and version, and what happened ('proposed' | 'changed' | 'confirmed' | 'cancelled'). */
+  payload: { meetup_id?: string; version?: number; event?: string } | null;
+};
 
 export type LikeRow = {
   like_id: string; profile_id: string; first_name: string; age: number | null; verified: boolean; photo: string | null;
@@ -127,3 +131,6 @@ export function openers(h: ChatHeader): string[] {
   return answer ? [`“${short(answer)}”, tell me more`, ...plain] : plain;
 }
 const short = (s: string) => (s.length > 28 ? `${s.slice(0, 26).trimEnd()}…` : s);
+
+/** A meetup card's line: the server sends a phrase without its subject ("suggested meeting at …"). */
+export const cardLine = (who: string, phrase: string | null) => `${who} ${phrase ?? 'sent a meetup card'}`;

@@ -1,6 +1,9 @@
-import { Redirect, router } from 'expo-router';
+import { Redirect, router, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 
+import { nextMeetup, type Meetup } from '@/lib/meetups';
+import { openMeetup } from '@/lib/routes';
 import { useTrip } from '@/lib/use-trip';
 import { BackHeader, Btn, C, Chip, ErrorText, font, Glass, Icon, Label, Mono, Rise, Scene, Screen, Small, Title } from '@/ui/kit';
 import { hhmm, LeavingSoon, Ring } from '@/ui/trip-bits';
@@ -82,6 +85,7 @@ export default function TripPass() {
           )}
         </Glass>
       </Rise>
+      <NextMeetup />
       <Rise d={3}><Label style={{ textAlign: 'center', marginTop: 16, fontFamily: font.regular }}>Others see your zone and a time range. Never your gate, seat or flight.</Label></Rise>
       {error ? <View style={{ marginTop: 16 }}><ErrorText>{error}</ErrorText></View> : null}
     </Screen>
@@ -96,3 +100,17 @@ function Fact({ k, v }: { k: string; v: React.ReactNode }) {
   );
 }
 
+// Your next confirmed meetup on this trip, one tap from the pass.
+function NextMeetup() {
+  const [m, setM] = useState<Meetup | null>(null);
+  useFocusEffect(useCallback(() => { nextMeetup().then(setM).catch(() => undefined); }, []));
+  if (!m) return null;
+  return (
+    <Rise d={2}>
+      <Glass r={20} style={{ marginTop: 14 }}>
+        <Btn title={`Meetup with ${m.other.first_name} · ${m.venue.name} · ${hhmm(new Date(m.starts_at))}`} icon="coffee" kind="ghost"
+          onPress={() => openMeetup(m.meetup_id)} />
+      </Glass>
+    </Rise>
+  );
+}

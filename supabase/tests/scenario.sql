@@ -22,6 +22,9 @@ insert into partner.offers (id, partner_id, scope, title, terms, value_type, val
   '15% off for two','Dine-in, one per meetup','percent',15, tstzrange(now()-interval '1 day', now()+interval '30 days'),
   '{"type":"flat","inr":20}','live');
 insert into partner.offer_venues values ('f0000000-0000-0000-0000-000000000001','e0000000-0000-0000-0000-000000000001');
+-- open all day, so accepting the meetup doesn't depend on the time the test runs
+insert into geo.venue_hours (venue_id, dow, opens, closes)
+  select 'e0000000-0000-0000-0000-000000000001', d, '00:00', '23:59:59' from generate_series(0, 6) d;
 
 -- people: Mila (woman, likes men), Ryan (man, likes women), one cashier
 insert into auth.users (id, aud, role, email) values
