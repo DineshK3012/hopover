@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 
 import { useMe } from '@/lib/me';
+import { openBlocked, openSafety } from '@/lib/routes';
 import { supabase } from '@/lib/supabase';
 import { useTabs } from '@/lib/tabs';
 import { Btn, C, font, Glass, Icon, Label, Note, Rise, Screen, Small, Title } from '@/ui/kit';
@@ -39,7 +40,8 @@ export default function You() {
       </Rise>
       <Rise d={3} style={{ marginTop: 18, gap: 10 }}>
         <Label>Safety</Label>
-        <Btn title="Blocked people" icon="block" kind="glass" onPress={() => router.push('/blocked' as never)} />
+        <Btn title="Safety centre" icon="shield-check" kind="glass" onPress={openSafety} />
+        <Btn title="Blocked people" icon="block" kind="glass" onPress={openBlocked} />
         <Btn title="Your reports" icon="flag" kind="glass" onPress={() => router.push('/my-reports' as never)} />
       </Rise>
       <Rise d={4} style={{ marginTop: 22 }}>

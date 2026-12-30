@@ -46,6 +46,8 @@ function Gate() {
         <Stack.Screen name="report-sent" options={{ gestureEnabled: false }} />
         <Stack.Screen name="blocked" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="my-reports" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="emergency" options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="safety" options={{ animation: 'slide_from_right' }} />
       </Stack.Protected>
       <Stack.Protected guard={!active}>
         <Stack.Screen name="onboarding" />

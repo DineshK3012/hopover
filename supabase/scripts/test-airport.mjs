@@ -33,6 +33,7 @@ function psql(sql) {
 
 const remove = `
 delete from geo.venues v using geo.zones z where v.zone_id = z.id and z.terminal_id = '${TERMINAL_ID}';
+delete from geo.help_desks h using geo.zones z where h.zone_id = z.id and z.terminal_id = '${TERMINAL_ID}';
 delete from trip.sessions where terminal_id = '${TERMINAL_ID}';
 delete from geo.gates where terminal_id = '${TERMINAL_ID}';
 delete from geo.walk_times w using geo.zones z where w.from_zone = z.id and z.terminal_id = '${TERMINAL_ID}';
@@ -88,6 +89,9 @@ const venueSql = venues.map(([zc, name, cat, landmark], i) => `insert into geo.v
   values ('7e570000-0000-4000-8000-0000000002${i}0', ${zoneId(zc)}, '${name}', '${cat}', '${landmark}');
 insert into geo.venue_hours (venue_id, dow, opens, closes)
   select '7e570000-0000-4000-8000-0000000002${i}0', d, '05:00', '23:30' from generate_series(0, 6) d;`).join('\n');
+// Help desks for the Emergency screen: police in B, information in A (no phone numbers: test data only).
+const deskSql = [['B', 'airport_police', 'by security, next to the bookshop'], ['A', 'info', 'opposite gate A2']]
+  .map(([zc, kind, landmark]) => `insert into geo.help_desks (zone_id, kind, landmark) values (${zoneId(zc)}, '${kind}', '${landmark}');`).join('\n');
 const walkSql = zones.flatMap((a) => zones.map((b) => `insert into geo.walk_times values (${zoneId(a.code)}, ${zoneId(b.code)}, ${a.code === b.code ? 2 : 6});`)).join('\n');
 
 psql(`
@@ -101,8 +105,9 @@ insert into geo.terminals (id, airport_id, code, name, geofence, source, confide
 ${zoneSql}
 ${gateSql}
 ${venueSql}
+${deskSql}
 ${walkSql}
 commit;
 `);
-console.log('Test airport ZZT created: 1 terminal, zones A–D (A, B domestic; C, D international), 12 gates, 5 venues.');
+console.log('Test airport ZZT created: 1 terminal, zones A–D (A, B domestic; C, D international), 12 gates, 5 venues, 2 help desks.');
 console.log('It is a 500 m square around the point you gave. Remove it with: pnpm test-airport --remove');

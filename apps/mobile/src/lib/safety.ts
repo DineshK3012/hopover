@@ -1,5 +1,6 @@
 // Report, unmatch and blocked people (HOP-091, HOP-073, HOP-090). Reporting never tells the other person.
 import { rpc } from './api';
+import { supabase } from './supabase';
 
 export type Reason = 'fake_profile' | 'inappropriate_messages' | 'unsafe' | 'under_18' | 'images_of_me' | 'spam_selling' | 'other';
 /** The kit's six reasons plus "uses my photos" (FR-08.2, 08.7). */
@@ -30,3 +31,24 @@ export const myReports = () => call<MyReport[]>('my_reports');
 export const unmatch = (matchId: string) => call<void>('unmatch', { p_match: matchId });
 export const blockedPeople = () => call<Blocked[]>('blocked_people');
 export const unblock = (blockId: string) => call<void>('unblock', { p_block: blockId });
+
+export type HelpDesk = {
+  kind: 'airport_police' | 'info' | 'medical' | string; landmark: string; zone_code: string; walk_min: number; phone: string | null;
+  country: string; emergency_number: string | null;
+};
+// The last desk seen is kept on the phone (localStorage is backed by SQLite here), so the Emergency
+// screen still shows it with no signal, even after a restart. Cleared on sign-out.
+const DESK_KEY = 'hopover.helpDesk';
+supabase.auth.onAuthStateChange((event) => { if (event === 'SIGNED_OUT') localStorage.removeItem(DESK_KEY); });
+const savedDesk = (): HelpDesk | null => { try { return JSON.parse(localStorage.getItem(DESK_KEY) ?? 'null') as HelpDesk | null; } catch { return null; } };
+
+/** The nearest help desk for your trip (police first), or the last one seen when offline. */
+export async function helpDesk(): Promise<HelpDesk | null> {
+  try {
+    const d = (await call<HelpDesk[]>('help_desk'))[0] ?? null;
+    if (d) localStorage.setItem(DESK_KEY, JSON.stringify(d)); else localStorage.removeItem(DESK_KEY);
+    return d;
+  } catch { return savedDesk(); }
+}
+export const deskName = (d: HelpDesk) =>
+  d.kind === 'airport_police' ? 'Airport police help desk' : d.kind === 'medical' ? 'Medical desk' : 'Information desk';

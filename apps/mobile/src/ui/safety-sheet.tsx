@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { Alert, Linking, Modal, Pressable, Text, View } from 'react-native';
+import { Alert, Modal, Pressable, Text, View } from 'react-native';
 
 import { setHidden } from '@/lib/api';
-import { leaveToChats, openReport } from '@/lib/routes';
+import { leaveToChats, openEmergency, openReport, openSafety } from '@/lib/routes';
 import { unmatch } from '@/lib/safety';
 
 import { BlockSheet } from './block-sheet';
@@ -31,12 +31,7 @@ export function SafetySheet({ visible, onClose, matchId, profileId, name, photo 
       } },
     ]);
   }
-  function emergency() {
-    Alert.alert('Call 112?', 'This calls emergency services.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Call 112', style: 'destructive', onPress: () => { void Linking.openURL('tel:112'); } },
-    ]);
-  }
+  const emergency = () => { onClose(); openEmergency(); };
   const report = () => { onClose(); openReport(profileId, name); };
 
   return (
@@ -69,6 +64,11 @@ export function SafetySheet({ visible, onClose, matchId, profileId, name, photo 
             </View>
           </Pressable>
           {error ? <ErrorText>{error}</ErrorText> : null}
+          <Pressable accessibilityRole="button" onPress={() => { onClose(); openSafety(); }}
+            style={{ flexDirection: 'row', alignSelf: 'center', alignItems: 'center', gap: 6, padding: 8 }}>
+            <Small style={{ color: '#fff' }}>Safety centre</Small>
+            <Icon name="chev-right" size={14} color={C.text2} />
+          </Pressable>
         </SheetFrame>
         <BlockSheet visible={blocking} profileId={profileId} name={name} photo={photo}
           onClose={() => setBlocking(false)} onBlocked={() => { setBlocking(false); onClose(); leaveToChats(); }} />

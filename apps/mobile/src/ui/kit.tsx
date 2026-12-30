@@ -416,6 +416,21 @@ export function ListRow({ lead, title, sub, right }: { lead?: ReactNode; title: 
   );
 }
 
+/** A tappable row with an icon tile, a title, a line under it and a chevron (safety tools, emergency). */
+export function ActionRow({ icon, title, sub, right, onPress, style }: {
+  icon: IconName; title: string; sub: string; right?: ReactNode; onPress?: () => void; style?: StyleProp<ViewStyle>;
+}) {
+  return (
+    // Only a tappable row is one accessible element; otherwise its parts (like a switch) stay reachable.
+    <Pressable accessible={!!onPress} accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityLabel={onPress ? `${title}. ${sub}` : undefined} disabled={!onPress} onPress={onPress}
+      style={({ pressed }) => [style, pressed && { opacity: 0.7 }]}>
+      <ListRow lead={<Tile icon={icon} size={36} />} title={title} sub={<Text style={T.small}>{sub}</Text>}
+        right={right ?? (onPress ? <Icon name="chev-right" size={18} color={C.text3} /> : null)} />
+    </Pressable>
+  );
+}
+
 /** A round glass disc with an icon, for empty states. */
 export function CircleIcon({ name, size = 56 }: { name: IconName; size?: number }) {
   return (
