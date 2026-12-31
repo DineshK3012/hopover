@@ -10,7 +10,6 @@ const DB = process.env.SUPABASE_DB_CONTAINER ?? 'supabase_db_hopover';
 const PARTNER = '7e570000-0000-4000-8000-000000000300';
 const venue = (i) => `7e570000-0000-4000-8000-0000000002${i}0`;   // test-airport.mjs: 0 Café North, 1 Bookshop, 2 Coffee Bar
 const offer = (i) => `7e570000-0000-4000-8000-00000000031${i}`;
-const COUNTER = '7e570000-0000-4000-8000-000000000400';   // a cashier for the counter page: counter@example.test
 
 const psql = (sql) => execFileSync('docker', ['exec', '-i', DB, 'psql', '-q', '-tA', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres', '-d', 'postgres'],
   { input: sql, encoding: 'utf8' });
@@ -22,6 +21,7 @@ delete from partner.redemptions r using partner.vouchers v where r.voucher_id = 
 delete from partner.vouchers where offer_id in (select id from partner.offers where partner_id = '${PARTNER}');
 delete from partner.offers where partner_id = '${PARTNER}';
 delete from partner.partner_users where partner_id = '${PARTNER}';
+delete from partner.invites where partner_id = '${PARTNER}';
 update geo.venues set partner_id = null where partner_id = '${PARTNER}';
 delete from partner.partners where id = '${PARTNER}';`;
 
@@ -46,8 +46,6 @@ insert into partner.offers (id, partner_id, scope, title, terms, value_type, val
  ('${offer(3)}', '${PARTNER}', 'traveller', '10% off any book', 'Not on magazines. One per traveller.', 'percent', 10, 200, ${valid}, '{"type":"percent","pct":5}', 'live', false, 1);
 insert into partner.offer_venues values
  ('${offer(1)}', '${venue(0)}'), ('${offer(1)}', '${venue(2)}'), ('${offer(2)}', '${venue(0)}'), ('${offer(3)}', '${venue(1)}');
-insert into auth.users (id, aud, role, email, email_confirmed_at, instance_id)
-values ('${COUNTER}', 'authenticated', 'authenticated', 'counter@example.test', now(), '00000000-0000-0000-0000-000000000000')
-on conflict (id) do nothing;
-insert into partner.partner_users (partner_id, user_id, role) values ('${PARTNER}', '${COUNTER}', 'cashier');`);
-console.log('Test Coffee Co added: a meetup offer at Test Café North and Test Coffee Bar, a free cookie at Test Café North (featured), 10% off at Test Bookshop. Counter cashier: counter@example.test.');
+-- The cashier is invited like real counter staff: signing in at /counter with this email claims it.
+insert into partner.invites (partner_id, email, role) values ('${PARTNER}', 'counter@example.test', 'cashier');`);
+console.log('Test Coffee Co added: a meetup offer at Test Café North and Test Coffee Bar, a free cookie at Test Café North (featured), 10% off at Test Bookshop. Counter cashier: sign in at http://localhost:3001/counter as counter@example.test.');

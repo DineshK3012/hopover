@@ -191,6 +191,8 @@ do $$ declare c jsonb; r record; begin
     raise exception 'FAIL: percent offer redeemed without a bill';
   exception when others then if sqlerrm <> 'bill_needed' then raise; end if;
   end;
+  if (api.preview_redemption((c->>'voucher_id')::uuid, 'd0000000-0000-0000-0000-0000000000d1', 600)->>'discount')::numeric <> 90 then
+    raise exception 'FAIL: preview differs from the redemption'; end if;
   select * into r from api.redeem_voucher((c->>'voucher_id')::uuid, 'd0000000-0000-0000-0000-0000000000d1', 600);
   if r.discount <> 90 or r.pays <> 510 then raise exception 'FAIL: % off, pays %', r.discount, r.pays; end if;
   insert into kv values ('red', r.redemption_id);

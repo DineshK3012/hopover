@@ -1,7 +1,10 @@
 'use client';
-import { useState } from 'react';
-
+import type { ValueType } from './format';
+import { makeCall, RpcError } from './rpc';
 import { supabase } from './supabase';
+
+export { clock, inr, valueText, when, type ValueType } from './format';
+export { useAction } from './useAction';
 
 const MESSAGES: Record<string, string> = {
   not_staff: 'This account isn’t staff, or doesn’t have this role.',
@@ -11,13 +14,8 @@ const MESSAGES: Record<string, string> = {
   case_closed: 'This case is already closed.',
   no_case: 'That case doesn’t exist.',
 };
-export class StaffError extends Error { constructor(public code: string, message: string) { super(message); } }
-
-export async function call<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
-  const { data, error } = await supabase.rpc(fn, args);
-  if (error) throw new StaffError(error.message, MESSAGES[error.message] ?? 'Something went wrong. Try again.');
-  return data as T;
-}
+export { RpcError as StaffError };
+export const call = makeCall(supabase, MESSAGES);
 
 export type Role = 'support' | 'moderator' | 'operations' | 'partner_manager' | 'finance' | 'admin';
 export type Me = { name: string; roles: Role[]; mfa: boolean };
@@ -83,10 +81,6 @@ export function ago(iso: string, now: number): string {
   const m = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
   return m >= 60 ? `${Math.floor(m / 60)} h` : `${m} min`;
 }
-/** "30 Dec, 14:05", in a given time zone (an airport's) or the browser's. */
-export const when = (iso: string, tz?: string) =>
-  new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: tz });
-export const clock = (iso: string) => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 
 // ---------------------------------------------------------------- support, complaints, places (PR 14)
 Object.assign(MESSAGES, {
@@ -146,13 +140,65 @@ export const saveZoneLabel = (zone: string, label: string) => call<void>('save_z
 export const CATEGORIES = ['cafe', 'restaurant', 'bar', 'lounge', 'retail', 'wellness', 'service', 'landmark'] as const;
 export const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-/** Runs one action with busy and error state (the console's buttons). */
-export function useAction() {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const run = async (job: () => Promise<unknown>) => {
-    setBusy(true); setError(null);
-    try { await job(); return true; } catch (e) { setError((e as Error).message); return false; } finally { setBusy(false); }
-  };
-  return { busy, error, setError, run };
+
+// ---------------------------------------------------------------- partners and offers (PR 19)
+Object.assign(MESSAGES, {
+  bad_partner_name: 'Give the brand (2–60 characters) and the legal name.', bad_email: 'Check the email address.',
+  bad_kind: 'Pick what kind of partner this is.', bad_fee: 'The fee per redemption is ₹0 to ₹1000.', no_partner: 'That partner doesn’t exist.',
+  venue_taken: 'That place already belongs to another partner. Unlink it there first.', bad_role: 'Pick owner, manager or cashier.',
+  bad_outlets: 'Pick places that belong to this partner.', staff_email: 'That email belongs to Hopover staff. Use a separate email for the counter.',
+  no_offer: 'That offer doesn’t exist.', bad_title: 'Titles are 3 to 60 characters, like “2 coffees for ₹199”.',
+  bad_scope: 'Pick who the offer is for.', bad_value: 'Check the value: a percent is 1–90, an amount is more than ₹0.',
+  bad_dates: 'The offer needs an end later than its start, and still to come.', offer_locked: 'Pause the offer before changing it.',
+  bad_step: 'That step doesn’t apply to the offer as it is now.', note_required: 'Write a note for the partner.',
+});
+
+export type PartnerUser = { email: string; role: 'owner' | 'manager' | 'cashier'; venue_ids: string[] | null; pending: boolean };
+export type Partner = {
+  id: string; legal_name: string; brand_name: string; kind: string; billing_email: string; contract_ref: string | null;
+  per_redemption_inr: string | null; kyc_state: string; state: string; venue_ids: string[]; users: PartnerUser[];
+  offers: { live: number; waiting: number; all: number };
+};
+export type PartnerVenue = { id: string; name: string; where: string; partner_id: string | null };
+export const partners = () => call<{ partners: Partner[]; venues: PartnerVenue[] }>('partners');
+export const savePartner = (p: Record<string, unknown>) => call<string>('save_partner', { p });
+export const setPartnerVenue = (partner: string, venue: string, on: boolean) => call<void>('set_partner_venue', { p_partner: partner, p_venue: venue, p_on: on });
+export const invitePartnerUser = (partner: string, email: string, role: string, venues: string[]) =>
+  call<void>('invite_partner_user', { p_partner: partner, p_email: email, p_role: role, p_venues: venues });
+export const removePartnerUser = (partner: string, email: string) => call<void>('remove_partner_user', { p_partner: partner, p_email: email });
+
+export type OfferState = 'draft' | 'pending_review' | 'live' | 'paused' | 'ended' | 'rejected';
+export type OfferScope = 'meetup_pair' | 'traveller' | 'hopover_perk';
+export type OfferHours = { dow: number[]; from: string; to: string };
+export type Offer = {
+  id: string; partner_id: string; partner: string; scope: OfferScope; title: string; terms: string; value_type: ValueType; value: number | null;
+  min_spend: number | null; max_discount: number | null; intents: ('dating' | 'networking')[]; valid_from: string; valid_to: string;
+  hours: OfferHours[] | null; per_user_limit: number; daily_cap: number | null; total_cap: number | null; funded_by: 'partner' | 'hopover';
+  fee: { type: string; inr?: number; pct?: number }; featured: boolean; state: OfferState; version: number; review_note: string | null;
+  updated_at: string; created_at: string; venue_ids: string[]; venues: string[]; issued: number; redeemed: number;
+};
+export type OfferDetail = Offer & { checks: { ok: boolean; text: string }[]; partner_stats: { approved: number; offers: number; redemptions_30d: number } };
+export type OfferAction = 'submit' | 'approve' | 'changes' | 'reject' | 'pause' | 'resume' | 'end';
+export const offers = (tab: string) => call<Offer[]>('offers', { p_tab: tab });
+export const offer = (id: string) => call<OfferDetail>('offer', { p_id: id });
+export const saveOffer = (p: Record<string, unknown>) => call<string>('save_offer', { p });
+export const offerAction = (id: string, action: OfferAction, note?: string) => call<void>('offer_action', { p_id: id, p_action: action, p_note: note ?? null });
+
+export const SCOPES: Record<OfferScope, string> = { meetup_pair: 'Meetup perk', traveller: 'Traveller offer', hopover_perk: 'Hopover perk' };
+/** The steps each state allows (staff.offer_action); "changes" and "reject" need a note for the partner. */
+export const OFFER_STEPS: Record<OfferState, OfferAction[]> = {
+  pending_review: ['changes', 'approve', 'reject'], draft: ['submit', 'end'], rejected: ['submit', 'end'],
+  live: ['pause', 'end'], paused: ['resume', 'end'], ended: [],
+};
+export const STEP_LABEL: Record<OfferAction, string> = {
+  submit: 'Send for review', approve: 'Approve', changes: 'Ask for changes', reject: 'Reject', pause: 'Pause', resume: 'Resume', end: 'End offer',
+};
+export const NEEDS_NOTE: OfferAction[] = ['changes', 'reject'];
+export const OFFER_STATES: Record<OfferState, string> = {
+  draft: 'Draft', pending_review: 'Waiting', live: 'Live', paused: 'Paused', ended: 'Ended', rejected: 'Rejected',
+};
+/** "Mon–Fri 17:00–21:00" for the offer's hours, or "Whenever the place is open". */
+export function hoursText(h: OfferHours[] | null): string {
+  if (!h?.length) return 'Whenever the place is open';
+  return h.map((x) => `${x.dow.map((d) => DAYS[d]).join(', ')} ${x.from}–${x.to}`).join(' · ');
 }

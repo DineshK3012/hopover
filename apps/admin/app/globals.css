@@ -72,3 +72,7 @@ tbody tr { cursor: pointer; } tbody tr:hover, tbody tr.sel { background: var(--g
 .check { display: flex; gap: 8px; align-items: center; margin-top: 12px; color: var(--text-2); }
 .check input { width: auto; }
 .bar { height: 6px; border-radius: 3px; background: var(--glass-2); overflow: hidden; } .bar i { display: block; height: 100%; background: #fff; }
+
+/* The counter page (kit boards Partner-redeem, Partner-redeem-confirm): one narrow column for a counter phone or tablet. */
+.counter { max-width: 520px; margin: 0 auto; padding: 24px 18px 48px; }
+.counter .brand { margin: 0 0 22px; }
