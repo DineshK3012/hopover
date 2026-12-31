@@ -1,6 +1,6 @@
 # Plan: perks and vouchers
 
-Status: **approved and built** (31 Dec 2026), with the recommended answers. PR #18 (database and traveller app) merged; PR #19 (console partners and offers, counter page) open. Kit boards updated: Voucher and Partner-redeem no longer show the PIN fallback (left out, question 4). Covers HOP-120 to HOP-123 (perks list, issuing vouchers, the voucher screen, the redeemed screen), the staff side needed to run them (offer review, HOP-143), and the counter screen (HOP-133, HOP-134). Two PRs:
+Status: **done 31 Dec 2026**, with the recommended answers. PR #18 (database and traveller app) and PR #19 (console partners and offers, counter page) merged. Kit boards updated: Voucher and Partner-redeem no longer show the PIN fallback (left out, question 4). Covers HOP-120 to HOP-123 (perks list, issuing vouchers, the voucher screen, the redeemed screen), the staff side needed to run them (offer review, HOP-143), and the counter screen (HOP-133, HOP-134). Two PRs:
 - **PR #18** (`feat/perks`): the database and the traveller app.
 - **PR #19** (`feat/counter`): the staff console pages for partners and offers, and the counter redeem page.
 

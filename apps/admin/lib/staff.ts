@@ -107,6 +107,8 @@ export type AccountView = {
 };
 export const lookup = (q: string) => call<Found[]>('lookup', { p_query: q });
 export const account = (id: string) => call<AccountView>('account', { p_account: id });
+export const isTester = (id: string) => call<boolean>('is_tester', { p_account: id });
+export const setTester = (id: string, on: boolean) => call<void>('set_tester', { p_account: id, p_on: on });
 
 export type GrievanceKind = 'intimate_or_impersonation' | 'unlawful_content' | 'other';
 export type GrievanceRow = {

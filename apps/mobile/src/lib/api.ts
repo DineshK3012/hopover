@@ -2,7 +2,11 @@ import { supabase } from './supabase';
 
 export type Intent = 'dating' | 'networking';
 export type Zone = { id: string; code: string; label: string; side: 'landside' | 'airside'; pax_area: 'domestic' | 'international'; pier: string | null };
-export type Located = { terminal_id: string; airport_iata: string; airport_name: string; terminal_code: string; terminal_name: string; is_test: boolean; zones: Zone[] };
+export type Located = {
+  terminal_id: string; airport_iata: string; airport_name: string; terminal_code: string; terminal_name: string; is_test: boolean; zones: Zone[];
+  /** The outline's credit when it isn't our own data ("© OpenStreetMap contributors"). */
+  attribution: string | null;
+};
 export type MySession = {
   airport_iata: string; terminal_code: string; terminal_name: string; zone_code: string; zone_label: string;
   free_until: string; live_intents: Intent[]; is_test: boolean;

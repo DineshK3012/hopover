@@ -1,6 +1,6 @@
 # Plan: get Hopover onto your phone at Delhi T3
 
-Status: **parked until the app is complete** (decided 31 Dec 2026). The first field tester flies on **9 Jan 2027** with an **Android** phone, so the staging backend and an Android build must be ready a few days before that; the iPhone path is decided later. Goal: on your next trip through DEL T3, you (and one or two test friends) can install Hopover on a real phone, sign in, check in airside, see each other, chat, plan a meetup, and file a test report that the staff console picks up.
+Status: **started 31 Dec 2026**, with the recommended answers (Android first; test sign-in codes; the OpenStreetMap outline marked unverified). Done in the repo: DEL T3 data, pilot testers, the staging build profile, the runbook (`docs/pilot/staging-setup.md`) and the field-test checklist (`docs/pilot/field-test-checklist.md`). Waiting on you: the staging Supabase project and an Expo account; then I push, deploy and build. The first field tester flies on **9 Jan 2027** with an **Android** phone, so the staging backend and an Android build must be ready a few days before that; the iPhone path is decided later. Goal: on your next trip through DEL T3, you (and one or two test friends) can install Hopover on a real phone, sign in, check in airside, see each other, chat, plan a meetup, and file a test report that the staff console picks up.
 
 Some steps need **you**, because they create accounts, accept terms or involve your own phone number and payment. Those are marked **You**. Everything else I do.
 
