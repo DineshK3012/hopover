@@ -7,6 +7,7 @@ import { openCheckIn, openEditProfile, openHelp, openMyReports, openPrivacy, ope
 import { useSettings } from '@/lib/settings';
 import { useTabs } from '@/lib/tabs';
 import { ActionRow, Avatar, Btn, Chip, font, Glass, GlassList, Label, Rise, Screen, Small, Tile, Verified } from '@/ui/kit';
+import { InboxBell } from '@/ui/inbox-bell';
 import { useTabSpace } from '@/ui/tab-bar';
 import { hmm } from '@/ui/trip-bits';
 
@@ -36,8 +37,8 @@ export default function You() {
   const headline = profiles.find((p) => p.intent === 'networking')?.role_title;
 
   return (
-    <Screen bottomSpace={tabSpace}>
-      <Rise style={{ marginTop: 20, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+    <Screen bottomSpace={tabSpace} header={<><View style={{ flex: 1 }} /><InboxBell /></>}>
+      <Rise style={{ marginTop: 4, flexDirection: 'row', alignItems: 'center', gap: 16 }}>
         <Avatar uri={photo} size={76} label={me.first_name} />
         <View style={{ flex: 1, gap: 4 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>

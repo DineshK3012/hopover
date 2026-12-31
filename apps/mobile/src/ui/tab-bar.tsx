@@ -10,6 +10,8 @@ import { C, font, Icon, type IconName } from './kit';
 import { hmm } from './trip-bits';
 
 type Badge = { key: 'likes' | 'unread'; word: string };
+// Chats also lights up for a new match you haven't opened, which has no messages to count yet.
+const count = (b: ReturnType<typeof useTabs>['badges'], key: Badge['key']) => (key === 'unread' ? b.unread + b.new_matches : b[key]);
 const TABS: Record<string, { label: string; icon: IconName; badge?: Badge }> = {
   index: { label: 'Here', icon: 'here' },
   likes: { label: 'Likes', icon: 'like', badge: { key: 'likes', word: 'new' } },
@@ -45,7 +47,7 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
             const meta = TABS[route.name];
             if (!meta) return null;
             const on = state.index === i;
-            const n = meta.badge ? badges[meta.badge.key] : 0;
+            const n = meta.badge ? count(badges, meta.badge.key) : 0;
             const pip = n > 0;
             const a11y = n && meta.badge ? `${meta.label}, ${n} ${meta.badge.word}` : meta.label;
             return (

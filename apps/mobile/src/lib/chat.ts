@@ -77,7 +77,8 @@ export const sendMessage = (match: string, clientId: string, body: string) =>
 
 export const likesInbox = async (intent: Intent) => withPhotoUrls(await call<LikeRow[]>('likes_inbox', { p_intent: intent }));
 export const likesSent = async (intent: Intent) => withPhotoUrls(await call<LikeRow[]>('likes_sent', { p_intent: intent }));
-export const badges = () => call<{ unread: number; likes: number }>('badges');
+export type Badges = { unread: number; likes: number; inbox: number; new_matches: number };
+export const badges = () => call<Badges>('badges');
 
 type Handlers = Record<string, (payload: Record<string, unknown>) => void>;
 type Topic = { channel: RealtimeChannel | null; listeners: Set<Handlers> };
