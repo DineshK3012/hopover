@@ -1,6 +1,6 @@
 # Plan: fixes from the full app review, the smaller items, the notifications inbox, kit sync
 
-Status: **approved 31 Dec 2026** (order and bell as recommended). PR #15 merged (row 11: the warning no longer appears). PR #16 built. Comes from a walk through every traveller screen on the simulator on 31 Dec 2026 (sign-in, check-in, Here, like, match, chat, meetup, You, settings, safety) plus the dev-server warnings. Three PRs, then the kit:
+Status: **done 31 Dec 2026**. PR #15 and PR #16 merged; both kits updated (Here, Empty-here, Likes-empty, Chats-empty, Blocked-people, Privacy-centre, You, Mode-switch, Rules-reminder, Notifications) and the demo app redeployed. Comes from a walk through every traveller screen on the simulator on 31 Dec 2026 (sign-in, check-in, Here, like, match, chat, meetup, You, settings, safety) plus the dev-server warnings. Three PRs, then the kit:
 - **PR #15** (`feat/review-fixes`): what the review found, plus the house rules reminder and the mode switch.
 - **PR #16** (`feat/notifications-inbox`): the notifications inbox.
 - **Kit sync**: the remaining kit boards and the demo app.
