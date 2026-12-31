@@ -164,6 +164,9 @@ export function Note({ icon, children, style }: { icon: IconName; children: Reac
 }
 
 // ---------------------------------------------------------------- surfaces
+// react-native-svg ignores the alpha in an rgba() stop colour, so pass it as stopOpacity
+const alphaOf = (c: string) => Number(/,\s*([\d.]+)\)$/.exec(c)?.[1] ?? 1);
+
 /**
  * .glass (+ .rim): top-lit translucent fill, hairline border, soft silver edge.
  * `strong` is the denser glass used for pills and toasts on photos.
@@ -179,13 +182,14 @@ export function Glass({ children, style, r = radius.l, rim, strong, onLayout }: 
         colors={strong ? ['rgba(30,31,36,0.92)', 'rgba(14,15,18,0.92)'] : [C.glass3, C.glass1]} />
       <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: r / 2, right: r / 2, height: 1, backgroundColor: 'rgba(255,255,255,0.14)' }} />
       {rim && size ? (
-        <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width={size.w} height={size.h}>
+        // absoluteFill sits inside the 1px border, so the edge is drawn on that inner box
+        <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width={size.w - 2} height={size.h - 2}>
           <Defs>
             <SvgLinear id="rim" x1="0" y1="0" x2="0" y2="1">
-              {silverSoft.colors.map((c, i) => <Stop key={i} offset={silverSoft.locations[i]} stopColor={c} />)}
+              {silverSoft.colors.map((c, i) => <Stop key={i} offset={silverSoft.locations[i]} stopColor="#fff" stopOpacity={alphaOf(c)} />)}
             </SvgLinear>
           </Defs>
-          <Rect x={0.5} y={0.5} width={size.w - 1} height={size.h - 1} rx={Math.min(r, size.h / 2, size.w / 2) - 0.5} ry={Math.min(r, size.h / 2, size.w / 2) - 0.5} fill="none" stroke="url(#rim)" strokeWidth={1} />
+          <Rect x={0.5} y={0.5} width={size.w - 3} height={size.h - 3} rx={Math.max(0, Math.min(r, size.h / 2, size.w / 2) - 1.5)} fill="none" stroke="url(#rim)" strokeWidth={1} />
         </Svg>
       ) : null}
       {children}
@@ -496,19 +500,20 @@ export function Loading() {
 
 /** Empty state: art, a title whose last word is serif italic, a line of text, then actions. */
 /**
- * Nothing here yet: a plain statement of where you stand and what to do next, aligned with the
- * screen's text (no stock illustration). Say something true about this moment, not a generic line.
+ * Nothing here yet: a plain statement of where you stand and what to do next, centred in the space
+ * it has, with its actions side by side under it (no stock illustration). Say something true about
+ * this moment, not a generic line.
  */
 export function EmptyState({ title, body, children, inset = 0 }: {
   title: string; body: string; children?: ReactNode;
-  /** Extra side padding, to line the text up with the screen title on lists with narrower padding. */
+  /** Extra side padding on lists with narrower padding. */
   inset?: number;
 }) {
   return (
-    <Rise style={{ flex: 1, justifyContent: 'center', gap: 10, paddingHorizontal: inset, paddingBottom: 40 }}>
-      <Text accessibilityRole="header" style={{ fontFamily: font.semibold, fontSize: 24, letterSpacing: -0.4, color: '#fff' }}>{title}</Text>
-      <Text style={T.body}>{body}</Text>
-      {children ? <View style={{ alignItems: 'flex-start', gap: 4, marginTop: 8 }}>{children}</View> : null}
+    <Rise style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 10, paddingHorizontal: 12 + inset, paddingBottom: 40 }}>
+      <Text accessibilityRole="header" style={{ fontFamily: font.semibold, fontSize: 24, letterSpacing: -0.4, color: '#fff', textAlign: 'center' }}>{title}</Text>
+      <Text style={[T.body, { textAlign: 'center' }]}>{body}</Text>
+      {children ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 8 }}>{children}</View> : null}
     </Rise>
   );
 }
