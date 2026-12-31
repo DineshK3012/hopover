@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
 import { chatHeader, isClosed, isFinal, listen, markRead, sendMessage, thread, type ChatHeader, type Message } from './chat';
+import { readChatItems } from './inbox';
 import { currentMeetup, type Meetup } from './meetups';
 
 const POLL_MS = 15_000;   // fallback while the chat is in front, if a Realtime hint is lost (docs/05 §3)
@@ -95,6 +96,8 @@ export function useThread(matchId: string) {
         setHeader(h); setTheirRead(h.their_read_seq);
         setMessages([]); merge(rows); setError(null);
         readUpTo();
+        // The inbox's items for this chat count as seen (a new match has no messages to read).
+        readChatItems(matchId).catch(() => undefined);
       } catch (e) { setError((e as Error).message); setMessages((m) => m ?? []); }
     });
   }, [matchId, merge, readUpTo]);

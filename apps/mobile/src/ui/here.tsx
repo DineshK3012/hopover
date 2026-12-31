@@ -10,6 +10,7 @@ import { discover, pass, reverify, type DeckCard, type LikeTarget } from '@/lib/
 import { INTENT, INTENTS } from '@/lib/intents';
 
 import { Btn, C, Chip, EmptyState, ErrorText, font, Glass, Icon, IconBtn, Label, Mono, Rise, Scene, Seg, Small, Toast, Verified } from './kit';
+import { InboxBell } from './inbox-bell';
 import { LikeSheet } from './like-sheet';
 import { ModeSheet } from './mode-sheet';
 import { useTabSpace } from './tab-bar';
@@ -149,6 +150,7 @@ function TripBar({ trip, leftMs, onHide, onModes, busy }: { trip: MySession; lef
           <Mono style={{ fontSize: 12, color: C.text2 }}>{trip.hidden ? 'hidden · ' : ''}{hmm(leftMs)} left</Mono>
         </View>
       </Pressable>
+      <InboxBell size={36} />
       <IconBtn name="sliders" label={`Modes on this trip: ${trip.live_intents.map((i) => INTENT[i].title).join(' and ')}`} size={36} onPress={onModes} />
       <IconBtn name={trip.hidden ? 'eye' : 'eye-off'} label={busy ? 'Working' : trip.hidden ? 'Appear again' : 'Hide me'} size={36} onPress={onHide} />
     </Glass>

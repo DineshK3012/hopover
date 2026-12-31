@@ -14,6 +14,8 @@ export const openEditPrompts = (intent: 'dating' | 'networking') => router.push(
 export const openEditNetworking = () => router.push('/edit-networking' as never);
 export const openMyReports = () => router.push('/my-reports' as never);
 export const openTrip = () => router.push('/trip' as never);
+export const openInbox = () => router.push('/inbox' as never);
+export const openLikes = () => router.navigate('/likes' as never);
 export const openCheckIn = () => router.push('/check-in' as never);
 export const openPrivacy = () => router.push('/privacy' as never);
 export const openDownloadData = () => router.push('/download-data' as never);
