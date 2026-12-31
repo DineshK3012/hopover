@@ -1,12 +1,12 @@
 # Plan: perks and vouchers
 
 Status: **draft, waiting for approval** (31 Dec 2026). Covers HOP-120 to HOP-123 (perks list, issuing vouchers, the voucher screen, the redeemed screen), the staff side needed to run them (offer review, HOP-143), and the counter screen (HOP-133, HOP-134). Two PRs:
-- **PR #17** (`feat/perks`): the database and the traveller app.
-- **PR #18** (`feat/counter`): the staff console pages for partners and offers, and the counter redeem page.
+- **PR #18** (`feat/perks`): the database and the traveller app.
+- **PR #19** (`feat/counter`): the staff console pages for partners and offers, and the counter redeem page.
 
 Then the kit sync and the demo redeploy, as before.
 
-**Timing.** The pilot setup (plan 12) still starts on 5 Jan for the 9 Jan Android tester, whatever state this plan is in. If PR #18 isn't merged by then, it waits until after the field test. Nothing in this plan is needed for the field test.
+**Timing.** The pilot setup (plan 12) still starts on 5 Jan for the 9 Jan Android tester, whatever state this plan is in. If PR #19 isn't merged by then, it waits until after the field test. Nothing in this plan is needed for the field test.
 
 ## 1. What's already there
 
@@ -18,7 +18,7 @@ Then the kit sync and the demo redeploy, as before.
 
 So most of this work is the screens, the rotating code, and the missing pieces around them.
 
-## 2. What travellers get (PR #17)
+## 2. What travellers get (PR #18)
 
 | Screen | What it does |
 |---|---|
@@ -44,7 +44,7 @@ So most of this work is the screens, the rotating code, and the missing pieces a
 - The meetup issuing in `accept_meetup` gains the per-pair limit, the daily cap and the hours check. It currently checks only the total cap.
 - An inbox kind `perk`, with the user's notification setting.
 
-## 3. What staff and partners get (PR #18)
+## 3. What staff and partners get (PR #19)
 
 **In the staff console** (roles `partner_manager` and `admin`):
 - **Partners:** add a partner (name, kind, billing email, rate card, agreement reference) and link its venues. KYC is a note only for now.
