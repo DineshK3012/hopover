@@ -7,6 +7,7 @@ import { Alert, PanResponder, Text, View } from 'react-native';
 import { boardingFor, checkIn, saveFlight, type Intent } from '@/lib/api';
 import { clearDraft, getDraft } from '@/lib/checkin-draft';
 import { useMe } from '@/lib/me';
+import { hhmm } from '@/lib/time';
 import { Btn, C, Chip, ErrorText, font, Glass, Icon, IconBtn, Label, Mono, Rise, Screen, SilverText, Small, Title } from '@/ui/kit';
 
 const MIN = 15, MAX = 180, STEP = 15;
@@ -112,8 +113,8 @@ export default function TimeWindow() {
           </View>
           <View style={{ flex: 1 }}>
             <Text style={{ fontFamily: font.semibold, fontSize: 15, color: '#fff' }}>
-              {boarding ? <>Boarding around <Mono style={{ fontSize: 15 }}>{hhmm(boarding.getTime())}</Mono></>
-                : <>Free until about <Mono style={{ fontSize: 15 }}>{hhmm(openedAt + mins * 60_000)}</Mono></>}
+              {boarding ? <>Boarding around <Mono style={{ fontSize: 15 }}>{hhmm(boarding)}</Mono></>
+                : <>Free until about <Mono style={{ fontSize: 15 }}>{hhmm(new Date(openedAt + mins * 60_000))}</Mono></>}
             </Text>
             <Small style={{ marginTop: 2 }}>Only you see this</Small>
           </View>
@@ -129,11 +130,6 @@ export default function TimeWindow() {
       {error ? <View style={{ marginTop: 16 }}><ErrorText>{error}</ErrorText></View> : null}
     </Screen>
   );
-}
-
-function hhmm(ms: number) {
-  const d = new Date(ms);
-  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
 
 const minutesFromNow = (m: number) => new Date(Date.now() + m * 60_000);

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { endSession, mySession, setHidden, type MySession } from './api';
 import { setLastTrip } from './checkin-draft';
+import { useOnForeground } from './use-foreground';
 
 /**
  * The live trip for the deck and the trip pass: loads it, ticks the clock (every second in the last
@@ -20,6 +21,9 @@ export function useTrip() {
   // First show (focus doesn't fire when the guard swaps stacks) and every return, e.g. after checking in.
   useEffect(reload, [reload]);
   useFocusEffect(reload);
+  // The trip can change elsewhere (extended on the trip pass, ended by the server), so read it again
+  // when the app comes back to the front and every few minutes while a trip is on.
+  useOnForeground(reload, 5 * 60_000, !!trip);
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), fast ? 1000 : 30_000); return () => clearInterval(t); }, [fast]);
   // Time's up: the server job expires the trip within a minute; the app moves on at once.
   useEffect(() => {

@@ -3,14 +3,15 @@ import { color as C, font, radius, silver, silverSoft, type as T } from '@hopove
 import MaskedView from '@react-native-masked-view/masked-view';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Children, useState, type ComponentRef, type ComponentType, type ReactElement, type ReactNode, type Ref } from 'react';
+import { router, useCanGoBack } from 'expo-router';
+import { Children, useEffect, useState, type ComponentRef, type ComponentType, type ReactElement, type ReactNode, type Ref } from 'react';
 import {
   ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
   type StyleProp, type TextInputProps, type TextStyle, type ViewStyle,
 } from 'react-native';
-import Animated, { FadeInUp } from 'react-native-reanimated';
+import Animated, { FadeInUp, FadeOut } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Svg, { Defs, Ellipse, LinearGradient as SvgLinear, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, Ellipse, G, LinearGradient as SvgLinear, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { useReducedMotion } from '@/lib/settings';
 import { Icon, type IconName } from './icon';
@@ -76,6 +77,11 @@ export function Rise({ d = 0, children, style }: { d?: number; children: ReactNo
 }
 
 // ---------------------------------------------------------------- headers
+/** A header's back action: back if there's somewhere to go, else none (no arrow). */
+export function useBack() {
+  return useCanGoBack() ? () => router.back() : undefined;
+}
+
 /** Back arrow · 9-segment progress · "3/9" (onboarding boards). */
 export function StepHeader({ step, of = 9, onBack, label }: { step: number; of?: number; onBack?: () => void; label?: string }) {
   return (
@@ -435,6 +441,42 @@ export function ActionRow({ icon, title, sub, right, onPress, style }: {
       <ListRow lead={icon ? <Tile icon={icon} size={36} /> : undefined} title={title} sub={<Text style={T.small}>{sub}</Text>}
         right={right ?? (onPress ? <Icon name="chev-right" size={18} color={C.text3} /> : null)} />
     </Pressable>
+  );
+}
+
+/**
+ * The approved brand lockup (brand canvas "Hopover"): the hop-h mark, whose shoulder hops down in
+ * dots and lands as the meeting point, and the wordmark. `word={false}` for the mark alone.
+ */
+export function Logo({ size = 22, word = true }: { size?: number; word?: boolean }) {
+  return (
+    <View accessible accessibilityRole="image" accessibilityLabel="Hopover" style={{ flexDirection: 'row', alignItems: 'center', gap: size * 0.32 }}>
+      <Svg width={size} height={size} viewBox="0 0 100 100">
+        <G fill="none" stroke="#fff" strokeWidth={12.5} strokeLinecap="round">
+          <Path d="M27 12 V 88" />
+          <Path d="M27 60 C 27 40, 40 31, 52 31 C 64 31, 72.6 38.5, 73.5 47" />
+        </G>
+        <Circle cx={73.6} cy={58.6} r={3.2} fill="#fff" />
+        <Circle cx={73.6} cy={72} r={3.4} fill="#fff" />
+        <Circle cx={73.6} cy={88} r={6.25} fill="#fff" />
+      </Svg>
+      {word ? <Text style={{ fontFamily: font.semibold, fontSize: size * 0.82, letterSpacing: -0.05 * size * 0.82, color: '#fff' }}>hopover</Text> : null}
+    </View>
+  );
+}
+
+/** A short confirmation pill near the top of the screen ("Like sent"); calls onHide after `ms`. */
+export function Toast({ text, icon = 'check', onHide, ms = 1800 }: { text: string; icon?: IconName; onHide: () => void; ms?: number }) {
+  const still = useReducedMotion();
+  useEffect(() => { const t = setTimeout(onHide, ms); return () => clearTimeout(t); }, [text, onHide, ms]);
+  return (
+    <Animated.View pointerEvents="none" accessibilityLiveRegion="polite" entering={still ? undefined : FadeInUp.duration(260)}
+      exiting={still ? undefined : FadeOut.duration(200)} style={{ position: 'absolute', top: 112, left: 0, right: 0, alignItems: 'center' }}>
+      <Glass strong rim r={999} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10, paddingHorizontal: 16 }}>
+        <Icon name={icon} size={16} />
+        <Text style={{ fontFamily: font.medium, fontSize: 14, color: '#fff' }}>{text}</Text>
+      </Glass>
+    </Animated.View>
   );
 }
 

@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import Svg, { Line, Rect } from 'react-native-svg';
 
 import { stepOf } from '@/lib/flow';
-import { Btn, C, Chip, Glass, Icon, Rise, Screen, Small, StepHeader, Title, type IconName } from '@/ui/kit';
+import { Btn, C, Chip, Glass, Icon, type IconName, Rise, Screen, Small, StepHeader, Title, useBack } from '@/ui/kit';
 import { Radar } from '@/ui/radar';
 
 const POINTS: [IconName, string][] = [
@@ -16,6 +16,7 @@ const POINTS: [IconName, string][] = [
 
 // Step 8 · kit board "Location-permission": asks for "while using the app" only.
 export default function LocationStep() {
+  const back = useBack();
   const [busy, setBusy] = useState(false);
   const next = () => router.replace('/onboarding/rules' as never);
   async function allow() {
@@ -23,7 +24,7 @@ export default function LocationStep() {
     try { await Location.requestForegroundPermissionsAsync(); } finally { setBusy(false); next(); }
   }
   return (
-    <Screen scroll={false} header={<StepHeader step={stepOf('location')} onBack={router.canGoBack() ? () => router.back() : undefined} />}
+    <Screen scroll={false} header={<StepHeader step={stepOf('location')} onBack={back} />}
       footer={<>
         <Btn title="Allow location" onPress={allow} busy={busy} />
         <Btn title="Not now" kind="ghost" onPress={next} />

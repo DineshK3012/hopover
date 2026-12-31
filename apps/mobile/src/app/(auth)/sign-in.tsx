@@ -4,12 +4,13 @@ import { Alert, Text, View } from 'react-native';
 
 import { toE164India } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
-import { BackHeader, Body, Btn, C, ErrorText, Field, font, Glass, Icon, Label, Note, Rise, Screen, Title } from '@/ui/kit';
+import { BackHeader, Body, Btn, C, ErrorText, Field, font, Glass, Icon, Label, Note, Rise, Screen, Title, useBack } from '@/ui/kit';
 
 // Kit board "Sign-in". Apple and Google sign-in are HOP-021 (not wired yet): they say "coming soon".
 const soon = () => Alert.alert('Coming soon', 'Apple and Google sign-in aren’t switched on yet. Use your phone number for now.');
 
 export default function SignIn() {
+  const back = useBack();
   const [digits, setDigits] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -26,7 +27,7 @@ export default function SignIn() {
   }
 
   return (
-    <Screen header={<BackHeader onBack={router.canGoBack() ? () => router.back() : undefined} />}
+    <Screen header={<BackHeader onBack={back} />}
       footer={<Btn title="Continue with phone number" onPress={send} busy={busy} disabled={!phone} />}>
       <Rise>
         <Glass rim r={22} style={{ width: 64, height: 64, marginTop: 32, alignItems: 'center', justifyContent: 'center' }}>
