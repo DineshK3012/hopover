@@ -4,9 +4,9 @@
 set search_path = public, extensions;
 begin;
 
--- reference data: DEL T3 (rough box, synthetic)
+-- reference data: a synthetic airport where DEL T3 is (the real DEL rows come from migration 0020)
 insert into geo.airports (id, iata, name, city, country_code, tz, geofence, is_live) values
- ('a0000000-0000-0000-0000-000000000001','DEL','Indira Gandhi International','Delhi','IN','Asia/Kolkata',
+ ('a0000000-0000-0000-0000-000000000001','ZZE','Synthetic Delhi','Delhi','IN','Asia/Kolkata',
   st_multi(st_makeenvelope(77.07,28.53,77.12,28.58,4326))::geography, true);
 insert into geo.terminals (id, airport_id, code, name, geofence) values
  ('b0000000-0000-0000-0000-000000000003','a0000000-0000-0000-0000-000000000001','T3','Terminal 3',

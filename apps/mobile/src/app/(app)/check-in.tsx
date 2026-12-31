@@ -17,6 +17,7 @@ export default function CheckinScan() {
   const [problem, setProblem] = useState<null | 'denied' | 'outside' | string>(null);
   const [attempt, setAttempt] = useState(0);
   const [found, setFound] = useState(false);
+  const [credit, setCredit] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -33,8 +34,10 @@ export default function CheckinScan() {
         if (!alive) return;
         if (!where) { setLines([{ text: 'Location checked', state: 'done' }]); setProblem('outside'); return; }
         setDraft({ fix, where });
+        setCredit(where.attribution);
         setLines([
-          { text: 'Location found', state: 'done' },
+          // The accuracy helps field tests judge GPS inside the building (spike HOP-002).
+          { text: `Location found · ±${fix.accuracy} m`, state: 'done' },
           { text: `${where.terminal_name} · ${where.airport_iata}`, state: 'done' },
           { text: 'After security?', state: 'busy' },
         ]);
@@ -44,7 +47,7 @@ export default function CheckinScan() {
     return () => { alive = false; };
   }, [attempt]);
 
-  const retry = () => { setProblem(null); setFound(false); setLines([{ text: 'Finding your terminal…', state: 'busy' }]); setAttempt((a) => a + 1); };
+  const retry = () => { setProblem(null); setFound(false); setCredit(null); setLines([{ text: 'Finding your terminal…', state: 'busy' }]); setAttempt((a) => a + 1); };
   const message = problem === 'denied' ? 'Location is off. Hopover needs it once, to check you’re inside the terminal. Turn it on in Settings.'
     : problem === 'outside' ? 'You’re not inside an airport terminal we know yet.' : problem;
 
@@ -83,6 +86,8 @@ export default function CheckinScan() {
               <Text style={{ fontFamily: i === 1 ? font.medium : font.regular, fontSize: 14, color: i === 0 ? C.text3 : i === 1 ? '#fff' : C.text2 }}>{l.text}</Text>
             </Rise>
           ))}
+          {/* Terminal outlines from OpenStreetMap carry its credit (ODbL). */}
+          {credit ? <Small style={{ fontSize: 12, color: C.text3, marginTop: 2 }}>Terminal outline {credit}</Small> : null}
         </View>
       </View>
       {found ? null : (

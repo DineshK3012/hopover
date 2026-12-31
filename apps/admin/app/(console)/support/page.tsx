@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-import { account, lookup, useAction, when, type AccountView, type Found } from '@/lib/staff';
+import { account, isTester, lookup, setTester, useAction, when, type AccountView, type Found } from '@/lib/staff';
 
 // Support lookup (HOP-144): by full phone number or short account id, never by name. No chats here.
 export default function Support() {
@@ -40,6 +40,7 @@ export default function Support() {
               <p className="muted" style={{ marginBottom: 0 }}>House rules {a.house_rules_version ? `v${a.house_rules_version} accepted` : 'not accepted yet'} · {a.matches} matches ·
                 {' '}{a.reports_made} reports made · {a.reports_about} reports about them</p>
             </div>
+            <Tester id={a.account_id} />
             <div className="card">
               <h2>Profiles</h2>
               {a.profiles.length ? a.profiles.map((p) => <p key={p.intent} style={{ margin: '4px 0' }}>{p.intent} · {p.visible ? 'shown' : 'hidden'} · {p.photos} photos · {p.completeness}% complete</p>)
@@ -68,5 +69,21 @@ export default function Support() {
         </div>
       ) : null}
     </>
+  );
+}
+
+// Pilot testers can check in at an airport that isn't live yet (DEL T3 during the field test).
+function Tester({ id }: { id: string }) {
+  const [on, setOn] = useState<boolean | null>(null);
+  const { busy, error, run } = useAction();
+  useEffect(() => { void isTester(id).then(setOn); }, [id]);
+  return (
+    <div className="card">
+      <h2>Pilot tester</h2>
+      <p className="muted" style={{ marginTop: 0 }}>Can check in at airports that aren’t open to everyone yet, for field tests.</p>
+      <label className="check"><input type="checkbox" checked={!!on} disabled={busy || on === null}
+        onChange={(e) => void run(async () => { await setTester(id, e.target.checked); setOn(e.target.checked); })} />Pilot tester</label>
+      {error ? <div className="error" role="alert">{error}</div> : null}
+    </div>
   );
 }
