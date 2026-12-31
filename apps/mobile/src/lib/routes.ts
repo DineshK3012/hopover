@@ -14,6 +14,9 @@ export const openEditPrompts = (intent: 'dating' | 'networking') => router.push(
 export const openEditNetworking = () => router.push('/edit-networking' as never);
 export const openMyReports = () => router.push('/my-reports' as never);
 export const openTrip = () => router.push('/trip' as never);
+export const openPerks = () => router.push('/perks' as never);
+export const openPerk = (offer: string, venue: string) => router.push({ pathname: '/perk' as never, params: { offer, venue } });
+export const openVoucher = (id: string) => router.push({ pathname: '/voucher/[id]' as never, params: { id } });
 export const openInbox = () => router.push('/inbox' as never);
 export const openLikes = () => router.navigate('/likes' as never);
 export const openCheckIn = () => router.push('/check-in' as never);

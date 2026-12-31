@@ -78,8 +78,13 @@ export function Rise({ d = 0, children, style }: { d?: number; children: ReactNo
 
 // ---------------------------------------------------------------- headers
 /** A header's back action: back if there's somewhere to go, else none (no arrow). */
-export function useBack() {
-  return useCanGoBack() ? () => router.back() : undefined;
+export function useBack(): (() => void) | undefined;
+/** With a fallback: always a handler, going to `fallback` when there's nothing to go back to (deep links). */
+export function useBack(fallback: string): () => void;
+export function useBack(fallback?: string) {
+  const can = useCanGoBack();
+  if (can) return () => router.back();
+  return fallback ? () => router.replace(fallback as never) : undefined;
 }
 
 /** Back arrow · 9-segment progress · "3/9" (onboarding boards). */
@@ -322,6 +327,27 @@ export function CodeBoxes({ value, onChange, onDone, autoFocus }: { value: strin
         maxLength={6} caretHidden accessibilityLabel="6-digit code" onFocus={() => setFocus(true)} onBlur={() => setFocus(false)}
         onChangeText={(t) => { const v = t.replace(/\D/g, '').slice(0, 6); onChange(v); if (v.length === 6) onDone?.(v); }}
         style={[StyleSheet.absoluteFill, { opacity: 0.02, color: 'transparent' }]} />
+    </View>
+  );
+}
+
+/** The same six boxes, read-only: a code to show (a voucher at the counter). */
+export function CodeCells({ value }: { value: string }) {
+  return (
+    <View accessible accessibilityLabel={`Code ${value.split('').join(' ')}`} style={{ flexDirection: 'row', gap: 8, alignSelf: 'stretch' }}>
+      {value.split('').map((ch, i) => (
+        <View key={i} style={[s.otp, s.otpFilled]}><Text style={{ fontFamily: font.monoMedium, fontSize: 26, color: '#fff' }}>{ch}</Text></View>
+      ))}
+    </View>
+  );
+}
+
+/** A label and its value on one line (offer facts, a receipt). `strong` for a total. */
+export function Fact({ k, v, strong }: { k: string; v: string; strong?: boolean }) {
+  return (
+    <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
+      <Text style={{ fontFamily: strong ? font.semibold : font.regular, fontSize: 15, color: strong ? '#fff' : C.text3, flex: 1 }}>{k}</Text>
+      <Text style={{ fontFamily: font.mono, fontSize: 15, color: '#fff' }}>{v}</Text>
     </View>
   );
 }

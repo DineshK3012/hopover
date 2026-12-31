@@ -8,7 +8,7 @@ import { inbox, openItem, readAll, readItems, type InboxItem, type InboxKind } f
 import { dayLabel, when } from '@/lib/time';
 import { BackHeader, C, EmptyState, ErrorText, font, GlassList, IconBtn, Label, ListRow, Loading, Rise, Screen, Small, Tile, Title, type IconName } from '@/ui/kit';
 
-const ICON: Record<InboxKind, IconName> = { like: 'like', match: 'users', message: 'chat', meetup: 'coffee', time: 'clock' };
+const ICON: Record<InboxKind, IconName> = { like: 'like', match: 'users', message: 'chat', meetup: 'coffee', time: 'clock', perk: 'ticket' };
 
 // Kit board "Notifications" (HOP-101): likes, matches, messages, meetups and your time, newest first.
 export default function Inbox() {

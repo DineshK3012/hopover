@@ -79,13 +79,14 @@ function Sheet({ match, onClose, onSent }: { match: string; onClose: () => void;
                   const on = p.venue_id === pick;
                   return (
                     <Pressable key={p.venue_id} accessibilityRole="radio" accessibilityState={{ selected: on }}
-                      accessibilityLabel={`${p.name}, ${p.walk_min} minute walk${p.open_now ? ', open' : ''}`} onPress={() => choose(p)}>
+                      accessibilityLabel={`${p.name}, ${p.walk_min} minute walk${p.open_now ? ', open' : ''}${p.offer ? `, offer: ${p.offer}` : ''}`} onPress={() => choose(p)}>
                       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, borderRadius: 18, borderWidth: 1,
                         borderColor: on ? 'rgba(255,255,255,0.7)' : C.line2, backgroundColor: on ? C.glass2 : C.glass1 }}>
                         <Tile icon={placeIcon(p.category)} on={on} size={40} />
                         <View style={{ flex: 1 }}>
                           <Text style={{ fontFamily: font.semibold, fontSize: 15, color: '#fff' }}>{p.name}</Text>
                           <Small>{p.walk_min} min walk · {p.seating_note ?? (p.open_now ? 'Open' : 'Opens soon')}{p.landmark ? ` · ${p.landmark}` : ''}</Small>
+                          {p.offer ? <Small style={{ color: '#fff', marginTop: 2 }}>Offer · {p.offer}</Small> : null}
                         </View>
                         <Check on={on} size={24} />
                       </View>
