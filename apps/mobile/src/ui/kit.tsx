@@ -526,19 +526,20 @@ export function Loading() {
 
 /** Empty state: art, a title whose last word is serif italic, a line of text, then actions. */
 /**
- * Nothing here yet: a plain statement of where you stand and what to do next, aligned with the
- * screen's text (no stock illustration). Say something true about this moment, not a generic line.
+ * Nothing here yet: a plain statement of where you stand and what to do next, centred in the space
+ * it has, with its actions side by side under it (no stock illustration). Say something true about
+ * this moment, not a generic line.
  */
 export function EmptyState({ title, body, children, inset = 0 }: {
   title: string; body: string; children?: ReactNode;
-  /** Extra side padding, to line the text up with the screen title on lists with narrower padding. */
+  /** Extra side padding on lists with narrower padding. */
   inset?: number;
 }) {
   return (
-    <Rise style={{ flex: 1, justifyContent: 'center', gap: 10, paddingHorizontal: inset, paddingBottom: 40 }}>
-      <Text accessibilityRole="header" style={{ fontFamily: font.semibold, fontSize: 24, letterSpacing: -0.4, color: '#fff' }}>{title}</Text>
-      <Text style={T.body}>{body}</Text>
-      {children ? <View style={{ alignItems: 'flex-start', gap: 4, marginTop: 8 }}>{children}</View> : null}
+    <Rise style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 10, paddingHorizontal: 12 + inset, paddingBottom: 40 }}>
+      <Text accessibilityRole="header" style={{ fontFamily: font.semibold, fontSize: 24, letterSpacing: -0.4, color: '#fff', textAlign: 'center' }}>{title}</Text>
+      <Text style={[T.body, { textAlign: 'center' }]}>{body}</Text>
+      {children ? <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 8 }}>{children}</View> : null}
     </Rise>
   );
 }
