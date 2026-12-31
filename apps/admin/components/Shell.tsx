@@ -15,6 +15,8 @@ const NAV: { href: string; label: string; soon?: boolean }[] = [
   { href: '/support', label: 'Support' },
   { href: '/complaints', label: 'Complaints' },
   { href: '/places', label: 'Airports and venues' },
+  { href: '/partners', label: 'Partners' },
+  { href: '/offers', label: 'Offer review' },
 ];
 
 /**
