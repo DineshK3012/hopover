@@ -4,9 +4,9 @@ import { Alert, Text, View } from 'react-native';
 
 import { listen } from '@/lib/chat';
 import { acceptMeetup, cancelMeetup, meetup as getMeetup, type Meetup, type MeetupState } from '@/lib/meetups';
-import { openChat } from '@/lib/routes';
+import { openChat, openVoucher } from '@/lib/routes';
 import { hhmm } from '@/lib/time';
-import { Avatar, BackHeader, Btn, C, Chip, ErrorText, font, Glass, Icon, Loading, Mono, Rise, Screen, Small } from '@/ui/kit';
+import { ActionRow, Avatar, BackHeader, Btn, C, Chip, ErrorText, font, Glass, Icon, Loading, Mono, Rise, Screen, Small } from '@/ui/kit';
 import { ShareSheet } from '@/ui/share-sheet';
 import { Flap } from '@/ui/tab-bar';
 import { hmm, mmss, Ring } from '@/ui/trip-bits';
@@ -92,6 +92,14 @@ export default function MeetupScreen() {
           </View>
         </Glass>
       </Rise>
+      {m.voucher && m.state === 'confirmed' ? (
+        <Rise d={1}>
+          <Glass r={20} style={{ marginTop: 14 }}>
+            <ActionRow icon="ticket" title={`Meetup perk · ${m.voucher.title}`} style={{ paddingHorizontal: 14 }}
+              sub={m.voucher.state === 'redeemed' ? 'Used. Tap for the receipt.' : 'Show the code at the counter'} onPress={() => openVoucher(m.voucher!.voucher_id)} />
+          </Glass>
+        </Rise>
+      ) : null}
       {error ? <View style={{ marginTop: 12 }}><ErrorText>{error}</ErrorText></View> : null}
       <ShareSheet visible={sharing} meetup={m} onClose={() => setSharing(false)} />
     </Screen>

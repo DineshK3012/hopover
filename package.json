@@ -14,6 +14,7 @@
     "db:test": "bash supabase/tests/run.sh",
     "test-airport": "node supabase/scripts/test-airport.mjs",
     "test-people": "node supabase/scripts/test-people.mjs",
+    "test-perks": "node supabase/scripts/test-perks.mjs",
     "db:reset": "supabase db reset",
     "add-staff": "node supabase/scripts/add-staff.mjs"
   },

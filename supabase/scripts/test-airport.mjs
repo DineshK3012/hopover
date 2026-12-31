@@ -31,6 +31,8 @@ function psql(sql) {
     { input: sql, stdio: ['pipe', 'inherit', 'inherit'] });
 }
 
+// Test perks hang off these venues: test-perks owns them, so it takes them away first.
+const removePerks = () => execFileSync(process.execPath, [new URL('./test-perks.mjs', import.meta.url).pathname, '--remove'], { stdio: 'inherit' });
 const remove = `
 delete from geo.venues v using geo.zones z where v.zone_id = z.id and z.terminal_id = '${TERMINAL_ID}';
 delete from geo.help_desks h using geo.zones z where h.zone_id = z.id and z.terminal_id = '${TERMINAL_ID}';
@@ -43,6 +45,7 @@ delete from geo.airports where id = '${AIRPORT_ID}';
 `;
 
 if (args.includes('--remove')) {
+  removePerks();
   psql(remove);
   console.log('Test airport removed.');
   process.exit(0);
@@ -94,6 +97,7 @@ const deskSql = [['B', 'airport_police', 'by security, next to the bookshop'], [
   .map(([zc, kind, landmark]) => `insert into geo.help_desks (zone_id, kind, landmark) values (${zoneId(zc)}, '${kind}', '${landmark}');`).join('\n');
 const walkSql = zones.flatMap((a) => zones.map((b) => `insert into geo.walk_times values (${zoneId(a.code)}, ${zoneId(b.code)}, ${a.code === b.code ? 2 : 6});`)).join('\n');
 
+removePerks();
 psql(`
 set search_path = public, extensions;
 begin;

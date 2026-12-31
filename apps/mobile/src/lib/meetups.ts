@@ -14,12 +14,16 @@ export type Meetup = {
   venue: { name: string; category: string; landmark: string | null; zone_code: string };
   me: { photo: string | null; photoUrl?: string };
   other: { first_name: string; photo: string | null; photoUrl?: string };
+  /** The shared perk, when the place had a meetup offer (HOP-121). */
+  voucher: { voucher_id: string; title: string; state: 'issued' | 'redeemed' } | null;
 };
 export type Place = {
   venue_id: string; name: string; category: string; landmark: string | null; zone_code: string; seating_note: string | null;
   walk_min: number; open_now: boolean;
   /** Start times that fit, in minutes from now: 0, 15, 30. */
   slots: number[];
+  /** A meetup offer running there now, e.g. "15% off for two". Never moves a place up. */
+  offer: string | null;
 };
 export type Outcome = 'great' | 'fine' | 'unsafe';
 

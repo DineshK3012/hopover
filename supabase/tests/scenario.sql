@@ -88,15 +88,18 @@ set local role authenticated;
 set local request.jwt.claims = '{"sub":"22222222-2222-2222-2222-222222222222","role":"authenticated"}'; set local request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';
 insert into r select 'voucher', api.accept_meetup('aaaaaaaa-0000-0000-0000-00000000000a', 1);
 reset role;
-insert into r select 'code', code from partner.vouchers where id = (select v::uuid from r where k='voucher');
+-- what the app's QR shows right now (plan 14: the code changes every 30 s)
+insert into r select 'qr', 'HOP1:' || x.id || ':' || partner.code_at(partner.display_key(x), partner.step_now())
+  from partner.vouchers x where x.id = (select v::uuid from r where k='voucher');
 select (select v from r where k='voucher') is not null as voucher_issued;
 
 -- 7. cashier redeems with bill ₹600 → 15% = ₹90 off, fee ₹20; second redeem fails
 set local role authenticated;
 set local request.jwt.claims = '{"sub":"99999999-9999-9999-9999-999999999999","role":"authenticated"}'; set local request.jwt.claim.sub = '99999999-9999-9999-9999-999999999999';
-select offer_title, discount from api.redeem_voucher((select v from r where k='code'), 'e0000000-0000-0000-0000-000000000001', 600, 'code');
+select api.check_voucher((select v from r where k='qr'), 'e0000000-0000-0000-0000-000000000001')->>'title' as checked;
+select offer_title, discount from api.redeem_voucher((select v::uuid from r where k='voucher'), 'e0000000-0000-0000-0000-000000000001', 600);
 do $$ begin
-  perform api.redeem_voucher((select v from r where k='code'), 'e0000000-0000-0000-0000-000000000001', 600, 'code');
+  perform api.check_voucher((select v from r where k='qr'), 'e0000000-0000-0000-0000-000000000001');
   raise exception 'FAIL: double redeem';
 exception when others then if sqlerrm not like 'voucher_redeemed' then raise; end if; raise notice 'ok: double redeem blocked';
 end $$;

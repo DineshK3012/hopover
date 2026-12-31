@@ -84,7 +84,8 @@ type Handlers = Record<string, (payload: Record<string, unknown>) => void>;
 type Topic = { channel: RealtimeChannel | null; listeners: Set<Handlers> };
 // supabase-js keeps one channel per topic, so screens listening to the same topic share it here.
 const topics = new Map<string, Topic>();
-const EVENTS = ['msg', 'read'];
+// "inbox": an item was added or changed (ops.inbox_hint); the badges, the inbox and vouchers look again.
+const EVENTS = ['msg', 'read', 'inbox'];
 
 function open(name: string, t: Topic) {
   void supabase.realtime.setAuth().then(() => {

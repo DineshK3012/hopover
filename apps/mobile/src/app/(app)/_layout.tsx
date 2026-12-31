@@ -56,6 +56,9 @@ function Gate() {
         <Stack.Screen name="blocked" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="my-reports" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="inbox" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="perks" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="perk" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="voucher/[id]" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="emergency" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="safety" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="settings" options={{ animation: 'slide_from_right' }} />

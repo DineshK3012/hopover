@@ -4,9 +4,9 @@ import { ActivityIndicator, Text, View } from 'react-native';
 
 import { INTENT } from '@/lib/intents';
 import { nextMeetup, type Meetup } from '@/lib/meetups';
-import { openMeetup } from '@/lib/routes';
+import { openMeetup, openPerks } from '@/lib/routes';
 import { useTrip } from '@/lib/use-trip';
-import { BackHeader, Btn, C, Chip, ErrorText, font, Glass, Icon, Label, Mono, Rise, Scene, Screen, Small, Title } from '@/ui/kit';
+import { ActionRow, BackHeader, Btn, C, Chip, ErrorText, font, Glass, Icon, Label, Mono, Rise, Scene, Screen, Small, Title } from '@/ui/kit';
 import { hhmm, LeavingSoon, Ring } from '@/ui/trip-bits';
 
 // Kit boards "Trip-pass", "Hide-me-active" (the hidden state) and "Leaving-soon" (the banner).
@@ -85,6 +85,11 @@ export default function TripPass() {
         </Glass>
       </Rise>
       <NextMeetup />
+      <Rise d={2}>
+        <Glass r={20} style={{ marginTop: 14 }}>
+          <ActionRow icon="tag" title="Perks nearby" sub="Offers from places on your side of security" onPress={openPerks} style={{ paddingHorizontal: 14 }} />
+        </Glass>
+      </Rise>
       <Rise d={3}><Label style={{ textAlign: 'center', marginTop: 16, fontFamily: font.regular }}>Others see your zone and a time range. Never your gate, seat or flight.</Label></Rise>
       {error ? <View style={{ marginTop: 16 }}><ErrorText>{error}</ErrorText></View> : null}
     </Screen>
